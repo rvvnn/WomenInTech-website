@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Women in Tech 2027 · GDG on Campus UPM</title>
-<meta name="description" content="Women in Tech 2027: Beyond Boundaries, Women Who Build. A one-day, beginner-friendly build day for women at FSKTM, Universiti Putra Malaysia. Sunday, 10 January 2027.">
+<meta name="description" content="Women in Tech 2027: Beyond Boundaries, Women Who Build. A one-day event at FSKTM, Universiti Putra Malaysia, where women of any background build an app prototype in teams. Sunday, 10 January 2027. No coding experience needed.">
 <meta name="theme-color" content="#140a4a">
 <style>
 @font-face{font-family:"Google Sans Flex";font-weight:100 1000;font-display:swap;src:url("assets/fonts/google-sans-flex-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -99,9 +99,9 @@ a{color:inherit}
 .canvas{position:relative;padding:56px clamp(24px,5vw,72px) 0;
   background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:40px 40px}
 .frame{position:relative;max-width:820px;margin:0 auto 140px;padding:36px clamp(20px,3vw,40px);background:#130a48d9;border-radius:2px}
-.frame::before{content:"";position:absolute;inset:0;border:1.5px solid var(--sel);border-radius:2px;opacity:0;
+.frame::before{content:"";position:absolute;inset:0;pointer-events:none;border:1.5px solid var(--sel);border-radius:2px;opacity:0;
   clip-path:inset(0 100% 100% 0);transition:clip-path .22s var(--ease),opacity .12s}
-.h{position:absolute;width:11px;height:11px;background:#fff;border:2px solid var(--sel);opacity:0;transform:scale(.3);transition:transform .16s var(--ease) .1s,opacity .12s .1s}
+.h{position:absolute;pointer-events:none;width:11px;height:11px;background:#fff;border:2px solid var(--sel);opacity:0;transform:scale(.3);transition:transform .16s var(--ease) .1s,opacity .12s .1s}
 .h1{top:-5px;left:-5px}.h2{top:-5px;right:-5px}.h3{bottom:-5px;left:-5px}.h4{bottom:-5px;right:-5px}
 .frame.is-sel::before{opacity:1;clip-path:inset(0 0 0 0)}
 .frame.is-sel .h{opacity:1;transform:scale(1)}
@@ -277,7 +277,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
       <li><a href="#faq" data-spy="faq"><svg><use href="#frm"/></svg>FAQ</a></li>
       <li><a href="#register" data-spy="register"><svg><use href="#frm"/></svg>Register</a></li>
     </ol>
-    <p class="hint">Bring an idea. Leave with a working app prototype.</p>
+    <p class="hint">Teams build a working app prototype by 6 PM.</p>
   </aside>
 
   <main class="canvas" id="main">
@@ -286,7 +286,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
       <h1 class="word" id="hero-title"><span class="w">WOMEN</span><span class="t">in <span class="px">Tech</span></span></h1>
       <p class="dateframe"><i class="h h1"></i><i class="h h2"></i><i class="h h3"></i><i class="h h4"></i><time datetime="2027-01-10">10 JANUARY 2027</time> | SUNDAY</p>
       <p class="tagline">Beyond<br>boundaries:<br>women who build</p>
-      <p class="lead">A one-day build day at UPM for women of every background. Form a team of five, design an app with AI tools, give it a Firebase backend, and share what you made by 6 PM. No experience needed.</p>
+      <p class="lead">A one-day event at UPM where women of any background build an app. You join a team of five, design the app with AI tools, connect it to Firebase, and present it by 6 PM. You don't need any coding experience.</p>
       <div class="hero-cta"><a class="btn js-register" href="#register">Register to build <svg><use href="#arr"/></svg></a></div>
       <div class="cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 2l18 8-8 2.6L10 21z" fill="#ff4fae" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><span>you</span></div>
       <svg class="spark" style="right:4%;top:2%;width:46px;height:46px" aria-hidden="true"><use href="#spark"/></svg>
@@ -296,11 +296,11 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
     <section class="frame" id="about" aria-labelledby="about-title">
       <i class="h h1"></i><i class="h h2"></i><i class="h h3"></i><i class="h h4"></i>
       <h2 class="title" id="about-title">For women who have an idea and want to build it.</h2>
-      <p>Lots of people have good ideas. Few get the tools, the time or the people to turn them into something that works. <strong>Women in Tech 2027</strong> is one day for exactly that: you learn by building, alongside women working in tech.</p>
+      <p>Many people have an idea for an app but not the skills or support to build it. At <strong>Women in Tech 2027</strong> you learn by building one, with women who work in tech there to help.</p>
       <ul class="who">
         <li><b>Any background</b><span>Women of any age or field of study who want to explore tech.</span></li>
-        <li><b>Beginners welcome</b><span>You don't need to know how to code. If you do, there's plenty to push on.</span></li>
-        <li><b>Real mentors</b><span>Industry experts are there for advice throughout the day.</span></li>
+        <li><b>Beginners welcome</b><span>You don't need to know how to code. If you already do, you can take your prototype further.</span></li>
+        <li><b>Industry mentors</b><span>Industry experts give advice throughout the day.</span></li>
       </ul>
       <div class="org"><svg aria-hidden="true"><use href="#gdg"/></svg>
         <p>Organised by <strong>Google Developer Groups on Campus, Universiti Putra Malaysia</strong>, the official student tech community at UPM. We bring students and practitioners together through workshops, talks and events. Held with Kesatuan Mahasiswa and the Student Affairs Division (BHEP), UPM.</p></div>
@@ -311,18 +311,18 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
       <h2 class="title" id="build-title">From idea to working prototype in one day.</h2>
       <p>The organisers form sixteen teams of five on the day, so you don't need to bring a team. Here's how the day runs.</p>
       <ol class="flow">
-        <li><span class="time">8:45 AM</span><div class="node"><h3>Panel session</h3><p>Women in industry share their paths, the hard parts and the openings, then take your questions.</p></div></li>
+        <li><span class="time">8:45 AM</span><div class="node"><h3>Panel session</h3><p>Industry experts and a woman entrepreneur talk about working in tech, then answer your questions.</p></div></li>
         <li><span class="time">9:55 AM</span><div class="node"><h3>Design it with AI</h3><p>A hands-on workshop on AI-assisted tools for designing interfaces and getting a first prototype running.</p><div class="tools"><span>Google Stitch</span><span>AI Studio</span><span>Antigravity</span></div></div></li>
-        <li><span class="time">10:45 AM</span><div class="node"><h3>Pick a problem, start building</h3><p>Your team chooses a problem, from our list or your own, and starts the prototype. Experts sit at a consultation corner.</p></div></li>
-        <li><span class="time">1:15 PM</span><div class="node"><h3>Give it a backend</h3><p>A Firebase workshop, then two hours of building to connect your app to a real database.</p><div class="tools"><span>Firestore</span><span>Firebase Auth</span><span>Hosting</span></div></div></li>
-        <li><span class="time">5:00 PM</span><div class="node"><h3>Share what you made</h3><p>Teams demo their prototypes to each other and submit them, then the group photo.</p></div></li>
+        <li><span class="time">10:45 AM</span><div class="node"><h3>Pick a problem, start building</h3><p>Your team picks a problem from our list, or brings its own, and starts the prototype. You can ask industry experts for advice at the consultation corner.</p></div></li>
+        <li><span class="time">1:15 PM</span><div class="node"><h3>Give it a backend</h3><p>A Firebase workshop shows you how to add a database. Then your team has two hours to connect it to your app.</p><div class="tools"><span>Firestore</span><span>Firebase Auth</span><span>Hosting</span></div></div></li>
+        <li><span class="time">5:00 PM</span><div class="node"><h3>Share what you made</h3><p>Teams demo their prototypes to each other and submit them. The day ends with a group photo.</p></div></li>
       </ol>
       <div class="gain">
         <h3>You'll leave with</h3>
         <ul>
-          <li><svg><use href="#chk"/></svg>A prototype you built with your team, from an idea using AI tools.</li>
-          <li><svg><use href="#chk"/></svg>A working grasp of UI/UX, app building, databases and the cloud.</li>
-          <li><svg><use href="#chk"/></svg>New teammates, mentors and contacts across the tech community.</li>
+          <li><svg><use href="#chk"/></svg>A working prototype that your team built with AI tools.</li>
+          <li><svg><use href="#chk"/></svg>The basics of UI/UX design, app development, databases and cloud services.</li>
+          <li><svg><use href="#chk"/></svg>Contacts among your teammates, the mentors and the GDG on Campus UPM community.</li>
         </ul>
       </div>
     </section>
@@ -335,14 +335,14 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
         <tbody>
           <tr><td>8:00 AM</td><td><b>Registration</b><span>Check in and get settled.</span></td></tr>
           <tr><td>8:30 AM</td><td><b>Opening and briefing</b><span>What today is for and how it runs.</span></td></tr>
-          <tr><td>8:45 AM</td><td><b>Panel session and Q&amp;A</b><span>Industry experts and a women entrepreneur.</span></td></tr>
+          <tr><td>8:45 AM</td><td><b>Panel session and Q&amp;A</b><span>Industry experts and a woman entrepreneur.</span></td></tr>
           <tr><td>9:45 AM</td><td><b>Team formation</b><span>Sixteen teams of five.</span></td></tr>
-          <tr><td>9:55 AM</td><td><b>Prototype Development Workshop</b><span>Google Stitch and Antigravity.</span></td></tr>
+          <tr><td>9:55 AM</td><td><b>Prototype development workshop</b><span>Google Stitch and Antigravity.</span></td></tr>
           <tr><td>10:45 AM</td><td><b>Problem exploration and building</b><span>Expert consultation available.</span></td></tr>
           <tr class="brk"><td>12:15 PM</td><td><b>Lunch and midday prayer</b></td></tr>
-          <tr><td>1:15 PM</td><td><b>Firebase Workshop</b><span>Add a backend to your prototype.</span></td></tr>
+          <tr><td>1:15 PM</td><td><b>Firebase workshop</b><span>Add a backend to your prototype.</span></td></tr>
           <tr><td>1:55 PM</td><td><b>Building and Firebase integration</b><span>Expert consultation available.</span></td></tr>
-          <tr><td>3:55 PM</td><td><b>Testing and final touches</b><span>Fix, refine, get ready to share.</span></td></tr>
+          <tr><td>3:55 PM</td><td><b>Testing and final touches</b><span>Fix bugs and get ready to share.</span></td></tr>
           <tr><td>5:00 PM</td><td><b>Project sharing and submission</b><span>Teams present to each other.</span></td></tr>
           <tr><td>5:30 PM</td><td><b>Closing and group photo</b><span>Ends 6:00 PM.</span></td></tr>
         </tbody>
@@ -352,8 +352,8 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 
     <section class="frame" id="speakers" aria-labelledby="speakers-title">
       <i class="h h1"></i><i class="h h2"></i><i class="h h3"></i><i class="h h4"></i>
-      <h2 class="title" id="speakers-title">Speakers, announced soon.</h2>
-      <p>Panellists and workshop leads from industry are being confirmed. Follow <a href="https://www.instagram.com/gdg.upm/">@gdg.upm</a> to hear first.</p>
+      <h2 class="title" id="speakers-title">Speakers will be announced soon.</h2>
+      <p>We are confirming the panellists and workshop leads from industry. Follow <a href="https://www.instagram.com/gdg.upm/">@gdg.upm</a> to hear first.</p>
       <div class="placeholder"><div class="slot"><svg aria-hidden="true"><use href="#person"/></svg><span class="mono">announced soon</span></div></div>
     </section>
 
@@ -361,7 +361,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
       <i class="h h1"></i><i class="h h2"></i><i class="h h3"></i><i class="h h4"></i>
       <h2 class="title" id="faq-title">Questions</h2>
       <div class="faq">
-        <details><summary>Do I need coding experience?<svg><use href="#plus"/></svg></summary><p>No. The day is built for beginners: workshops come before each building block, and mentors are on hand. If you already code, you'll have room to go further.</p></details>
+        <details><summary>Do I need coding experience?<svg><use href="#plus"/></svg></summary><p>No. The day is designed for beginners. A workshop comes before each building session, and mentors are there to help. If you already code, you can build more.</p></details>
         <details><summary>Who can join?<svg><use href="#plus"/></svg></summary><p>Women of any age, field of study or background who are interested in technology.</p></details>
         <details><summary>Do I need a team?<svg><use href="#plus"/></svg></summary><p>No. The organisers group everyone into sixteen teams of five on the morning of the event.</p></details>
         <details><summary>What should I bring?<svg><use href="#plus"/></svg></summary><p>A laptop and charger, since you'll be building all day, and an idea or problem you care about if you have one. <em class="tbc">[Draft: organisers to confirm]</em></p></details>
@@ -373,7 +373,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
     <section class="frame reg" id="register" aria-labelledby="reg-title">
       <i class="h h1"></i><i class="h h2"></i><i class="h h3"></i><i class="h h4"></i>
       <h2 class="regtitle" id="reg-title">Come build<br>with us.</h2>
-      <p class="lead">Places are limited to sixteen teams of five. Register, and we'll see you at FSKTM on 10 January.</p>
+      <p class="lead">There are 80 places, in sixteen teams of five. Register, and we'll see you at FSKTM on 10 January.</p>
       <div class="row">
         <a class="btn js-register js-register-final" href="#register">Register for Women in Tech 2027 <svg><use href="#arr"/></svg></a>
         <p class="js-soon" hidden>The registration link opens soon. Follow @gdg.upm for the announcement.</p>
@@ -385,7 +385,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
     <p class="plabel">Event properties</p>
     <ul class="props">
       <li><span>Date</span><b>Sun 10.01.2027</b></li>
-      <li><span>Time</span><b>08:00 – 18:00</b></li>
+      <li><span>Time</span><b>08:00 to 18:00</b></li>
       <li><span>Venue</span><b>FSKTM, UPM</b></li>
       <li><span>Teams</span><b>16 × 5 builders</b></li>
       <li><span>Level</span><b>Beginner-friendly</b></li>
@@ -393,7 +393,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
       <li class="live"><span>Starts in</span><b id="countdown">10 Jan 2027</b></li>
     </ul>
     <div class="swatches" aria-hidden="true"><i style="background:#DD00FF"></i><i style="background:#FFBE19"></i><i style="background:#45FCFF"></i><i style="background:#D9D9D9"></i><i style="background:#fff"></i></div>
-    <p>Fill: Women Who Build</p>
+    <p>Poster palette</p>
     <a class="btn js-register" href="#register">Register to build <svg><use href="#arr"/></svg></a>
     <p class="note">Open to women of any background.</p>
     <div class="contact">
