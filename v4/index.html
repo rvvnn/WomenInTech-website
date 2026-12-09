@@ -726,7 +726,9 @@ async function initMotion() {
   // The day: each card stacks over the last, which sinks back and dims.
   const cards = gsap.utils.toArray(".card");
   const deck = document.querySelector(".cards"), last = cards[cards.length - 1];
-  const fitTail = () => deck.style.setProperty("--tail", Math.max(0, innerHeight - last.offsetHeight - parseFloat(getComputedStyle(last).top)) + "px");
+  // A sticky card holds only while the deck has room below it, so the deck runs on past the last card by the height the tallest card needs:
+  // every card then stays pinned until the last one lands, and the whole stack leaves together.
+  const fitTail = () => deck.style.setProperty("--tail", Math.max(0, ...cards.map(c => c.offsetHeight - last.offsetHeight)) + "px");
   fitTail(); ScrollTrigger.addEventListener("refreshInit", fitTail);
   // A card taller than any card that will later cover it is trimmed from the bottom as it sinks, so none of it shows below the card in front.
   const trim = i => `inset(0px 0px ${Math.max(0, cards[i].offsetHeight - Math.min(...cards.slice(i + 1).map(n => n.offsetHeight)) / 0.9 + 2)}px 0px round ${getComputedStyle(cards[i]).borderTopLeftRadius})`;
