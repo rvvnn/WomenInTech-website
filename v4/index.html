@@ -20,7 +20,7 @@
 :root{
   --ink:#120842; --ink-2:#1b0e5e; --line:#ffffff24;
   --mag:#DD00FF; --amb:#FFBE19; --cy:#45FCFF; --sil:#D9D9D9;
-  --g-red:#EA4335; --g-blue:#4285F4; --g-yellow:#F9AB00; --g-green:#34A853;
+  --g-red:#fd2b25; --g-blue:#1f86fb; --g-yellow:#ffa600; --g-green:#00aa47; /* the GDG mark's own colours */
   --text:#f3efff; --text-2:#cbc0f4; --text-3:#b4a7ea;
   --sans:"Google Sans Flex",system-ui,sans-serif;
   --pad:clamp(20px,5vw,80px); --bar:72px;
@@ -230,8 +230,9 @@ html.fx .outcomes li + li{margin-top:0}
 
 /* gradient text paints only inside its box; tight letter-spacing lets glyphs overhang, so pad the box out and pull the layout back in */
 .word .w,.word .t{padding-right:.12em}
-.word .w{padding-top:.08em;margin-top:-.08em}
-.regtitle div{padding:.12em .08em;margin:-.12em -.08em}
+.word .t{padding-left:.1em}
+.word .w{padding-top:.08em;margin-top:-.08em;padding-left:.12em;margin-left:-.12em}
+.regtitle .rl-mask{padding:.22em .1em;margin:-.22em -.1em}
 .word .w .ch{padding-inline:.1em;margin-inline:-.1em}
 .loader .count{padding-inline:.1em}
 .foot-word .ch{padding-inline:.1em;margin-inline:-.1em}
@@ -277,7 +278,7 @@ html.fx .outcomes li + li{margin-top:0}
   <symbol id="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="ast" viewBox="0 0 100 100"><g fill="currentColor"><rect x="40" y="5" width="20" height="90" rx="10"/><rect x="40" y="5" width="20" height="90" rx="10" transform="rotate(60 50 50)"/><rect x="40" y="5" width="20" height="90" rx="10" transform="rotate(120 50 50)"/></g></symbol>
   <symbol id="spark" viewBox="0 0 24 24"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBE19"/><stop offset="1" stop-color="#DD00FF"/></linearGradient></defs><path d="M12 0c.9 6.5 4.6 10.6 12 12-7.4 1.4-11.1 5.5-12 12-.9-6.5-4.6-10.6-12-12C7.4 10.6 11.1 6.5 12 0z" fill="url(#sg)"/></symbol>
-<symbol id="gdg" viewBox="107 92 352 196"><g fill="none" stroke-linecap="round"><path d="M149.6 189.6L227.6 133.6" stroke="#1E1E1E" stroke-width="78"/><path d="M149.6 189.6L227.6 133.6" stroke="#EA4335" stroke-width="66"/><path d="M149.6 190.4L227.6 246.4" stroke="#1E1E1E" stroke-width="78"/><path d="M149.6 190.4L227.6 246.4" stroke="#4285F4" stroke-width="66"/><path d="M338.4 246.4L416.4 190.4" stroke="#1E1E1E" stroke-width="78"/><path d="M338.4 246.4L416.4 190.4" stroke="#F9AB00" stroke-width="66"/><path d="M338.4 133.6L416.4 189.6" stroke="#1E1E1E" stroke-width="78"/><path d="M338.4 133.6L416.4 189.6" stroke="#34A853" stroke-width="66"/></g></symbol>
+<symbol id="gdg" viewBox="183 161.5 234 129.5"><rect fill="#fd2b25" x="179" y="182.6" width="114.4" height="49.4" rx="24.7" ry="24.7" transform="translate(-76.6 176.8) rotate(-35.7)"/><path fill="#1e1e1e" d="M209.9,252.9c-1.4,0-2.9-.1-4.3-.4-7-1.1-13.1-5-17.3-10.7-4.1-5.8-5.8-12.8-4.6-19.8,1.1-7,5-13.1,10.7-17.3l52.8-37.9c5.8-4.1,12.8-5.8,19.8-4.6,7,1.1,13.1,5,17.3,10.7h0c4.1,5.8,5.8,12.8,4.6,19.8-1.1,7-5,13.1-10.7,17.3l-52.8,37.9c-4.6,3.3-9.9,5-15.4,5ZM262.6,165.5c-4.7,0-9.4,1.5-13.3,4.3l-52.8,37.9c-5,3.6-8.2,8.8-9.2,14.9-1,6,.4,12.1,4,17,3.6,5,8.8,8.2,14.9,9.2,6,1,12.1-.4,17-4l52.8-37.9c5-3.6,8.2-8.8,9.2-14.9,1-6-.4-12.1-4-17h0c-3.6-5-8.8-8.2-14.9-9.2-1.2-.2-2.5-.3-3.7-.3Z"/><rect fill="#1f86fb" x="211.5" y="188.1" width="49.4" height="114.4" rx="24.7" ry="24.7" transform="translate(-100.8 294) rotate(-54.3)"/><path fill="#1e1e1e" d="M262.6,290.8c-5.5,0-10.9-1.7-15.4-5l-52.8-37.9c-11.9-8.5-14.6-25.2-6.1-37.1h0c4.1-5.8,10.3-9.6,17.3-10.7,7-1.1,14,.5,19.8,4.6l52.8,37.9c11.9,8.5,14.6,25.2,6.1,37.1-4.1,5.8-10.3,9.6-17.3,10.7-1.5.2-2.9.4-4.3.4ZM209.9,203.5c-1.2,0-2.5.1-3.7.3-6,1-11.3,4.3-14.9,9.2h0c-3.6,5-5,11-4,17,1,6,4.3,11.3,9.2,14.9l52.8,37.9c5,3.6,11,5,17,4,6-1,11.3-4.3,14.9-9.2,3.6-5,5-11,4-17-1-6-4.3-11.3-9.2-14.9l-52.8-37.9c-3.9-2.8-8.5-4.3-13.3-4.3Z"/><rect fill="#ffa600" x="306.6" y="220.6" width="114.4" height="49.4" rx="24.7" ry="24.7" transform="translate(-74.8 258.4) rotate(-35.7)"/><path fill="#1e1e1e" d="M337.4,290.8c-8.3,0-16.4-3.8-21.6-11-8.5-11.9-5.8-28.5,6.1-37.1l52.8-37.9c5.8-4.1,12.8-5.8,19.8-4.6,7,1.1,13.1,5,17.3,10.7,8.5,11.9,5.8,28.5-6.1,37.1l-52.8,37.9c-4.7,3.4-10.1,5-15.5,5ZM390.1,203.5c-4.7,0-9.4,1.5-13.3,4.3l-52.8,37.9c-10.2,7.4-12.6,21.7-5.2,31.9,7.4,10.2,21.7,12.6,31.9,5.2l52.8-37.9c10.2-7.4,12.6-21.7,5.2-31.9-3.6-5-8.8-8.2-14.9-9.2-1.2-.2-2.5-.3-3.7-.3Z"/><rect fill="#00aa47" x="339.1" y="150.1" width="49.4" height="114.4" rx="24.7" ry="24.7" transform="translate(-16.9 381.7) rotate(-54.3)"/><path fill="#1e1e1e" d="M390.1,252.9c-5.5,0-10.9-1.7-15.4-5l-52.8-37.9c-11.9-8.5-14.6-25.2-6.1-37.1h0c8.5-11.9,25.2-14.6,37.1-6.1l52.8,37.9c11.9,8.5,14.6,25.2,6.1,37.1-4.1,5.8-10.3,9.6-17.3,10.7-1.5.2-2.9.4-4.3.4ZM318.8,175c-3.6,5-5,11-4,17,1,6,4.3,11.3,9.2,14.9l52.8,37.9c5,3.6,11,5,17,4,6-1,11.3-4.3,14.9-9.2,3.6-5,5-11,4-17-1-6-4.3-11.3-9.2-14.9l-52.8-37.9c-10.2-7.4-24.5-5-31.9,5.2h0Z"/></symbol>
 </svg>
 
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -571,10 +572,10 @@ async function initScene() {
   const A = 35.7 * Math.PI / 180;
   // Assembled positions measured from the official mark (units: mark width / 3.46).
   const specs = [
-    { color: "#EA4335", mark: [-0.944, 0.284, 0.0], angle: A },
-    { color: "#4285F4", mark: [-0.944, -0.284, 0.06], angle: -A },
-    { color: "#F9AB00", mark: [0.944, -0.284, 0.0], angle: A },
-    { color: "#34A853", mark: [0.944, 0.284, 0.06], angle: -A },
+    { color: "#fd2b25", mark: [-0.944, 0.284, 0.0], angle: A },
+    { color: "#1f86fb", mark: [-0.944, -0.284, 0.06], angle: -A },
+    { color: "#ffa600", mark: [0.944, -0.284, 0.0], angle: A },
+    { color: "#00aa47", mark: [0.944, 0.284, 0.06], angle: -A },
   ];
   const pills = specs.map((s, i) => {
     const holder = new THREE.Group(), mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: s.color, roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12 }));
@@ -694,7 +695,7 @@ function initMotion() {
   });
 
   // The close: letters rise with the scroll.
-  const rt = SplitText.create(".regtitle", { type: "chars,lines", mask: "lines" });
+  const rt = SplitText.create(".regtitle", { type: "words,chars,lines", mask: "lines", linesClass: "rl" });
   gsap.from(rt.chars, { yPercent: 115, rotate: 10, stagger: 0.03, ease: "none", scrollTrigger: { trigger: ".regtitle", start: "top 92%", end: "top 40%", scrub: 1 } });
 
   // Footer: the sign-off letters rise one by one and the columns follow.
@@ -705,15 +706,15 @@ function initMotion() {
   gsap.from(fw, { yPercent: 100, autoAlpha: 0, stagger: 0.035, ease: "none", scrollTrigger: { trigger: ".foot-word", start: "top bottom", end: "bottom bottom", scrub: 1 } });
   gsap.from(".foot-top > *", { y: 40, autoAlpha: 0, duration: 1.2, stagger: 0.08, ease, scrollTrigger: { trigger: ".foot", start: "top 85%" } });
 
-  // The GDGoC UPM cursor: as each section arrives it glides over and points at one thing there. A target on the left gets pointed at from its right; a target on the right, from its left, with the arrow flipped to point rightwards.
+  // The GDGoC UPM cursor: as each section arrives it glides over and points at one thing there. It keeps to the left side of the screen, pointing rightwards at each target from its left.
   {
     const bot = document.querySelector(".bot"), barrow = bot.querySelector(".arrow");
     const brx = gsap.quickTo(barrow, "rotationX", { duration: 0.6, ease: "power3" }), bry = gsap.quickTo(barrow, "rotationY", { duration: 0.6, ease: "power3" });
     const q = sel => document.querySelector(sel);
     const stops = [
-      [".hero", q(".dateframe")], [".intro", q(".intro .btn")], [".build", q(".steps")], [".about", q(".who li:nth-child(2) b")],
+      [".hero", q(".dateframe")], [".intro", q(".intro .btn")], [".build", q(".steps")], [".about", q(".about .body p strong")],
       ...gsap.utils.toArray(".card").map(c => [c, c.querySelector(".when")]),
-      [".speakers", document.querySelectorAll(".js-outline")[1]], ["#faq", q('.know a[href^="mailto"]')], [".close", q(".close .btn")], [".foot", q(".totop")]
+      [".speakers", q(".js-outline")], ["#faq", q(".know h3")], [".close", q(".close .btn")], [".foot", q(".foot-brand .brand")]
     ];
     let target = null, arrived = false;
     const pos = { x: innerWidth * 0.75, y: innerHeight * 0.4 };
@@ -721,8 +722,11 @@ function initMotion() {
       onToggle: self => { if (self.isActive) { target = el; arrived = false; } } }));
     gsap.ticker.add(() => {
       if (!target) return;
-      const r = target.getBoundingClientRect(), right = r.left + r.width / 2 > innerWidth / 2;
-      const tx = right ? r.left - 8 : r.right + 8, ty = r.top + Math.min(r.height / 2, 30);
+      // Stay on the left: approach from the target's left (arrow flipped) unless that would push it off the left edge.
+      const r = target.getBoundingClientRect(), right = r.left > 120;
+      // Too wide to point at from either side (a full-width button on a phone): tap its left part from just below.
+      const inside = !right && r.right > innerWidth - 140;
+      const tx = right ? r.left - 8 : inside ? r.left + 28 : r.right + 8, ty = inside ? r.bottom - 6 : r.top + Math.min(r.height / 2, 30);
       const onScreen = ty > 40 && ty < innerHeight - 20;
       bot.classList.toggle("on", onScreen);
       bot.classList.toggle("flip", right);
@@ -739,6 +743,7 @@ function initMotion() {
   // Desktop pointer: the poster's "you" cursor. The arrow sits exactly on the pointer; speed tilts it in 3D and the tag trails behind.
   if (matchMedia("(pointer: fine)").matches) {
     root.classList.add("cur"); // the native cursor hides only once this one is running
+    document.querySelector(".cursor").classList.add("out"); // hidden until the pointer first moves, so it never parks at the top-left corner
     const cur = document.querySelector(".cursor"), arrow = cur.querySelector(".arrow"), tag = cur.querySelector(".tag");
     const rx = gsap.quickTo(arrow, "rotationX", { duration: 0.5, ease: "power3" }), ry = gsap.quickTo(arrow, "rotationY", { duration: 0.5, ease: "power3" });
     const tx = gsap.quickTo(tag, "x", { duration: 0.45, ease: "power3" }), ty = gsap.quickTo(tag, "y", { duration: 0.45, ease: "power3" });
