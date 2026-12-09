@@ -174,7 +174,6 @@ html.fx .outcomes li + li{margin-top:0}
 .day-head{margin-bottom:clamp(40px,5vw,72px)}
 .day-head p{color:var(--text-2);max-width:48ch;margin-top:20px;font-size:18px}
 .cards{display:grid;gap:clamp(24px,3vw,40px);padding-bottom:clamp(80px,10vw,140px)}
-.cards::after{content:"";height:var(--tail,0px);margin-top:calc(-1 * clamp(24px,3vw,40px))} /* room for the last card to climb to the sticky top: a sticky card cannot travel into padding */
 .card{position:sticky;top:calc(var(--bar) + 16px);min-height:min(64svh,600px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,80px);padding:clamp(28px,4vw,56px);border-radius:28px;
   background:linear-gradient(160deg,#241272,#170a52 60%);border:1px solid #ffffff1f;transform-origin:50% 0;overflow:hidden}
 .card::after{content:"";position:absolute;inset:0;background:#0b0430;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
@@ -725,11 +724,19 @@ async function initMotion() {
   await slice();
   // The day: each card stacks over the last, which sinks back and dims.
   const cards = gsap.utils.toArray(".card");
-  const deck = document.querySelector(".cards"), last = cards[cards.length - 1];
-  // A sticky card holds only while the deck has room below it, so the deck runs on past the last card by the height the tallest card needs:
-  // every card then stays pinned until the last one lands, and the whole stack leaves together.
-  const fitTail = () => deck.style.setProperty("--tail", Math.max(0, ...cards.map(c => c.offsetHeight - last.offsetHeight)) + "px");
-  fitTail(); ScrollTrigger.addEventListener("refreshInit", fitTail);
+  // A sticky card lets go when the deck's end reaches the bottom of its margin box, so cards of different heights would leave one by one.
+  // Each card's bottom margin makes its margin box as tall as the tallest card, and the next card is pulled up by the same amount so the spacing
+  // stays as designed: every card lets go at the same moment, right as the last one lands, and the stack leaves as one.
+  const fitDeck = () => {
+    cards.forEach(c => { c.style.marginTop = c.style.marginBottom = ""; });
+    const tallest = Math.max(...cards.map(c => c.offsetHeight));
+    cards.forEach((c, i) => {
+      const extra = tallest - c.offsetHeight;
+      c.style.marginBottom = extra + "px";
+      if (cards[i + 1]) cards[i + 1].style.marginTop = -extra + "px";
+    });
+  };
+  fitDeck(); ScrollTrigger.addEventListener("refreshInit", fitDeck);
   // A card taller than any card that will later cover it is trimmed from the bottom as it sinks, so none of it shows below the card in front.
   const trim = i => `inset(0px 0px ${Math.max(0, cards[i].offsetHeight - Math.min(...cards.slice(i + 1).map(n => n.offsetHeight)) / 0.9 + 2)}px 0px round ${getComputedStyle(cards[i]).borderTopLeftRadius})`;
   cards.forEach((c, i) => {
