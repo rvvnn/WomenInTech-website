@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Women in Tech 2027 · GDG on Campus UPM</title>
+<meta name="description" content="Women in Tech 2027: Beyond Boundaries, Women Who Build. A one-day build day at FSKTM, Universiti Putra Malaysia, where women of any background build an app prototype in teams. Sunday, 10 January 2027. No coding experience needed.">
+<meta name="theme-color" content="#120842">
+<script>
+  // Motion build only when the visitor allows motion; a safety timer clears the loader if the libraries never arrive.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fx");
+  setTimeout(() => document.documentElement.classList.add("loaded"), 6000);
+</script>
+<style>
+@font-face{font-family:"Google Sans Flex";font-weight:100 1000;font-display:swap;src:url("../assets/fonts/google-sans-flex-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Google Sans Flex";font-weight:100 1000;font-display:swap;src:url("../assets/fonts/google-sans-flex-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Pixelify Sans";font-weight:700;font-display:swap;src:url("../assets/fonts/pixelify-sans-700-latin.woff2") format("woff2")}
+@font-face{font-family:"Michroma";font-weight:400;font-display:swap;src:url("../assets/fonts/michroma-400-latin.woff2") format("woff2")}
+
+:root{
+  --ink:#120842; --ink-2:#1b0e5e; --line:#ffffff24;
+  --mag:#DD00FF; --amb:#FFBE19; --cy:#45FCFF; --sil:#D9D9D9;
+  --g-red:#EA4335; --g-blue:#4285F4; --g-yellow:#F9AB00; --g-green:#34A853;
+  --text:#f3efff; --text-2:#cbc0f4; --text-3:#b4a7ea;
+  --sans:"Google Sans Flex",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,80px); --bar:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:var(--ink);scrollbar-color:#5a3fd0 var(--ink)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--text);line-height:1.55;font-size:17px;
+  background:radial-gradient(120% 60% at 55% 110%,#8f2be0 0%,#5418b8 30%,transparent 62%) fixed,linear-gradient(180deg,#160b52,var(--ink)) fixed}
+::selection{background:var(--mag);color:#fff}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:80;background:var(--cy);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* the live background and 3D scene */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none;opacity:0;transition:opacity 1.2s}
+html.gl-on #gl{opacity:1}
+html.gl-on body{background:none}
+
+/* preloader */
+.loader{display:none}
+html.fx .loader{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--ink);transition:clip-path 1.1s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
+html.fx.loaded .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
+.loader .count{font-weight:850;font-size:clamp(96px,22vw,300px);line-height:.8;letter-spacing:-.05em;background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.loader p{position:absolute;left:var(--pad);bottom:36px;font-size:14px;color:var(--text-3);letter-spacing:.02em}
+.loader .bar-line{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--g-blue),var(--g-red),var(--g-yellow),var(--g-green));transform-origin:0 50%;transform:scaleX(var(--p,0))}
+
+/* cursor */
+.cursor{display:none}
+@media (pointer:fine){
+  html.fx .cursor{display:block;position:fixed;left:0;top:0;z-index:85;width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;mix-blend-mode:difference;transition:width .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1),margin .35s cubic-bezier(.16,1,.3,1),background .3s}
+  html.fx .cursor.big{width:88px;height:88px;margin:-44px 0 0 -44px;background:#fff}
+}
+
+/* progress */
+.progress{position:fixed;inset:0 0 auto;height:2px;z-index:60;background:linear-gradient(90deg,var(--mag),#ff4fae,var(--amb));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:transform .6s cubic-bezier(.16,1,.3,1),background .4s}
+.bar.is-solid{background:#120842e6;border-bottom:1px solid var(--line)}
+.bar.is-hidden{transform:translateY(-100%)}
+/* GDG on Campus lockup, per the GDG on Campus brand guide: mark, group name, campus line in Google blue */
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;color:#fff}
+.brand > svg{width:56px;height:31px;flex-shrink:0}
+.lockup{display:flex;flex-direction:column;line-height:1.12}
+.lockup b{font-weight:500;font-size:17px;letter-spacing:-.005em;white-space:nowrap}
+.lockup small{font-weight:500;font-size:11.5px;color:#57caff;white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--sans);color:#fff;white-space:nowrap;padding:13px 24px;border-radius:999px;background:linear-gradient(90deg,#b800dc,#c4166a);transition:filter .2s,transform .2s}
+.btn:hover{filter:brightness(1.15)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+.btn-lg{font-size:19px;padding:20px 34px}
+.pill{display:inline-block;border:1.5px solid #ffffffb0;border-radius:999px;padding:8px 16px;font:500 14px var(--sans);text-decoration:none;transition:background .2s}
+.pill:hover{background:#ffffff18}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;display:grid;place-items:center;padding:var(--bar) var(--pad) 40px;overflow:clip;container-type:inline-size}
+.mark{position:relative;width:min(100%,1100px)}
+.word{font-weight:850;line-height:.86;letter-spacing:-.035em;font-size:clamp(64px,17cqi,200px)}
+.word .w{display:block;width:max-content;padding-bottom:.04em;overflow:hidden;background:linear-gradient(90deg,var(--mag) 0%,#ff4fae 55%,var(--amb) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.word .w.split{background:none}
+.word .w .ch{display:inline-block;background-image:linear-gradient(90deg,var(--mag) 0%,#ff4fae 55%,var(--amb) 100%);background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+.word .t{display:block;margin-left:.7em;white-space:nowrap;background:linear-gradient(180deg,#fff 0%,var(--sil) 55%,#8e8aa6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.px{font-family:"Pixelify Sans",var(--sans);font-weight:700;letter-spacing:-.01em}
+.word .t.flick .px{font-family:var(--sans);font-weight:850}
+.meta{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:clamp(36px,5vw,64px)}
+.dateframe{position:relative;display:inline-block;padding:12px 22px;font:600 clamp(18px,2.2vw,28px) var(--sans);letter-spacing:.04em;background:#3a2bb055;border:1.5px solid #ffffffd0;white-space:nowrap}
+.dateframe i{position:absolute;width:9px;height:9px;background:#fff}
+.dateframe i:nth-child(1){top:-5px;left:-5px}.dateframe i:nth-child(2){top:-5px;right:-5px}.dateframe i:nth-child(3){bottom:-5px;left:-5px}.dateframe i:nth-child(4){bottom:-5px;right:-5px}
+.tagline{font-family:Michroma,var(--sans);font-size:clamp(14px,1.9vw,24px);letter-spacing:.14em;text-transform:uppercase;line-height:1.35;color:#e4dcff;text-align:right}
+.tagline span{display:block}
+.cue{position:absolute;left:50%;bottom:24px;translate:-50% 0;font:500 13px var(--sans);letter-spacing:.02em;color:var(--text-3);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue i{width:1.5px;height:34px;background:linear-gradient(var(--text-3),transparent)}
+
+/* intro: the one home for logistics */
+.intro{padding-block:clamp(40px,6vw,80px) clamp(100px,12vw,180px)}
+.intro-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+.lead{font-size:clamp(22px,2.4vw,32px);line-height:1.35;max-width:26ch;color:#fff;font-weight:500;letter-spacing:-.01em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:40px}
+.cta p{font-size:14.5px;color:var(--text-3)}
+.facts{list-style:none;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.facts li{display:flex;flex-direction:column;gap:2px;padding-block:16px;border-bottom:1px solid var(--line);font-size:17px}
+.facts li:nth-child(odd){padding-right:20px}
+.facts span{color:var(--text-3);font-size:13px}
+.facts b{font-weight:600}
+.facts .live b{color:var(--cy)}
+
+/* marquee */
+.marquee{overflow:clip;padding-block:clamp(36px,5vw,80px);border-block:1px solid var(--line)}
+.mq-row{display:flex;width:max-content;will-change:transform}
+.mq-row span{display:flex;align-items:center;gap:.45em;padding-right:.45em;font-family:Michroma,var(--sans);font-size:clamp(40px,7vw,110px);line-height:1.15;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.mq-row svg{width:.55em;height:.55em;flex-shrink:0}
+.mq-row.in span{color:#e4dcff}
+.mq-row.out span{color:transparent;-webkit-text-stroke:1.5px #ffffff70}
+
+/* the build: pills assemble while outcomes play */
+.build{position:relative;height:100svh;display:grid;align-items:center}
+.build .wrap{width:100%}
+.build h2{font-weight:850;font-size:clamp(44px,6.4vw,96px);line-height:.98;letter-spacing:-.035em;max-width:9ch}
+.outcomes{position:relative;margin-top:clamp(28px,4vw,48px);max-width:30ch;min-height:5.2em;font-size:clamp(20px,2.2vw,30px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.outcomes li{list-style:none}
+html.fx .outcomes li{position:absolute;inset:0 auto auto 0}
+.outcomes li + li{margin-top:16px}
+html.fx .outcomes li + li{margin-top:0}
+.outcomes small{display:block;margin-top:10px;font-size:15px;font-weight:500;color:var(--text-3);letter-spacing:0}
+.steps{display:flex;gap:8px;margin-top:28px}
+.steps i{width:28px;height:4px;border-radius:4px;background:#ffffff30}
+.steps i.on{background:#fff}
+
+/* about */
+.about{padding-block:clamp(100px,12vw,180px)}
+.big{font-weight:850;font-size:clamp(42px,6.4vw,96px);line-height:1;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
+.about .body{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(32px,6vw,96px);margin-top:clamp(48px,7vw,96px)}
+.about p{color:var(--text-2);max-width:44ch;font-size:18px}
+.about strong{color:#fff;font-weight:600}
+.who{list-style:none;border-top:1px solid var(--line)}
+.who li{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:20px;padding-block:24px;border-bottom:1px solid var(--line)}
+.who b{font-size:clamp(21px,2vw,27px);font-weight:700;line-height:1.2}
+.who span{color:var(--text-2)}
+.org{display:flex;gap:16px;align-items:flex-start;margin-top:36px;font-size:15.5px;color:var(--text-2)}
+.org svg{width:50px;height:28px;flex-shrink:0;margin-top:3px}
+
+/* the day: stacked cards */
+.day{padding-block:clamp(80px,10vw,140px) 0}
+.day-head{margin-bottom:clamp(40px,5vw,72px)}
+.day-head p{color:var(--text-2);max-width:48ch;margin-top:20px;font-size:18px}
+.cards{display:grid;gap:clamp(24px,3vw,40px);padding-bottom:clamp(80px,10vw,140px)}
+.card{position:sticky;top:calc(var(--bar) + 16px);min-height:min(78svh,720px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,80px);padding:clamp(28px,4vw,56px);border-radius:28px;
+  background:linear-gradient(160deg,#241272,#170a52 60%);border:1px solid #ffffff1f;transform-origin:50% 0;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:#0b0430;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
+.card::before{content:"";position:absolute;right:-60px;top:-50px;width:260px;height:110px;border-radius:999px;background:var(--c);opacity:.9;rotate:-35deg;border:6px solid #1e1e1e}
+.card .when{font-weight:700;font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:-.04em}
+.card .when small{display:block;font-size:.32em;letter-spacing:0;font-weight:600;color:var(--text-3);margin-top:12px}
+.card h3{font-size:clamp(26px,2.8vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:clamp(20px,3vw,36px)}
+.card .desc{color:var(--text-2);margin-top:12px;max-width:40ch}
+.card ol{list-style:none;align-self:end;border-top:1px solid var(--line)}
+.card ol li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding-block:14px;border-bottom:1px solid var(--line)}
+.card ol time{color:var(--cy);font-weight:600}
+.card ol b{display:block;font-weight:600;color:#fff}
+.card ol span{color:var(--text-3);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tools span{font:500 13px var(--sans);padding:5px 12px;border-radius:999px;background:#45fcff1f;color:var(--cy);border:1px solid #45fcff55}
+.note{font-size:14px;color:var(--text-3);margin-top:16px}
+
+/* speakers */
+.speakers{padding-block:clamp(80px,10vw,160px);text-align:center}
+.speakers p{color:var(--text-2);max-width:46ch;margin:28px auto 0;font-size:18px}
+.outline{position:relative;display:inline-block;font-weight:850;font-size:clamp(52px,12vw,180px);line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #ffffff66}
+.outline .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(0 0 0 0)}
+
+/* good to know */
+.know{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(40px,6vw,80px) clamp(80px,10vw,140px);border-top:1px solid var(--line)}
+.know h3{font-size:clamp(20px,1.8vw,24px);font-weight:700;margin-bottom:10px}
+.know p{color:var(--text-2)}
+.tbc{font-style:normal;font:500 13px var(--sans);color:var(--amb)}
+
+/* close */
+.close{position:relative;min-height:100svh;display:grid;align-content:center;padding-block:clamp(100px,12vw,180px);text-align:center}
+.regtitle{font-weight:850;font-size:clamp(64px,13vw,210px);line-height:.88;letter-spacing:-.04em;color:#fff}
+.close p{font-size:clamp(18px,1.6vw,21px);color:var(--text-2);max-width:40ch;margin:36px auto 0}
+.close .cta{justify-content:center}
+.soon{font-size:14.5px;color:var(--text-2);margin-top:16px}
+footer{border-top:1px solid var(--line);padding:28px var(--pad) 34px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:14px;color:var(--text-3);background:#0d0633cc}
+footer .links{display:flex;gap:10px;flex-wrap:wrap}
+
+/* responsive */
+@media (max-width:860px){
+  :root{--bar:64px}
+  .intro-grid,.about .body,.card{grid-template-columns:1fr}
+  .who li{grid-template-columns:1fr;gap:6px}
+  .know{grid-template-columns:1fr}
+  .card{min-height:auto;border-radius:22px}
+  .card ol{align-self:start}
+}
+@media (max-width:767px){
+  .hero{height:auto;min-height:100svh;padding-top:calc(var(--bar) + 56px)}
+  .word{font-size:clamp(60px,24cqi,140px)}
+  .word .t{margin-left:.35em}
+  .meta{flex-direction:column;align-items:flex-start}
+  .tagline{text-align:left}
+  .dateframe{font-size:clamp(14px,4.2vw,20px);padding:10px 14px}
+  .build{height:auto;min-height:100svh;padding-block:80px}
+  .card ol li{grid-template-columns:76px 1fr;gap:12px}
+}
+@media (max-width:420px){
+  .brand{gap:8px}.brand > svg{width:44px;height:25px}.lockup b{font-size:14px}.lockup small{font-size:10px}
+  .bar .btn{padding:10px 16px;font-size:14px}
+  .btn-lg{width:100%;justify-content:center;white-space:normal;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="arr" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ast" viewBox="0 0 100 100"><g fill="currentColor"><rect x="40" y="5" width="20" height="90" rx="10"/><rect x="40" y="5" width="20" height="90" rx="10" transform="rotate(60 50 50)"/><rect x="40" y="5" width="20" height="90" rx="10" transform="rotate(120 50 50)"/></g></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBE19"/><stop offset="1" stop-color="#DD00FF"/></linearGradient></defs><path d="M12 0c.9 6.5 4.6 10.6 12 12-7.4 1.4-11.1 5.5-12 12-.9-6.5-4.6-10.6-12-12C7.4 10.6 11.1 6.5 12 0z" fill="url(#sg)"/></symbol>
+<symbol id="gdg" viewBox="107 92 352 196"><g fill="none" stroke-linecap="round"><path d="M149.6 189.6L227.6 133.6" stroke="#1E1E1E" stroke-width="78"/><path d="M149.6 189.6L227.6 133.6" stroke="#EA4335" stroke-width="66"/><path d="M149.6 190.4L227.6 246.4" stroke="#1E1E1E" stroke-width="78"/><path d="M149.6 190.4L227.6 246.4" stroke="#4285F4" stroke-width="66"/><path d="M338.4 246.4L416.4 190.4" stroke="#1E1E1E" stroke-width="78"/><path d="M338.4 246.4L416.4 190.4" stroke="#F9AB00" stroke-width="66"/><path d="M338.4 133.6L416.4 189.6" stroke="#1E1E1E" stroke-width="78"/><path d="M338.4 133.6L416.4 189.6" stroke="#34A853" stroke-width="66"/></g></symbol>
+</svg>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="loader" aria-hidden="true"><span class="count">00</span><p>Women in Tech 2027 · GDG on Campus UPM</p><i class="bar-line"></i></div>
+<i class="cursor" aria-hidden="true"></i>
+<i class="progress" aria-hidden="true"></i>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Google Developer Groups on Campus, Universiti Putra Malaysia, back to top">
+    <svg aria-hidden="true"><use href="#gdg"/></svg>
+    <span class="lockup"><b>Google Developer Group</b><small>On Campus Universiti Putra Malaysia</small></span>
+  </a>
+  <a class="btn js-register" href="#register">Register</a>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="mark">
+      <h1 class="word" id="hero-title"><span class="w">WOMEN</span><span class="t">in <span class="px">Tech</span></span></h1>
+      <div class="meta">
+        <p class="dateframe"><i></i><i></i><i></i><i></i><time datetime="2027-01-10">10 JANUARY 2027</time> | SUNDAY</p>
+        <p class="tagline"><span>Beyond</span><span>boundaries:</span><span>women who build</span></p>
+      </div>
+    </div>
+    <p class="cue" aria-hidden="true">Scroll<i></i></p>
+  </section>
+
+  <section class="intro wrap" aria-label="Event details">
+    <div class="intro-grid">
+      <div>
+        <p class="lead js-wipe">A one-day build day at UPM. Your team designs an app with AI tools, gives it a Firebase backend, and presents it by 6 PM.</p>
+        <div class="cta js-rise"><a class="btn btn-lg js-register mag" href="#register">Register to build <svg aria-hidden="true"><use href="#arr"/></svg></a><p>Free for women of any background.</p></div>
+      </div>
+      <ul class="facts js-rise">
+        <li><span>Date</span><b>Sun 10 Jan 2027</b></li>
+        <li><span>Time</span><b>8:00 AM to 6:00 PM</b></li>
+        <li><span>Venue</span><b>FSKTM, UPM Serdang</b></li>
+        <li><span>Format</span><b>16 teams of 5</b></li>
+        <li><span>Level</span><b>Beginner-friendly</b></li>
+        <li class="live"><span>Starts in</span><b class="js-countdown">10 Jan 2027</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-row in"><span>Beyond boundaries <svg><use href="#spark"/></svg> Women who build <svg><use href="#spark"/></svg></span><span>Beyond boundaries <svg><use href="#spark"/></svg> Women who build <svg><use href="#spark"/></svg></span></div>
+    <div class="mq-row out"><span>Design <svg><use href="#spark"/></svg> Build <svg><use href="#spark"/></svg> Ship <svg><use href="#spark"/></svg></span><span>Design <svg><use href="#spark"/></svg> Build <svg><use href="#spark"/></svg> Ship <svg><use href="#spark"/></svg></span><span>Design <svg><use href="#spark"/></svg> Build <svg><use href="#spark"/></svg> Ship <svg><use href="#spark"/></svg></span></div>
+  </div>
+
+  <section class="build" id="build" aria-labelledby="build-title">
+    <div class="wrap">
+      <h2 id="build-title">By 6 PM you leave with</h2>
+      <ol class="outcomes">
+        <li>A working app prototype<small>Designed with AI tools and built by your team of five.</small></li>
+        <li>Real building skills<small>UI/UX design, app development, databases and cloud services.</small></li>
+        <li>Your people in tech<small>Teammates, industry mentors and the GDG on Campus UPM community.</small></li>
+      </ol>
+      <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="about wrap" id="about" aria-labelledby="about-title">
+    <h2 class="big js-fill" id="about-title">For women who have an idea and want to build it.</h2>
+    <div class="body">
+      <div>
+        <p class="js-wipe">Many people have an idea for an app but not the skills or support to build it. At <strong>Women in Tech 2027</strong> you learn by building one, with women who work in tech beside you.</p>
+        <div class="org js-rise"><svg aria-hidden="true"><use href="#gdg"/></svg>
+          <p>Organised by <strong>Google Developer Groups on Campus, Universiti Putra Malaysia</strong>, the student tech community at UPM. Held with Kesatuan Mahasiswa and the Student Affairs Division (BHEP), UPM.</p></div>
+      </div>
+      <ul class="who">
+        <li class="js-wipe"><b>Any background</b><span>Women of any age or field of study who are curious about tech.</span></li>
+        <li class="js-wipe"><b>No coding needed</b><span>A workshop comes before each build session. If you already code, take your prototype further.</span></li>
+        <li class="js-wipe"><b>Mentors on the floor</b><span>Industry experts give advice at the consultation corner all day.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="day" id="agenda" aria-labelledby="day-title">
+    <div class="wrap">
+      <div class="day-head">
+        <h2 class="big js-fill" id="day-title">One day, idea to prototype.</h2>
+        <p class="js-wipe">Sunday 10 January at FSKTM. Times may change.</p>
+      </div>
+      <div class="cards">
+        <article class="card" style="--c:var(--g-red)">
+          <div><p class="when">8:00<small>to 9:55 AM</small></p><h3>Meet your team</h3><p class="desc">Hear how women build careers in tech, then get placed in one of sixteen teams of five. You don't need to bring a team.</p></div>
+          <ol>
+            <li><time>8:00 AM</time><div><b>Registration</b><span>Check in and get settled.</span></div></li>
+            <li><time>8:30 AM</time><div><b>Opening and briefing</b><span>What today is for and how it runs.</span></div></li>
+            <li><time>8:45 AM</time><div><b>Panel session and Q&amp;A</b><span>Industry experts and a woman entrepreneur.</span></div></li>
+            <li><time>9:45 AM</time><div><b>Team formation</b><span>Sixteen teams of five.</span></div></li>
+          </ol>
+        </article>
+        <article class="card" style="--c:var(--g-blue)">
+          <div><p class="when">9:55<small>to 1:15 PM</small></p><h3>Design it with AI</h3><p class="desc">A hands-on workshop on AI design tools, then your team picks a problem and starts the prototype.</p><div class="tools"><span>Google Stitch</span><span>AI Studio</span><span>Antigravity</span></div></div>
+          <ol>
+            <li><time>9:55 AM</time><div><b>Prototype development workshop</b><span>Interfaces and a first working build.</span></div></li>
+            <li><time>10:45 AM</time><div><b>Problem exploration and building</b><span>Pick from our list or bring your own.</span></div></li>
+            <li><time>12:15 PM</time><div><b>Lunch and midday prayer</b><span>Recharge before the backend.</span></div></li>
+          </ol>
+        </article>
+        <article class="card" style="--c:var(--g-yellow)">
+          <div><p class="when">1:15<small>to 5:00 PM</small></p><h3>Give it a backend</h3><p class="desc">Learn Firebase, then spend the afternoon connecting your app to a real database.</p><div class="tools"><span>Firestore</span><span>Firebase Auth</span><span>Hosting</span></div></div>
+          <ol>
+            <li><time>1:15 PM</time><div><b>Firebase workshop</b><span>Add a backend to your prototype.</span></div></li>
+            <li><time>1:55 PM</time><div><b>Building and Firebase integration</b><span>Two hours of team building time.</span></div></li>
+            <li><time>3:55 PM</time><div><b>Testing and final touches</b><span>Fix bugs and get ready to share.</span></div></li>
+          </ol>
+        </article>
+        <article class="card" style="--c:var(--g-green)">
+          <div><p class="when">5:00<small>to 6:00 PM</small></p><h3>Share what you made</h3><p class="desc">Every team demos its prototype and submits it. The day ends with a group photo.</p></div>
+          <ol>
+            <li><time>5:00 PM</time><div><b>Project sharing and submission</b><span>Teams present to each other.</span></div></li>
+            <li><time>5:30 PM</time><div><b>Closing and group photo</b><span>Ends 6:00 PM.</span></div></li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="speakers wrap" id="speakers" aria-labelledby="speakers-title">
+    <h2 id="speakers-title"><span class="outline js-outline">Speakers<span class="fill" aria-hidden="true">Speakers</span></span><br><span class="outline js-outline">soon<span class="fill" aria-hidden="true">soon</span></span></h2>
+    <p class="js-wipe">We are confirming the panellists and workshop leads from industry. Follow <a href="https://www.instagram.com/gdg.upm/">@gdg.upm</a> to hear first.</p>
+  </section>
+
+  <section class="wrap" id="faq" aria-labelledby="know-title">
+    <h2 class="sr" id="know-title">Good to know</h2>
+    <div class="know">
+      <div class="js-rise"><h3>What to bring</h3><p>A laptop and charger, and an idea or problem you care about if you have one. <em class="tbc">[Draft: organisers to confirm]</em></p></div>
+      <div class="js-rise"><h3>Getting there</h3><p>Faculty of Computer Science and Information Technology (FSKTM), Universiti Putra Malaysia, Serdang. <a href="https://www.google.com/maps/search/?api=1&amp;query=FSKTM+Universiti+Putra+Malaysia">Get directions</a></p></div>
+      <div class="js-rise"><h3>Questions</h3><p>Email <a href="mailto:gdgocupm@gmail.com">gdgocupm@gmail.com</a> or message <a href="https://www.instagram.com/gdg.upm/">@gdg.upm</a> on Instagram.</p></div>
+    </div>
+  </section>
+
+  <section class="close wrap" id="register" aria-labelledby="reg-title">
+    <h2 class="regtitle" id="reg-title">Come build<br>with us.</h2>
+    <p>80 places. Registration closes when they fill. Starts in <b class="js-countdown" style="color:var(--cy);font-weight:600">10 Jan 2027</b>.</p>
+    <div class="cta">
+      <a class="btn btn-lg js-register js-register-final mag" href="#register">Register for Women in Tech 2027 <svg aria-hidden="true"><use href="#arr"/></svg></a>
+    </div>
+    <p class="soon js-soon" hidden>The registration link opens soon. Follow @gdg.upm for the announcement.</p>
+  </section>
+</main>
+
+<footer>
+  <span>Women in Tech 2027 · Beyond Boundaries: Women Who Build · GDG on Campus UPM</span>
+  <span class="links">
+    <a class="pill" href="https://www.instagram.com/gdg.upm/">Instagram</a>
+    <a class="pill" href="https://www.linkedin.com/company/gdgoc-upm/">LinkedIn</a>
+    <a class="pill" href="mailto:gdgocupm@gmail.com">Email</a>
+  </span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+// Swap in the real form URL here when registration opens; until then the final button shows a note.
+const REGISTER_URL = "";
+
+if (REGISTER_URL) {
+  document.querySelectorAll(".js-register").forEach(a => { a.href = REGISTER_URL; a.target = "_blank"; a.rel = "noopener"; });
+} else {
+  document.querySelector(".js-register-final").addEventListener("click", e => { e.preventDefault(); document.querySelector(".js-soon").hidden = false; });
+}
+
+// Countdown to 8:00 AM Malaysia time on the day.
+const start = new Date("2027-01-10T08:00:00+08:00");
+const days = Math.ceil((start - Date.now()) / 864e5);
+const label = days > 1 ? days + " days" : days === 1 ? "Tomorrow" : Date.now() < start.getTime() + 10 * 36e5 ? "Today" : "Thanks for building";
+document.querySelectorAll(".js-countdown").forEach(el => el.textContent = label);
+
+const bar = document.querySelector(".bar");
+const solid = () => bar.classList.toggle("is-solid", scrollY > innerHeight * 0.6);
+addEventListener("scroll", solid, { passive: true }); solid();
+
+const root = document.documentElement;
+const motion = root.classList.contains("fx") && window.gsap && window.ScrollTrigger && window.Lenis;
+if (!motion) root.classList.add("loaded");
+else boot();
+
+async function boot() {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  const loader = document.querySelector(".loader"), count = loader.querySelector(".count");
+  const shown = { p: 0 };
+  const tick = gsap.to(shown, { p: 90, duration: 1.4, ease: "power2.out", onUpdate: paint });
+  function paint() { count.textContent = String(Math.round(shown.p)).padStart(2, "0"); loader.style.setProperty("--p", shown.p / 100); }
+
+  // The 3D scene loads alongside; the loader waits for it at most 2.5 s, and a late scene joins when it arrives.
+  const scenePromise = initScene().then(sc => { root.classList.add("gl-on"); return sc; }).catch(err => { console.warn("3D scene off:", err); return null; });
+  const scene = await Promise.race([scenePromise, new Promise(r => setTimeout(r, 2500))]);
+  await document.fonts.ready;
+  // Timers, not tween completion, gate the reveal: a backgrounded tab throttles animation frames and must not stall the page.
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  await Promise.race([tick, sleep(1500)]);
+  gsap.to(shown, { p: 100, duration: 0.35, ease: "power1.in", onUpdate: paint });
+  await sleep(380);
+  root.classList.add("loaded");
+  initMotion();
+  (scene === undefined ? scenePromise : Promise.resolve(scene)).then(sc => { if (sc) { choreograph3D(sc); ScrollTrigger.refresh(); } });
+}
+
+// ---------- WebGL: a live poster-glow background plus the four GDG pills in 3D ----------
+async function initScene() {
+  const THREE = await import("three");
+  const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+  const canvas = document.getElementById("gl");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.autoClear = false;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  // Background: a slow liquid gradient with the poster's under-glow, a cursor light and fine grain.
+  const bgScene = new THREE.Scene(), bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const U = {
+    uTime: { value: 0 }, uRes: { value: new THREE.Vector2() }, uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+    uA: { value: new THREE.Color("#120842") }, uB: { value: new THREE.Color("#2a1280") }, uC: { value: new THREE.Color("#8f2be0") }, uGlow: { value: 1 }
+  };
+  bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: U, depthWrite: false, depthTest: false,
+    vertexShader: "void main(){gl_Position=vec4(position.xy,0.,1.);}",
+    fragmentShader: `
+      precision highp float;
+      uniform float uTime,uGlow; uniform vec2 uRes,uMouse; uniform vec3 uA,uB,uC;
+      vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;} vec2 mod289(vec2 x){return x-floor(x*(1./289.))*289.;}
+      vec3 permute(vec3 x){return mod289(((x*34.)+1.)*x);}
+      float snoise(vec2 v){const vec4 C=vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);
+        vec2 i=floor(v+dot(v,C.yy)); vec2 x0=v-i+dot(i,C.xx); vec2 i1=(x0.x>x0.y)?vec2(1.,0.):vec2(0.,1.);
+        vec4 x12=x0.xyxy+C.xxzz; x12.xy-=i1; i=mod289(i);
+        vec3 p=permute(permute(i.y+vec3(0.,i1.y,1.))+i.x+vec3(0.,i1.x,1.));
+        vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.); m=m*m; m=m*m;
+        vec3 x=2.*fract(p*C.www)-1.; vec3 h=abs(x)-.5; vec3 ox=floor(x+.5); vec3 a0=x-ox;
+        m*=1.79284291400159-.85373472095314*(a0*a0+h*h);
+        vec3 g; g.x=a0.x*x0.x+h.x*x0.y; g.yz=a0.yz*x12.xz+h.yz*x12.yw; return 130.*dot(m,g);}
+      float fbm(vec2 p){float f=0.,a=.5; for(int i=0;i<4;i++){f+=a*snoise(p); p*=2.02; a*=.5;} return f;}
+      void main(){
+        vec2 uv=gl_FragCoord.xy/uRes; float asp=uRes.x/uRes.y; vec2 p=vec2(uv.x*asp,uv.y);
+        float t=uTime*.04;
+        vec2 q=vec2(fbm(p*1.2+t),fbm(p*1.2-t+3.1));
+        float n=fbm(p*1.5+q*1.6+vec2(t*.6,-t));
+        vec3 col=mix(uA,uB,smoothstep(-.35,.65,n));
+        float g=smoothstep(1.05,0.,length((uv-vec2(.56,-.12))*vec2(1.1,1.7)));
+        col=mix(col,uC,g*.85*uGlow);
+        col+=uC*smoothstep(.55,0.,distance(p,vec2(uMouse.x*asp,uMouse.y)))*.22;
+        gl_FragColor=vec4(col,1.);
+      }`
+  })));
+
+  // The glow is soft, so it renders at quarter size and is stretched up with fine grain added at full size.
+  const bgTarget = new THREE.WebGLRenderTarget(1, 1);
+  const blitScene = new THREE.Scene();
+  blitScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: { tMap: { value: bgTarget.texture }, uTime: U.uTime }, depthWrite: false, depthTest: false,
+    vertexShader: "varying vec2 vUv; void main(){vUv=uv; gl_Position=vec4(position.xy,0.,1.);}",
+    fragmentShader: "uniform sampler2D tMap; uniform float uTime; varying vec2 vUv; void main(){vec3 c=texture2D(tMap,vUv).rgb; c+=(fract(sin(dot(gl_FragCoord.xy+uTime,vec2(12.9898,78.233)))*43758.5453)-.5)*.035; gl_FragColor=vec4(c,1.);}"
+  })));
+
+  // Pills: the GDG mark's four capsules, glossy, in Google's colours.
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100); cam.position.z = 9;
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xdd00ff, 1.2); rim.position.set(-5, -2, -3); scene.add(rim);
+
+  const group = new THREE.Group(); scene.add(group);
+  const geo = new THREE.CapsuleGeometry(0.33, 0.96, 24, 48);
+  const A = 35.7 * Math.PI / 180;
+  // Assembled positions measured from the official mark (units: mark width / 3.46).
+  const specs = [
+    { color: "#EA4335", mark: [-0.944, 0.284, 0.0], angle: A },
+    { color: "#4285F4", mark: [-0.944, -0.284, 0.06], angle: -A },
+    { color: "#F9AB00", mark: [0.944, -0.284, 0.0], angle: A },
+    { color: "#34A853", mark: [0.944, 0.284, 0.06], angle: -A },
+  ];
+  const pills = specs.map((s, i) => {
+    const holder = new THREE.Group(), mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: s.color, roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12 }));
+    holder.add(mesh); group.add(holder);
+    return { holder, mesh, s, seed: i * 1.7 + 0.4 };
+  });
+
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener("pointermove", e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; U.uMouse.value.set(e.clientX / innerWidth, 1 - e.clientY / innerHeight); }, { passive: true });
+
+  const state = { float: 1, spin: 0 };
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    const bw = Math.ceil(w / 4), bh = Math.ceil(h / 4);
+    bgTarget.setSize(bw, bh); U.uRes.value.set(bw, bh);
+  }
+  addEventListener("resize", resize); resize();
+
+  const clock = new THREE.Clock();
+  let running = true;
+  document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) loop(); });
+  function loop() {
+    if (!running) return;
+    requestAnimationFrame(loop);
+    const t = clock.getElapsedTime();
+    U.uTime.value = t;
+    mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
+    group.rotation.y = mouse.x * 0.5 + state.spin; group.rotation.x = mouse.y * 0.35;
+    pills.forEach(p => {
+      p.mesh.position.y = Math.sin(t * 0.9 + p.seed) * 0.18 * state.float;
+      p.mesh.rotation.x = Math.sin(t * 0.5 + p.seed) * 0.5 * state.float;
+      p.mesh.rotation.y = t * 0.4 * state.float + p.seed * state.float;
+    });
+    renderer.setRenderTarget(bgTarget); renderer.render(bgScene, bgCam);
+    renderer.setRenderTarget(null); renderer.clear(); renderer.render(blitScene, bgCam); renderer.clearDepth(); renderer.render(scene, cam);
+  }
+  loop();
+  return { THREE, U, pills, group, state, cam };
+}
+
+// ---------- Scroll choreography ----------
+function initMotion() {
+  const ease = "expo.out";
+  const lenis = new Lenis({ lerp: 0.08, syncTouch: true, syncTouchLerp: 0.075 });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.on("scroll", ({ scroll, direction }) => bar.classList.toggle("is-hidden", direction === 1 && scroll > innerHeight));
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    const id = a.getAttribute("href");
+    if (id.length < 2 || a.classList.contains("js-register-final")) return;
+    e.preventDefault();
+    lenis.scrollTo(id === "#top" ? 0 : id, { duration: 1.6 });
+  }));
+  gsap.to(".progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
+
+  // Hero entrance after the loader wipes away.
+  const word = document.querySelector(".word"), w = word.querySelector(".w"), t = word.querySelector(".t");
+  const chars = SplitText.create(w, { type: "chars", charsClass: "ch" }).chars;
+  const ww = w.offsetWidth; w.classList.add("split");
+  chars.forEach(c => { c.style.backgroundSize = ww + "px 100%"; c.style.backgroundPosition = -c.offsetLeft + "px 0"; });
+  gsap.timeline({ defaults: { ease }, delay: 0.55 })
+    .from(chars, { yPercent: 115, rotate: 10, duration: 1.5, stagger: 0.07, clearProps: "transform" })
+    .from(t, { xPercent: -8, autoAlpha: 0, duration: 1.3 }, 0.4)
+    .call(() => t.classList.add("flick"), null, 0.8).call(() => t.classList.remove("flick"), null, 0.88)
+    .call(() => t.classList.add("flick"), null, 0.95).call(() => t.classList.remove("flick"), null, 1.02)
+    .from(".dateframe", { clipPath: "inset(0 100% 0 0)", duration: 1.1 }, 0.75)
+    .from(".tagline span", { y: 30, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 0.85)
+    .from(".cue", { autoAlpha: 0, duration: 1 }, 1.3);
+  // Leaving the hero: the wordmark sinks back and blurs as the page moves on.
+  gsap.to(".mark", { yPercent: 18, scale: 0.92, filter: "blur(6px)", autoAlpha: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
+  // Marquee: always drifting, sped up and skewed by scroll speed, following scroll direction.
+  const rows = gsap.utils.toArray(".mq-row");
+  const loops = rows.map((r, i) => gsap.fromTo(r, { xPercent: i ? -50 : 0 }, { xPercent: i ? 0 : -50, duration: 30, ease: "none", repeat: -1 }));
+  const skew = gsap.quickTo(rows, "skewX", { duration: 0.5, ease: "power3" });
+  ScrollTrigger.create({ trigger: ".marquee", start: "top bottom", end: "bottom top", onUpdate: self => {
+    const v = self.getVelocity(), dir = self.direction;
+    loops.forEach(l => gsap.fromTo(l, { timeScale: dir * (1 + Math.min(Math.abs(v) / 250, 8)) }, { timeScale: dir, duration: 1.2, ease: "power2.out", overwrite: true }));
+    skew(gsap.utils.clamp(-14, 14, v / -180));
+  } });
+
+  // The build: pinned while the outcomes play in turn and the pills click together into the GDG mark.
+  const outs = gsap.utils.toArray(".outcomes li"), dots = gsap.utils.toArray(".steps i");
+  gsap.set(outs.slice(1), { autoAlpha: 0, y: 40 });
+  const buildTl = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top top", end: "+=220%", pin: true, scrub: 1,
+    onUpdate: self => { const i = Math.min(2, Math.floor(self.progress * 3)); dots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
+  outs.forEach((o, i) => {
+    if (i === 0) return;
+    buildTl.to(outs[i - 1], { autoAlpha: 0, y: -40, duration: 0.4 }, i - 0.2).to(o, { autoAlpha: 1, y: 0, duration: 0.4 }, i);
+  });
+  buildTl.to({}, { duration: 0.6 });
+
+  // Running text wipes up from behind a clip, keeping the browser's own line breaks.
+  gsap.utils.toArray(".js-wipe").forEach(el => gsap.from(el, { yPercent: 30, clipPath: "inset(0 0 100% 0)", autoAlpha: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
+  gsap.utils.toArray(".js-rise").forEach(el => gsap.from(el, { y: 48, autoAlpha: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
+  // Big headings fill in word by word.
+  gsap.utils.toArray(".js-fill").forEach(h => {
+    const words = SplitText.create(h, { type: "words" }).words;
+    gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: h, start: "top 85%", end: "bottom 45%", scrub: true } });
+  });
+
+  // The day: each card stacks over the last, which sinks back and dims.
+  const cards = gsap.utils.toArray(".card");
+  cards.forEach((c, i) => {
+    const next = cards[i + 1];
+    if (next) gsap.to(c, { scale: 0.9, "--dim": 0.6, ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top " + (innerWidth > 767 ? 88 : 80), scrub: true } });
+    gsap.from(c.querySelectorAll("ol li"), { x: 40, autoAlpha: 0, duration: 1, stagger: 0.07, ease, scrollTrigger: { trigger: c, start: "top 70%" } });
+    gsap.from(c.querySelector(".when"), { yPercent: 60, autoAlpha: 0, duration: 1.2, ease, scrollTrigger: { trigger: c, start: "top 75%" } });
+  });
+
+  // "Speakers soon": the words slide together and fill white.
+  gsap.utils.toArray(".js-outline").forEach((o, i) => {
+    gsap.fromTo(o, { x: () => (i ? 1 : -1) * innerWidth * 0.18 }, { x: 0, ease: "none", scrollTrigger: { trigger: o, start: "top bottom", end: "top 35%", scrub: 1, invalidateOnRefresh: true } });
+    gsap.fromTo(o.querySelector(".fill"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", ease: "none", scrollTrigger: { trigger: o, start: "top 75%", end: "top 30%", scrub: true } });
+  });
+
+  // The close: letters rise with the scroll.
+  const rt = SplitText.create(".regtitle", { type: "chars,lines", mask: "lines" });
+  gsap.from(rt.chars, { yPercent: 115, rotate: 10, stagger: 0.03, ease: "none", scrollTrigger: { trigger: ".regtitle", start: "top 92%", end: "top 40%", scrub: 1 } });
+
+  // Desktop pointer: custom cursor and magnetic Register buttons.
+  if (matchMedia("(pointer: fine)").matches) {
+    const cur = document.querySelector(".cursor");
+    const cx = gsap.quickTo(cur, "x", { duration: 0.35, ease: "power3" }), cy = gsap.quickTo(cur, "y", { duration: 0.35, ease: "power3" });
+    addEventListener("pointermove", e => { cx(e.clientX); cy(e.clientY); });
+    document.querySelectorAll("a, button, summary").forEach(el => { el.addEventListener("pointerenter", () => cur.classList.add("big")); el.addEventListener("pointerleave", () => cur.classList.remove("big")); });
+    document.querySelectorAll(".mag").forEach(b => {
+      const x = gsap.quickTo(b, "x", { duration: 0.5, ease: "power3" }), y = gsap.quickTo(b, "y", { duration: 0.5, ease: "power3" });
+      b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.3); y((e.clientY - r.top - r.height / 2) * 0.4); });
+      b.addEventListener("pointerleave", () => { x(0); y(0); });
+    });
+  }
+}
+
+// The pills' journey: scattered round the wordmark, assembled into the GDG mark, parked at the edges, then orbiting the call to action.
+function choreograph3D({ THREE, U, pills, group, state }) {
+  const narrow = () => innerWidth < 768;
+  const scatter = [[-3.6, 1.7, -0.6, 0.6, 0.4, 1.2], [3.8, -1.4, 0.4, -0.5, 0.8, -0.6], [-3.1, -1.9, 0.6, 1.1, -0.3, 0.4], [3.3, 1.9, -0.8, -0.8, 0.2, -1.4]];
+  const edge = [[-5.4, 2.2, -2, 0.8, 0.2, 0.9], [5.6, -2.3, -2, -0.4, 0.7, -0.5], [-5.2, -2.6, -2.5, 1.2, -0.4, 0.3], [5.3, 2.5, -2.5, -0.7, 0.3, -1.2]];
+  const ring = i => { const a = i / 4 * Math.PI * 2 + 0.6; return [Math.cos(a) * 3.6, Math.sin(a) * 2.1, Math.sin(a) * 0.8, a, a * 0.5, a + 1]; };
+  // Half the visible width at z=0 (camera z 9, fov 35), so the mark always fits the right half of the screen.
+  const halfW = () => Math.tan(17.5 * Math.PI / 180) * 9 * innerWidth / innerHeight;
+  const sx = () => Math.min(1, halfW() / 4); // poses were set for a 16:10 screen; narrower screens pull them in
+  const markS = () => Math.min(1.25, (narrow() ? 1.7 : 0.85) * halfW() / 3.33), markX = () => narrow() ? 0 : halfW() * 0.5, markY = () => narrow() ? -1.3 : -0.1;
+  const setPose = (p, pose) => { p.holder.position.set(pose[0] * sx(), pose[1], pose[2]); p.holder.rotation.set(pose[3], pose[4], pose[5]); };
+  pills.forEach((p, i) => setPose(p, scatter[i]));
+  // Pills fly in with the loader's exit.
+  gsap.from(pills.map(p => p.holder.scale), { x: 0.001, y: 0.001, z: 0.001, duration: 1.6, stagger: 0.12, ease: "back.out(1.6)", delay: 0.4 });
+
+  const to = (pose, i, extra = {}) => [
+    { x: () => (typeof pose === "function" ? pose(i) : pose[i])[0] * sx(), y: () => (typeof pose === "function" ? pose(i) : pose[i])[1], z: () => (typeof pose === "function" ? pose(i) : pose[i])[2], ...extra },
+    { x: () => (typeof pose === "function" ? pose(i) : pose[i])[3], y: () => (typeof pose === "function" ? pose(i) : pose[i])[4], z: () => (typeof pose === "function" ? pose(i) : pose[i])[5], ...extra }
+  ];
+  const markPose = i => { const m = pills[i].s.mark; return [(m[0] * markS() + markX()) / sx(), m[1] * markS() + markY(), m[2], 0, 0, pills[i].s.angle - Math.PI / 2]; };
+
+  // 1. Assemble during the pinned build section.
+  const tl1 = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top 80%", end: "+=160%", scrub: 1.2, invalidateOnRefresh: true } });
+  pills.forEach((p, i) => { const [pos, rot] = to(markPose, i); tl1.to(p.holder.position, { ...pos, ease: "power3.inOut" }, i * 0.08).to(p.holder.scale, { x: markS, y: markS, z: markS, ease: "power3.inOut" }, i * 0.08).to(p.holder.rotation, { ...rot, ease: "power3.inOut" }, i * 0.08); });
+  tl1.to(state, { float: 0.05, spin: 0, ease: "power2.inOut" }, 0).to(group.scale, { x: 1, y: 1, z: 1 }, 0);
+
+  // 2. Release to the edges while reading the about and the day.
+  const tl2 = gsap.timeline({ scrollTrigger: { trigger: ".about", start: "top 60%", end: "top top", scrub: 1.2, invalidateOnRefresh: true } });
+  pills.forEach((p, i) => { const [pos, rot] = to(edge, i); tl2.to(p.holder.position, { ...pos, ease: "power2.inOut" }, i * 0.05).to(p.holder.scale, { x: 1, y: 1, z: 1, ease: "power2.inOut" }, i * 0.05).to(p.holder.rotation, { ...rot, ease: "power2.inOut" }, i * 0.05); });
+  tl2.to(state, { float: 0.7 }, 0);
+
+  // 3. Gather into an orbit around the final call to action.
+  const tl3 = gsap.timeline({ scrollTrigger: { trigger: ".close", start: "top bottom", end: "top top", scrub: 1.2, invalidateOnRefresh: true } });
+  pills.forEach((p, i) => { const [pos, rot] = to(ring, i); tl3.to(p.holder.position, { ...pos, ease: "power2.inOut" }, i * 0.05).to(p.holder.rotation, { ...rot, ease: "power2.inOut" }, i * 0.05); });
+  tl3.to(state, { float: 1, ease: "none" }, 0);
+
+  // Colour wash per section: the background's glow shifts hue as you move through the page.
+  const wash = (trigger, a, b, c) => ScrollTrigger.create({ trigger, start: "top 55%", end: "bottom 55%",
+    onToggle: self => self.isActive && [[U.uA, a], [U.uB, b], [U.uC, c]].forEach(([u, hex]) => { const col = new THREE.Color(hex); gsap.to(u.value, { r: col.r, g: col.g, b: col.b, duration: 1.6, ease: "power2.inOut" }); }) });
+  wash(".hero", "#120842", "#2a1280", "#8f2be0");
+  wash(".intro", "#120842", "#2a1280", "#8f2be0");
+  wash(".build", "#0c0a3a", "#17257e", "#3f8dff");
+  wash(".about", "#160840", "#3a1170", "#c02bd0");
+  wash(".day", "#120842", "#22106c", "#6a2be0");
+  wash(".speakers", "#170838", "#3b0f5c", "#dd00ff");
+  wash(".close", "#1a0a3c", "#4a1460", "#ff4fae");
+}
+</script>
+</body>
+</html>
