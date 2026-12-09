@@ -726,8 +726,14 @@ async function initMotion() {
   // The day: each card stacks over the last, which sinks back and dims.
   const cards = gsap.utils.toArray(".card");
   const deck = document.querySelector(".cards"), last = cards[cards.length - 1];
-  const fitTail = () => deck.style.setProperty("--tail", Math.max(0, innerHeight - last.offsetHeight - parseFloat(getComputedStyle(last).top)) + "px");
-  fitTail(); ScrollTrigger.addEventListener("refreshInit", fitTail);
+  // Every card takes the tallest card's height, so each one covers the last whole instead of leaving its bottom poking out below.
+  const fitDeck = () => {
+    cards.forEach(c => c.style.minHeight = "");
+    const h = Math.max(...cards.map(c => c.offsetHeight));
+    cards.forEach(c => c.style.minHeight = h + "px");
+    deck.style.setProperty("--tail", Math.max(0, innerHeight - h - parseFloat(getComputedStyle(last).top)) + "px");
+  };
+  fitDeck(); ScrollTrigger.addEventListener("refreshInit", fitDeck);
   cards.forEach((c, i) => {
     const next = cards[i + 1];
     if (next) gsap.to(c, { scale: 0.9, "--dim": 0.6, ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top " + (innerWidth > 767 ? 88 : 80), scrub: true } });
