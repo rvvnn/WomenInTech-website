@@ -46,10 +46,6 @@ a{color:inherit;text-underline-offset:.2em}
   transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s}
 .bar.is-solid{background:#0d0733;border-bottom:1px solid var(--line)}
 .bar.is-hidden{transform:translateY(-100%)}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand svg{width:42px;height:27px}
-.brand span{font-weight:600;font-size:15.5px;line-height:1.15}
-.brand small{display:block;font-weight:400;font-size:12.5px;color:#7fa8ff}
 
 .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--sans);color:#fff;white-space:nowrap;
   padding:13px 24px;border-radius:999px;background:linear-gradient(90deg,#b800dc,#c4166a);transition:filter .2s}
@@ -111,7 +107,7 @@ a{color:inherit;text-underline-offset:.2em}
 .who b{font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.2}
 .who span{color:var(--text-2)}
 .org{display:flex;gap:16px;align-items:flex-start;margin-top:36px;font-size:15.5px;color:var(--text-2)}
-.org svg{width:44px;height:28px;flex-shrink:0;margin-top:3px}
+.org svg{width:50px;height:28px;flex-shrink:0;margin-top:3px}
 .org strong{color:#fff;font-weight:600}
 
 /* the day, horizontal */
@@ -189,10 +185,17 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 .stop time{transition:color .4s}
 .stop.on time{color:var(--cy)}
 
+/* GDG on Campus lockup, per the GDG on Campus brand guide: mark, group name, campus line in Google blue */
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;color:#fff}
+.brand > svg{width:56px;height:31px;flex-shrink:0}
+.lockup{display:flex;flex-direction:column;line-height:1.12}
+.lockup b{font-weight:500;font-size:17px;letter-spacing:-.005em;white-space:nowrap}
+.lockup small{font-weight:500;font-size:11.5px;color:#57caff;white-space:nowrap}
+@media (max-width:420px){.brand{gap:8px}.brand > svg{width:44px;height:25px}.lockup b{font-size:14px}.lockup small{font-size:10px}}
+
 /* responsive */
 @media (max-width:860px){
   :root{--bar:60px}
-  .brand small{display:none}
   .word{font-size:clamp(60px,24cqi,140px)}
   .word .t{margin-left:.35em}
   .meta{flex-direction:column;align-items:flex-start}
@@ -216,7 +219,6 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:420px){
   .bar .btn{padding:10px 16px;font-size:14px}
   .btn-lg{width:100%;justify-content:center;white-space:normal;text-align:center}
-  .brand span{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -227,7 +229,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 <a class="skip" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="gdg" viewBox="0 0 64 40"><g fill="none" stroke-linecap="round" stroke-width="9"><path d="M24 7 8 20" stroke="#EA4335"/><path d="M8 20l16 13" stroke="#4285F4"/><path d="M40 7l16 13" stroke="#34A853"/><path d="M56 20 40 33" stroke="#FBBC04"/></g></symbol>
+  <symbol id="gdg" viewBox="107 92 352 196"><g fill="none" stroke-linecap="round"><path d="M149.6 189.6L227.6 133.6" stroke="#1E1E1E" stroke-width="78"/><path d="M149.6 189.6L227.6 133.6" stroke="#EA4335" stroke-width="66"/><path d="M149.6 190.4L227.6 246.4" stroke="#1E1E1E" stroke-width="78"/><path d="M149.6 190.4L227.6 246.4" stroke="#4285F4" stroke-width="66"/><path d="M338.4 246.4L416.4 190.4" stroke="#1E1E1E" stroke-width="78"/><path d="M338.4 246.4L416.4 190.4" stroke="#F9AB00" stroke-width="66"/><path d="M338.4 133.6L416.4 189.6" stroke="#1E1E1E" stroke-width="78"/><path d="M338.4 133.6L416.4 189.6" stroke="#34A853" stroke-width="66"/></g></symbol>
   <symbol id="arr" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="ast" viewBox="0 0 100 100"><g fill="currentColor"><rect x="40" y="5" width="20" height="90" rx="10"/><rect x="40" y="5" width="20" height="90" rx="10" transform="rotate(60 50 50)"/><rect x="40" y="5" width="20" height="90" rx="10" transform="rotate(120 50 50)"/></g></symbol>
@@ -244,9 +246,9 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 
 <i class="progress" aria-hidden="true"></i>
 <header class="bar">
-  <a class="brand" href="#top" aria-label="GDG UPM, back to top">
+  <a class="brand" href="#top" aria-label="Google Developer Groups on Campus, Universiti Putra Malaysia, back to top">
     <svg aria-hidden="true"><use href="#gdg"/></svg>
-    <span>GDG UPM</span>
+    <span class="lockup"><b>Google Developer Group</b><small>On Campus Universiti Putra Malaysia</small></span>
   </a>
   <a class="btn js-register" href="#register">Register</a>
 </header>
@@ -535,11 +537,10 @@ function initMotion() {
     gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: h, start: "top 85%", end: "bottom 45%", scrub: true } });
   });
 
-  // Running text rises line by line from behind a mask.
+  // Running text wipes up from behind a clip as a block, so it keeps the browser's own line breaks at any width.
   gsap.utils.toArray(".intro .lead, .day-head p, .statement .body p:not(.org p), .who li, .gain li, .gain h3, .speakers p").forEach(el => {
     el.removeAttribute("data-rise");
-    const lines = SplitText.create(el, { type: "lines", mask: "lines" }).lines;
-    gsap.from(lines, { yPercent: 110, duration: 1.2, stagger: 0.08, ease, scrollTrigger: { trigger: el, start: "top 88%" } });
+    gsap.from(el, { yPercent: 30, clipPath: "inset(0 0 100% 0)", autoAlpha: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } });
   });
 
   // Everything else rises once into place.
