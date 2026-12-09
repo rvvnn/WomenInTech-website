@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Women in Tech 2027 · GDGoC UPM</title>
-<meta name="description" content="Women in Tech 2027: Beyond Boundaries, Women Who Build. A one-day build day at FSKTM, Universiti Putra Malaysia, where women of any background build an app prototype in teams. Sunday, 10 January 2027. No coding experience needed.">
+<meta name="description" content="Women in Tech 2027 · Beyond Boundaries: Women Who Build. A build day at FSKTM, Universiti Putra Malaysia, where women of any background build an app prototype in teams. Sunday, 10 January 2027. No coding experience needed.">
 <meta name="theme-color" content="#120842">
 <script>
   // Motion build only when the visitor allows motion; a safety timer clears the loader if the libraries never arrive.
@@ -69,6 +69,7 @@ html.fx.loaded .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 }
 html.fx .bot{display:block;position:fixed;left:0;top:0;z-index:84;pointer-events:none;perspective:260px;opacity:0;transition:opacity .5s}
 html.fx .bot.on{opacity:1}
+@media (max-width:767px){html.fx .bot{display:none}} /* phones have no free margin to stand in without covering words */
 .bot .flipper{transition:transform .45s cubic-bezier(.16,1,.3,1);transform-origin:0 0}
 .bot.flip .flipper{transform:scaleX(-1)}
 .bot .arrow .lay:nth-child(1){fill:#0b2a6b}.bot .arrow .lay:nth-child(2){fill:#11388a}.bot .arrow .lay:nth-child(3){fill:#1747a8}.bot .arrow .lay:nth-child(4){fill:#2a5fd0}
@@ -189,7 +190,7 @@ html.fx .outcomes li + li{margin-top:0}
 .speakers{padding-block:clamp(80px,10vw,160px);text-align:center}
 .speakers p{color:var(--text-2);max-width:46ch;margin:28px auto 0;font-size:18px}
 .outline{position:relative;display:inline-block;font-weight:850;font-size:clamp(52px,12vw,180px);line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #ffffff66}
-.outline .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(0 0 0 0)}
+.outline .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(-30% -10% -30% -10%)} /* ink spills past the line box (the p's tail, the last s), so the clip reaches past it */
 
 /* good to know */
 .know{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(40px,6vw,80px) clamp(80px,10vw,140px);border-top:1px solid var(--line)}
@@ -216,11 +217,10 @@ html.fx .outcomes li + li{margin-top:0}
 .totop{display:grid;place-items:center;width:clamp(88px,9vw,120px);aspect-ratio:1;border-radius:50%;border:1.5px solid #ffffff60;text-decoration:none;font:600 14px var(--sans);text-align:center;line-height:1.2;transition:background .3s,color .3s,border-color .3s}
 .totop:hover{background:#fff;color:var(--ink);border-color:#fff}
 .totop svg{width:20px;height:20px;rotate:-90deg;margin:0 auto 4px;display:block}
-.foot-word{display:block;margin-top:clamp(48px,7vw,96px);font-weight:850;font-size:9.5cqi;line-height:.8;letter-spacing:-.045em;white-space:nowrap;text-align:center;
+.foot-word{display:block;margin-block:clamp(48px,7vw,96px) 0;font-weight:850;font-size:9.5cqi;line-height:.8;letter-spacing:-.045em;white-space:nowrap;text-align:center;
   background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
 .foot-word.split{background:none}
 .foot-word .ch{display:inline-block;background-image:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
-.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding-block:22px 28px;border-top:1px solid var(--line);font-size:14px;color:var(--text-3)}
 
 /* gradient text paints only inside its box; tight letter-spacing lets glyphs overhang, so pad the box out and pull the layout back in */
 .word .w,.word .t{padding-right:.12em}
@@ -297,7 +297,7 @@ html.fx .outcomes li + li{margin-top:0}
     <div class="mark">
       <h1 class="word" id="hero-title"><span class="w">WOMEN</span><span class="t">in <span class="px">Tech</span></span></h1>
       <div class="meta">
-        <p class="dateframe"><i></i><i></i><i></i><i></i><time datetime="2027-01-10">10 JANUARY 2027</time> | SUNDAY</p>
+        <p class="dateframe"><i></i><i></i><i></i><i></i><time datetime="2027-01-10">SUNDAY, 10 JANUARY 2027</time></p>
         <p class="tagline"><span>Beyond</span><span>boundaries:</span><span>women who build</span></p>
       </div>
     </div>
@@ -307,11 +307,11 @@ html.fx .outcomes li + li{margin-top:0}
   <section class="intro wrap" aria-label="Event details">
     <div class="intro-grid">
       <div>
-        <p class="lead js-wipe">A one-day build day at UPM. Your team designs an app with AI tools, gives it a Firebase backend, and presents it by 6 PM.</p>
+        <p class="lead js-wipe">A build day at UPM. Your team designs an app with AI tools, gives it a Firebase backend, and presents it by 6:00 PM.</p>
         <div class="cta js-rise"><a class="btn btn-lg js-register mag" href="#register">Register to build <svg aria-hidden="true"><use href="#arr"/></svg></a><p>Free for women of any background.</p></div>
       </div>
       <ul class="facts js-rise">
-        <li><span>Date</span><b>Sun 10 Jan 2027</b></li>
+        <li><span>Date</span><b>Sun, 10 Jan 2027</b></li>
         <li><span>Time</span><b>8:00 AM to 6:00 PM</b></li>
         <li><span>Venue</span><b>FSKTM, UPM Serdang</b></li>
         <li><span>Format</span><b>16 teams of 5</b></li>
@@ -328,11 +328,11 @@ html.fx .outcomes li + li{margin-top:0}
 
   <section class="build" id="build" aria-labelledby="build-title">
     <div class="wrap">
-      <h2 id="build-title">By 6 PM you leave with</h2>
+      <h2 id="build-title">By 6:00 PM you leave with</h2>
       <ol class="outcomes">
-        <li>A working app prototype<small>Designed with AI tools and built by your team of five.</small></li>
-        <li>Real building skills<small>UI/UX design, app development, databases and cloud services.</small></li>
-        <li>Your people in tech<small>Teammates, industry mentors and the GDGoC UPM community.</small></li>
+        <li>A working app prototype<small>Designed with AI tools and built by your team of 5.</small></li>
+        <li>Building skills<small>UI/UX design, app development, databases and cloud services.</small></li>
+        <li>New contacts<small>Teammates, industry mentors and the GDGoC UPM community.</small></li>
       </ol>
       <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     </div>
@@ -349,7 +349,7 @@ html.fx .outcomes li + li{margin-top:0}
       <ul class="who">
         <li class="js-wipe"><b>Any background</b><span>Women of any age or field of study who are curious about tech.</span></li>
         <li class="js-wipe"><b>No coding needed</b><span>A workshop comes before each build session. If you already code, take your prototype further.</span></li>
-        <li class="js-wipe"><b>Mentors on the floor</b><span>Industry experts give advice at the consultation corner all day.</span></li>
+        <li class="js-wipe"><b>Mentors all day</b><span>Industry experts give advice at the consultation corner.</span></li>
       </ul>
     </div>
   </section>
@@ -357,29 +357,29 @@ html.fx .outcomes li + li{margin-top:0}
   <section class="day" id="agenda" aria-labelledby="day-title">
     <div class="wrap">
       <div class="day-head">
-        <h2 class="big js-fill" id="day-title">One day, idea to prototype.</h2>
-        <p class="js-wipe">Sunday 10 January at FSKTM. Times may change.</p>
+        <h2 class="big js-fill" id="day-title">From idea to prototype in one day.</h2>
+        <p class="js-wipe">Sunday, 10 January 2027 at FSKTM. Times may change.</p>
       </div>
       <div class="cards">
         <article class="card" style="--c:var(--g-red)">
-          <div><p class="when">8:00<small>to 9:55 AM</small></p><h3>Meet your team</h3><p class="desc">Hear how women build careers in tech, then get placed in one of sixteen teams of five. You don't need to bring a team.</p></div>
+          <div><p class="when">8:00 AM<small>to 9:55 AM</small></p><h3>Meet your team</h3><p class="desc">Hear how women build careers in tech, then join one of 16 teams of 5. You don't need to bring a team.</p></div>
           <ol>
             <li><time>8:00 AM</time><div><b>Registration</b><span>Check in and get settled.</span></div></li>
             <li><time>8:30 AM</time><div><b>Opening and briefing</b><span>What today is for and how it runs.</span></div></li>
             <li><time>8:45 AM</time><div><b>Panel session and Q&amp;A</b><span>Industry experts and a woman entrepreneur.</span></div></li>
-            <li><time>9:45 AM</time><div><b>Team formation</b><span>Sixteen teams of five.</span></div></li>
+            <li><time>9:45 AM</time><div><b>Team formation</b><span>16 teams of 5.</span></div></li>
           </ol>
         </article>
         <article class="card" style="--c:var(--g-blue)">
-          <div><p class="when">9:55<small>to 1:15 PM</small></p><h3>Design it with AI</h3><p class="desc">A hands-on workshop on AI design tools, then your team picks a problem and starts the prototype.</p><p class="tools"><span>Tools</span>Google Stitch · AI Studio · Antigravity</p></div>
+          <div><p class="when">9:55 AM<small>to 1:15 PM</small></p><h3>Design it with AI</h3><p class="desc">A hands-on workshop on AI design tools, then your team picks a problem and starts the prototype.</p><p class="tools"><span>Tools</span>Google Stitch · AI Studio · Antigravity</p></div>
           <ol>
             <li><time>9:55 AM</time><div><b>Prototype development workshop</b><span>Interfaces and a first working build.</span></div></li>
             <li><time>10:45 AM</time><div><b>Problem exploration and building</b><span>Pick from our list or bring your own.</span></div></li>
-            <li><time>12:15 PM</time><div><b>Lunch and midday prayer</b><span>Recharge before the backend.</span></div></li>
+            <li><time>12:15 PM</time><div><b>Lunch and midday prayer</b><span>An hour to eat and pray.</span></div></li>
           </ol>
         </article>
         <article class="card" style="--c:var(--g-yellow)">
-          <div><p class="when">1:15<small>to 5:00 PM</small></p><h3>Give it a backend</h3><p class="desc">Learn Firebase, then spend the afternoon connecting your app to a real database.</p><p class="tools"><span>Tools</span>Firestore · Firebase Auth · Hosting</p></div>
+          <div><p class="when">1:15 PM<small>to 5:00 PM</small></p><h3>Give it a backend</h3><p class="desc">Learn Firebase, then spend the afternoon connecting your app to a real database.</p><p class="tools"><span>Tools</span>Firestore · Firebase Auth · Hosting</p></div>
           <ol>
             <li><time>1:15 PM</time><div><b>Firebase workshop</b><span>Add a backend to your prototype.</span></div></li>
             <li><time>1:55 PM</time><div><b>Building and Firebase integration</b><span>Two hours of team building time.</span></div></li>
@@ -387,7 +387,7 @@ html.fx .outcomes li + li{margin-top:0}
           </ol>
         </article>
         <article class="card" style="--c:var(--g-green)">
-          <div><p class="when">5:00<small>to 6:00 PM</small></p><h3>Share what you made</h3><p class="desc">Every team demos its prototype and submits it. The day ends with a group photo.</p></div>
+          <div><p class="when">5:00 PM<small>to 6:00 PM</small></p><h3>Share what you made</h3><p class="desc">Every team demos its prototype and submits it. The day ends with a group photo.</p></div>
           <ol>
             <li><time>5:00 PM</time><div><b>Project sharing and submission</b><span>Teams present to each other.</span></div></li>
             <li><time>5:30 PM</time><div><b>Closing and group photo</b><span>Ends 6:00 PM.</span></div></li>
@@ -407,7 +407,7 @@ html.fx .outcomes li + li{margin-top:0}
     <div class="know">
       <div class="js-rise"><h3>What to bring</h3><p>A laptop and charger, and an idea or problem you care about if you have one. <em class="tbc">[Draft: organisers to confirm]</em></p></div>
       <div class="js-rise"><h3>Getting there</h3><p>Faculty of Computer Science and Information Technology (FSKTM), Universiti Putra Malaysia, Serdang. <a href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">Get directions</a></p></div>
-      <div class="js-rise"><h3>Questions</h3><p>Email <a href="mailto:gdgocupm@gmail.com">gdgocupm@gmail.com</a> or message <a href="https://www.instagram.com/gdg.upm/">@gdg.upm</a> on Instagram.</p></div>
+      <div class="js-rise"><h3>Questions</h3><p><a href="#contact" data-m="moc.liamg@mpucogdg">Email us</a> or message <a href="https://www.instagram.com/gdg.upm/">@gdg.upm</a> on Instagram.</p></div>
     </div>
   </section>
 
@@ -425,11 +425,11 @@ html.fx .outcomes li + li{margin-top:0}
   <div class="wrap foot-top">
     <div class="foot-brand">
       <a class="brand" href="#top" aria-label="Google Developer Group, Universiti Putra Malaysia, back to top"><img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390"></a>
-      <p>Women in Tech 2027: Beyond Boundaries, Women Who Build.</p>
+      <p>Women in Tech 2027 · Beyond Boundaries: Women Who Build</p>
     </div>
     <div>
       <h3>The day</h3>
-      <ul><li><span>Sun 10 Jan 2027</span></li><li><span>8 AM to 6 PM</span></li><li><a href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">FSKTM, UPM Serdang</a></li></ul>
+      <ul><li><span>Sun, 10 Jan 2027</span></li><li><span>8:00 AM to 6:00 PM</span></li><li><a href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">FSKTM, UPM Serdang</a></li></ul>
     </div>
     <div>
       <h3>On this page</h3>
@@ -437,15 +437,11 @@ html.fx .outcomes li + li{margin-top:0}
     </div>
     <div>
       <h3>Follow</h3>
-      <ul><li><a href="https://www.instagram.com/gdg.upm/">Instagram</a></li><li><a href="https://www.linkedin.com/company/gdgoc-upm/">LinkedIn</a></li><li><a href="mailto:gdgocupm@gmail.com">gdgocupm@gmail.com</a></li></ul>
+      <ul><li><a href="https://www.instagram.com/gdg.upm/">Instagram</a></li><li><a href="https://www.linkedin.com/company/gdgoc-upm/">LinkedIn</a></li><li><a href="#contact" data-m="moc.liamg@mpucogdg">Email</a></li></ul>
     </div>
     <a class="totop mag" href="#top"><span><svg aria-hidden="true"><use href="#arr"/></svg>Back<br>to top</span></a>
   </div>
   <p class="foot-word" aria-hidden="true">WOMEN WHO BUILD</p>
-  <div class="wrap foot-base">
-    <span>© 2027 GDGoC UPM</span>
-    <span>Women in Tech 2027 · Beyond Boundaries: Women Who Build</span>
-  </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
@@ -688,7 +684,7 @@ function initMotion() {
   // "Speakers soon": the words slide together and fill white.
   gsap.utils.toArray(".js-outline").forEach((o, i) => {
     gsap.fromTo(o, { x: () => (i ? 1 : -1) * innerWidth * 0.18 }, { x: 0, ease: "none", scrollTrigger: { trigger: o, start: "top bottom", end: "top 35%", scrub: 1, invalidateOnRefresh: true } });
-    gsap.fromTo(o.querySelector(".fill"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", ease: "none", scrollTrigger: { trigger: o, start: "top 75%", end: "top 30%", scrub: true } });
+    gsap.fromTo(o.querySelector(".fill"), { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: o, start: "top 75%", end: "top 30%", scrub: true } });
   });
 
   // The close: letters rise with the scroll.
@@ -709,29 +705,87 @@ function initMotion() {
     const brx = gsap.quickTo(barrow, "rotationX", { duration: 0.6, ease: "power3" }), bry = gsap.quickTo(barrow, "rotationY", { duration: 0.6, ease: "power3" });
     const q = sel => document.querySelector(sel);
     const stops = [
-      [".hero", q(".dateframe")], [".intro", q(".intro .btn")], [".build", q(".steps")], [".about", q(".about .body p strong")],
+      [".hero", q(".dateframe")], [".intro", q(".intro .btn")], [".build", q(".steps")], [".about", q(".about .org svg")],
       ...gsap.utils.toArray(".card").map(c => [c, c.querySelector(".when")]),
-      [".speakers", q(".js-outline")], ["#faq", q(".know h3")], [".close", q(".close .btn")], [".foot", q(".foot-brand .brand")]
+      [".speakers", q(".speakers p")], ["#faq", q(".know h3")], [".close", q(".close .btn")], [".foot", q(".foot-brand .brand")]
     ];
-    let target = null, arrived = false;
+    const flipper = bot.querySelector(".flipper"), btag = bot.querySelector(".tag");
+    // The cursor's footprint around its tip, unflipped and flipped, measured once at rest.
+    const measure = flip => {
+      bot.classList.toggle("flip", flip); flipper.style.transition = "none"; gsap.set(bot, { x: 0, y: 0 });
+      const rs = [barrow.getBoundingClientRect(), btag.getBoundingClientRect()];
+      flipper.style.transition = "";
+      return { l: Math.min(...rs.map(r => r.left)) - 6, t: Math.min(...rs.map(r => r.top)) - 6, r: Math.max(...rs.map(r => r.right)) + 6, b: Math.max(...rs.map(r => r.bottom)) + 6 };
+    };
+    let foot = null; // measured on first use: the cursor is not laid out on a phone-width load
+    // Every line of visible text near the target, in page coordinates.
+    const textNear = (r, pad) => {
+      const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+        n.data.trim() && !n.parentElement.closest(".bot,.cursor,.loader,[hidden]") ? 1 : 2 });
+      const range = document.createRange();
+      for (let n; (n = w.nextNode());) {
+        const pr = n.parentElement.getBoundingClientRect();
+        if (pr.bottom < r.top - pad || pr.top > r.bottom + pad || pr.right < r.left - pad || pr.left > r.right + pad) continue;
+        if (getComputedStyle(n.parentElement).visibility === "hidden") continue;
+        range.selectNodeContents(n);
+        for (const q of range.getClientRects()) {
+          if (!q.width || !q.height) continue;
+          // Words on a day card buried under the next one in the stack can't be covered.
+          const top = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2), card = top && top.closest(".card");
+          if (card && !card.contains(n)) continue;
+          out.push(q);
+        }
+      }
+      return out;
+    };
+    // Pick where to stand so the cursor and its label cover no text: left of the target first (it keeps to the left), then below it, then to its right.
+    const place = (el, keep) => {
+      if (!foot || foot[0].r - foot[0].l < 40) foot = [measure(false), measure(true)];
+      // Point at the words themselves, not the box around them (a heading's box runs the full column).
+      const box = el.getBoundingClientRect(), range = document.createRange(); range.selectNodeContents(el);
+      const tr = [...range.getClientRects()].filter(q => q.width && q.height);
+      const r = tr.length && !el.matches(".btn") ? { left: Math.min(...tr.map(q => q.left)), right: Math.max(...tr.map(q => q.right)), top: box.top, bottom: box.bottom } : box;
+      const y = r.top + Math.min((r.bottom - r.top) / 2, 30), texts = textNear(r, 220);
+      const cands = [
+        { x: r.left - 8, y, flip: true }, { x: r.left - 8, y: r.top + 6, flip: true },
+        { x: r.left + 16, y: r.bottom + 6, flip: false }, { x: Math.min(r.right, r.left + 140) - 16, y: r.bottom + 6, flip: true },
+        { x: r.right + 8, y, flip: false }, { x: r.right + 8, y: r.top + 6, flip: false }
+      ];
+      // The current spot goes first, so it stays put while it is still clear.
+      if (keep) cands.unshift({ x: box.left + keep.dx, y: box.top + keep.dy, flip: keep.flip });
+      let best = null;
+      cands.forEach((c, i) => {
+        const f = foot[+c.flip], fb = { l: c.x + f.l, t: c.y + f.t, r: c.x + f.r, b: c.y + f.b };
+        let hit = fb.l < 4 || fb.r > innerWidth - 4 ? 1e6 : 0;
+        for (const q of texts) hit += Math.max(0, Math.min(fb.r, q.right) - Math.max(fb.l, q.left)) * Math.max(0, Math.min(fb.b, q.bottom) - Math.max(fb.t, q.top));
+        const cost = hit + (keep ? Math.max(0, i - 1) : i) * 0.5;
+        if (!best || cost < best.cost) best = { cost, blocked: hit > 0, dx: c.x - box.left, dy: c.y - box.top, flip: c.flip };
+      });
+      return best;
+    };
+    let target = null, spot = null, arrived = false;
     const pos = { x: innerWidth * 0.75, y: innerHeight * 0.4 };
     stops.forEach(([trigger, el]) => el && ScrollTrigger.create({ trigger, start: "top 55%", end: "bottom 55%",
-      onToggle: self => { if (self.isActive) { target = el; arrived = false; } } }));
+      onToggle: self => { if (self.isActive) { target = el; spot = null; arrived = false; } } }));
+    ScrollTrigger.addEventListener("refresh", () => { spot = null; });
     gsap.ticker.add(() => {
-      if (!target) return;
-      // Stay on the left: approach from the target's left (arrow flipped) unless that would push it off the left edge.
-      const r = target.getBoundingClientRect(), right = r.left > 120;
-      // Too wide to point at from either side (a full-width button on a phone): tap its left part from just below.
-      const inside = !right && r.right > innerWidth - 140;
-      const tx = right ? r.left - 8 : inside ? r.left + 28 : r.right + 8, ty = inside ? r.bottom - 6 : r.top + Math.min(r.height / 2, 30);
-      const onScreen = ty > 40 && ty < innerHeight - 20;
-      bot.classList.toggle("on", onScreen);
-      bot.classList.toggle("flip", right);
+      if (!target || innerWidth < 768) return;
+      const r = target.getBoundingClientRect();
+      // Things around the target keep moving (stacking cards, text easing in), so look again a few times a second.
+      const now = performance.now();
+      if ((!spot || now - spot.at > 250) && r.top < innerHeight && r.bottom > 0) {
+        spot = place(target, spot); spot.at = now;
+      }
+      if (!spot) { bot.classList.remove("on"); return; }
+      const tx = r.left + spot.dx, ty = r.top + spot.dy;
+      // Nowhere clear to stand: step away rather than sit on the words.
+      bot.classList.toggle("on", !spot.blocked && ty > 40 && ty < innerHeight - 20);
+      bot.classList.toggle("flip", spot.flip);
       const dx = (tx - pos.x) * 0.1, dy = (ty - pos.y) * 0.1;
       pos.x += dx; pos.y += dy;
       gsap.set(bot, { x: pos.x, y: pos.y });
       const clamp = gsap.utils.clamp(-40, 40);
-      bry(clamp((right ? -dx : dx) * 1.6)); brx(clamp(-dy * 1.6));
+      bry(clamp((spot.flip ? -dx : dx) * 1.6)); brx(clamp(-dy * 1.6));
       // A tap on arrival, like someone clicking what they point at.
       if (!arrived && Math.hypot(tx - pos.x, ty - pos.y) < 3) { arrived = true; bot.classList.add("down"); setTimeout(() => bot.classList.remove("down"), 180); }
     });
@@ -822,6 +876,11 @@ function choreograph3D({ THREE, U, pills, group, state }) {
   wash(".speakers", "#170838", "#3b0f5c", "#dd00ff");
   wash(".close", "#1a0a3c", "#4a1460", "#ff4fae");
 }
+</script>
+<script>
+// The address is never in the page source, so scrapers miss it; it is put together only when someone goes to use the link.
+document.querySelectorAll("a[data-m]").forEach(a => { const set = () => { a.href = "mailto:" + [...a.dataset.m].reverse().join(""); };
+  a.addEventListener("pointerdown", set); a.addEventListener("focus", set); a.addEventListener("click", set); });
 </script>
 </body>
 </html>
