@@ -52,11 +52,21 @@ html.fx.loaded .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .loader p{position:absolute;left:var(--pad);bottom:36px;font-size:14px;color:var(--text-3);letter-spacing:.02em}
 .loader .bar-line{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--g-blue),var(--g-red),var(--g-yellow),var(--g-green));transform-origin:0 50%;transform:scaleX(var(--p,0))}
 
-/* cursor */
+/* cursor: the poster's "you" pointer, extruded so it tilts in 3D as it moves */
 .cursor{display:none}
 @media (pointer:fine){
-  html.fx .cursor{display:block;position:fixed;left:0;top:0;z-index:85;width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;mix-blend-mode:difference;transition:width .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1),margin .35s cubic-bezier(.16,1,.3,1),background .3s}
-  html.fx .cursor.big{width:88px;height:88px;margin:-44px 0 0 -44px;background:#fff}
+  html.cur,html.cur a,html.cur button{cursor:none}
+  html.cur .cursor{display:block;position:fixed;left:0;top:0;z-index:85;pointer-events:none;perspective:260px}
+  .arrow{position:relative;width:36px;height:36px;margin:-3px 0 0 -4.5px;transform-style:preserve-3d;transform-origin:4px 3px;transition:scale .18s cubic-bezier(.16,1,.3,1)}
+  .arrow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .arrow .lay{fill:#7a0e8f}
+  .arrow .lay:nth-child(1){transform:translateZ(-6px);fill:#3d0650}.arrow .lay:nth-child(2){transform:translateZ(-4.5px);fill:#550870}
+  .arrow .lay:nth-child(3){transform:translateZ(-3px);fill:#6a0b82}.arrow .lay:nth-child(4){transform:translateZ(-1.5px);fill:#8a1196}
+  .arrow .top{fill:url(#ptrg);stroke:#fff;stroke-width:1.3;stroke-linejoin:round;filter:drop-shadow(0 8px 10px #0009)}
+  .tag{position:absolute;left:24px;top:27px;display:block;background:linear-gradient(90deg,#b800dc,#c4166a);color:#fff;font:600 13px var(--sans);padding:4px 10px;border-radius:7px;white-space:nowrap;box-shadow:0 6px 16px #0006,inset 0 1px 0 #ffffff40;transform-origin:0 0}
+  .cursor.flip .tag{left:auto;right:14px;transform-origin:100% 0}
+  .cursor.down .arrow{scale:.82}
+  .cursor.out{opacity:0}
 }
 
 /* progress */
@@ -188,8 +198,27 @@ html.fx .outcomes li + li{margin-top:0}
 .close p{font-size:clamp(18px,1.6vw,21px);color:var(--text-2);max-width:40ch;margin:36px auto 0}
 .close .cta{justify-content:center}
 .soon{font-size:14.5px;color:var(--text-2);margin-top:16px}
-footer{border-top:1px solid var(--line);padding:28px var(--pad) 34px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:14px;color:var(--text-3);background:#0d0633cc}
-footer .links{display:flex;gap:10px;flex-wrap:wrap}
+/* footer: a sign-off, not an afterthought */
+.foot{position:relative;margin-top:clamp(40px,6vw,80px);background:linear-gradient(180deg,#0d0633e6,#08031f);overflow:clip;container-type:inline-size}
+.foot::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--g-red) 0 25%,var(--g-blue) 0 50%,var(--g-yellow) 0 75%,var(--g-green) 0)}
+.foot-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr) auto;gap:clamp(28px,4vw,56px);padding-top:clamp(56px,7vw,96px)}
+.foot-brand p{margin-top:18px;color:var(--text-2);font-size:15.5px;max-width:30ch}
+.foot h3{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:8px;font-size:16px}
+.foot ul a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .4s cubic-bezier(.16,1,.3,1)}
+.foot ul a:hover{background-size:100% 1.5px}
+.foot ul span{color:var(--text-2)}
+.totop{display:grid;place-items:center;width:clamp(88px,9vw,120px);aspect-ratio:1;border-radius:50%;border:1.5px solid #ffffff60;text-decoration:none;font:600 14px var(--sans);text-align:center;line-height:1.2;transition:background .3s,color .3s,border-color .3s}
+.totop:hover{background:#fff;color:var(--ink);border-color:#fff}
+.totop svg{width:20px;height:20px;rotate:-90deg;margin:0 auto 4px;display:block}
+.foot-word{display:block;margin-top:clamp(48px,7vw,96px);font-weight:850;font-size:9.5cqi;line-height:.8;letter-spacing:-.045em;white-space:nowrap;text-align:center;
+  background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.foot-word.split{background:none}
+.foot-word .ch{display:inline-block;background-image:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding-block:22px 28px;border-top:1px solid var(--line);font-size:14px;color:var(--text-3)}
+.foot-base .clock b{color:var(--cy);font-weight:600}
+.foot-base i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g-green);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 #34a85380;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px #34a85300}100%{box-shadow:0 0 0 0 #34a85300}}
 
 /* responsive */
 @media (max-width:860px){
@@ -197,6 +226,8 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
   .intro-grid,.about .body,.card{grid-template-columns:1fr}
   .who li{grid-template-columns:1fr;gap:6px}
   .know{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:1/-1}
   .card{min-height:auto;border-radius:22px}
   .card ol{align-self:start}
 }
@@ -224,7 +255,9 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 <a class="skip" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="arr" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<defs><linearGradient id="ptrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ad0"/><stop offset=".55" stop-color="#e81fb0"/><stop offset="1" stop-color="#ffbe19"/></linearGradient></defs>
+  <symbol id="ptr" viewBox="0 0 24 24"><path d="M3 2l18 8-8 2.6L10 21z"/></symbol>
+  <symbol id="arr" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="ast" viewBox="0 0 100 100"><g fill="currentColor"><rect x="40" y="5" width="20" height="90" rx="10"/><rect x="40" y="5" width="20" height="90" rx="10" transform="rotate(60 50 50)"/><rect x="40" y="5" width="20" height="90" rx="10" transform="rotate(120 50 50)"/></g></symbol>
   <symbol id="spark" viewBox="0 0 24 24"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBE19"/><stop offset="1" stop-color="#DD00FF"/></linearGradient></defs><path d="M12 0c.9 6.5 4.6 10.6 12 12-7.4 1.4-11.1 5.5-12 12-.9-6.5-4.6-10.6-12-12C7.4 10.6 11.1 6.5 12 0z" fill="url(#sg)"/></symbol>
@@ -233,7 +266,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="loader" aria-hidden="true"><span class="count">00</span><p>Women in Tech 2027 · GDG on Campus UPM</p><i class="bar-line"></i></div>
-<i class="cursor" aria-hidden="true"></i>
+<div class="cursor" aria-hidden="true"><div class="arrow"><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="top"><use href="#ptr"/></svg></div><span class="tag">you</span></div>
 <i class="progress" aria-hidden="true"></i>
 
 <header class="bar">
@@ -373,13 +406,31 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
   </section>
 </main>
 
-<footer>
-  <span>Women in Tech 2027 · Beyond Boundaries: Women Who Build · GDG on Campus UPM</span>
-  <span class="links">
-    <a class="pill" href="https://www.instagram.com/gdg.upm/">Instagram</a>
-    <a class="pill" href="https://www.linkedin.com/company/gdgoc-upm/">LinkedIn</a>
-    <a class="pill" href="mailto:gdgocupm@gmail.com">Email</a>
-  </span>
+<footer class="foot">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="#top" aria-label="Google Developer Groups on Campus, Universiti Putra Malaysia, back to top"><svg aria-hidden="true"><use href="#gdg"/></svg><span class="lockup"><b>Google Developer Group</b><small>On Campus Universiti Putra Malaysia</small></span></a>
+      <p>Women in Tech 2027: Beyond Boundaries, Women Who Build.</p>
+    </div>
+    <div>
+      <h3>The day</h3>
+      <ul><li><span>Sun 10 Jan 2027</span></li><li><span>8 AM to 6 PM</span></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=FSKTM+Universiti+Putra+Malaysia">FSKTM, UPM Serdang</a></li></ul>
+    </div>
+    <div>
+      <h3>On this page</h3>
+      <ul><li><a href="#build">What you leave with</a></li><li><a href="#agenda">Schedule</a></li><li><a href="#faq">Good to know</a></li><li><a href="#register">Register</a></li></ul>
+    </div>
+    <div>
+      <h3>Follow</h3>
+      <ul><li><a href="https://www.instagram.com/gdg.upm/">Instagram</a></li><li><a href="https://www.linkedin.com/company/gdgoc-upm/">LinkedIn</a></li><li><a href="mailto:gdgocupm@gmail.com">gdgocupm@gmail.com</a></li></ul>
+    </div>
+    <a class="totop mag" href="#top"><span><svg aria-hidden="true"><use href="#arr"/></svg>Back<br>to top</span></a>
+  </div>
+  <p class="foot-word" aria-hidden="true">WOMEN WHO BUILD</p>
+  <div class="wrap foot-base">
+    <span>© 2027 GDG on Campus UPM</span>
+    <span class="clock"><i></i>Serdang <b class="js-clock">--:--</b> MYT, local time at the venue</span>
+  </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
@@ -402,6 +453,12 @@ const start = new Date("2027-01-10T08:00:00+08:00");
 const days = Math.ceil((start - Date.now()) / 864e5);
 const label = days > 1 ? days + " days" : days === 1 ? "Tomorrow" : Date.now() < start.getTime() + 10 * 36e5 ? "Today" : "Thanks for building";
 document.querySelectorAll(".js-countdown").forEach(el => el.textContent = label);
+
+// Local time at the venue in the footer.
+const clock = document.querySelector(".js-clock");
+const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kuala_Lumpur", hour: "2-digit", minute: "2-digit" });
+const tickClock = () => clock.textContent = fmt.format(new Date());
+tickClock(); setInterval(tickClock, 15000);
 
 const bar = document.querySelector(".bar");
 const solid = () => bar.classList.toggle("is-solid", scrollY > innerHeight * 0.6);
@@ -629,12 +686,39 @@ function initMotion() {
   const rt = SplitText.create(".regtitle", { type: "chars,lines", mask: "lines" });
   gsap.from(rt.chars, { yPercent: 115, rotate: 10, stagger: 0.03, ease: "none", scrollTrigger: { trigger: ".regtitle", start: "top 92%", end: "top 40%", scrub: 1 } });
 
-  // Desktop pointer: custom cursor and magnetic Register buttons.
+  // Footer: the sign-off letters rise one by one and the columns follow.
+  const fwEl = document.querySelector(".foot-word"), fw = SplitText.create(fwEl, { type: "chars", charsClass: "ch" }).chars;
+  // Each letter carries its slice of the one gradient, so the word still reads as one sweep.
+  const fwW = fwEl.scrollWidth; fwEl.classList.add("split");
+  fw.forEach(c => { c.style.backgroundSize = fwW + "px 100%"; c.style.backgroundPosition = -c.offsetLeft + "px 0"; });
+  gsap.from(fw, { yPercent: 100, autoAlpha: 0, stagger: 0.035, ease: "none", scrollTrigger: { trigger: ".foot-word", start: "top bottom", end: "bottom bottom", scrub: 1 } });
+  gsap.from(".foot-top > *", { y: 40, autoAlpha: 0, duration: 1.2, stagger: 0.08, ease, scrollTrigger: { trigger: ".foot", start: "top 85%" } });
+
+  // Desktop pointer: the poster's "you" cursor. The arrow sits exactly on the pointer; speed tilts it in 3D and the tag trails behind.
   if (matchMedia("(pointer: fine)").matches) {
-    const cur = document.querySelector(".cursor");
-    const cx = gsap.quickTo(cur, "x", { duration: 0.35, ease: "power3" }), cy = gsap.quickTo(cur, "y", { duration: 0.35, ease: "power3" });
-    addEventListener("pointermove", e => { cx(e.clientX); cy(e.clientY); });
-    document.querySelectorAll("a, button, summary").forEach(el => { el.addEventListener("pointerenter", () => cur.classList.add("big")); el.addEventListener("pointerleave", () => cur.classList.remove("big")); });
+    root.classList.add("cur"); // the native cursor hides only once this one is running
+    const cur = document.querySelector(".cursor"), arrow = cur.querySelector(".arrow"), tag = cur.querySelector(".tag");
+    const rx = gsap.quickTo(arrow, "rotationX", { duration: 0.5, ease: "power3" }), ry = gsap.quickTo(arrow, "rotationY", { duration: 0.5, ease: "power3" });
+    const tx = gsap.quickTo(tag, "x", { duration: 0.45, ease: "power3" }), ty = gsap.quickTo(tag, "y", { duration: 0.45, ease: "power3" });
+    const clamp = gsap.utils.clamp(-40, 40);
+    let lx = 0, ly = 0, rest;
+    addEventListener("pointermove", e => {
+      const vx = e.clientX - lx, vy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+      gsap.set(cur, { x: lx, y: ly });
+      cur.classList.remove("out");
+      cur.classList.toggle("flip", lx > innerWidth - 150); // keep the tag on screen near the right edge
+      ry(clamp(vx * 2.2)); rx(clamp(-vy * 2.2)); tx(clamp(-vx * 1.5)); ty(clamp(-vy * 1.5));
+      clearTimeout(rest); rest = setTimeout(() => { rx(0); ry(0); tx(0); ty(0); }, 60);
+    });
+    document.documentElement.addEventListener("pointerleave", () => cur.classList.add("out"));
+    addEventListener("pointerdown", () => cur.classList.add("down"));
+    addEventListener("pointerup", () => cur.classList.remove("down"));
+    // The tag says what a click will do.
+    const say = text => { if (tag.textContent === text) return; tag.textContent = text; gsap.fromTo(tag, { scale: 0.7 }, { scale: 1, duration: 0.5, ease: "back.out(2.5)" }); };
+    document.querySelectorAll("a, button").forEach(el => {
+      el.addEventListener("pointerenter", () => say(el.classList.contains("js-register") ? "Register" : el.classList.contains("totop") ? "Up we go" : "Open"));
+      el.addEventListener("pointerleave", () => say("you"));
+    });
     document.querySelectorAll(".mag").forEach(b => {
       const x = gsap.quickTo(b, "x", { duration: 0.5, ease: "power3" }), y = gsap.quickTo(b, "y", { duration: 0.5, ease: "power3" });
       b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.3); y((e.clientY - r.top - r.height / 2) * 0.4); });
