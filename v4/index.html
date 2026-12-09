@@ -650,7 +650,9 @@ async function initMotion() {
   // Set up in a few slices with a pause between, so no single task blocks a phone for long; the hero goes first.
   const slice = () => new Promise(r => setTimeout(r, 0));
   const ease = "expo.out";
-  const lenis = new Lenis({ lerp: 0.08, syncTouch: true, syncTouchLerp: 0.075 });
+  // Smoothing for wheels and trackpads only: touch keeps the phone's own flick physics, which Lenis's touch inertia overshoots.
+  const lenis = new Lenis({ lerp: 0.08 });
+  ScrollTrigger.config({ ignoreMobileResize: true });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
