@@ -82,12 +82,6 @@ html.fx .bot.on{opacity:1}
 .bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:transform .6s cubic-bezier(.16,1,.3,1),background .4s}
 .bar.is-solid{background:#120842e6;border-bottom:1px solid var(--line)}
 .bar.is-hidden{transform:translateY(-100%)}
-/* GDGoC lockup, per the GDGoC brand guide: mark, group name, campus line in Google blue */
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;color:#fff}
-.brand > svg{width:56px;height:31px;flex-shrink:0}
-.lockup{display:flex;flex-direction:column;line-height:1.12}
-.lockup b{font-weight:500;font-size:17px;letter-spacing:-.005em;white-space:nowrap}
-.lockup small{font-weight:500;font-size:11.5px;color:#57caff;white-space:nowrap}
 
 /* buttons: crisp white slab; hover sweeps in a flat magenta and raises the poster's selection handles */
 .btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--sans);color:var(--ink);white-space:nowrap;padding:13px 22px;border-radius:3px;background:#fff;transition:color .35s,transform .2s}
@@ -237,6 +231,11 @@ html.fx .outcomes li + li{margin-top:0}
 .loader .count{padding-inline:.1em}
 .foot-word .ch{padding-inline:.1em;margin-inline:-.1em}
 
+/* the chapter's official horizontal logo for dark backgrounds, used as supplied; negative margins trim its transparent canvas (visible area 1684x206 of 1920x390) */
+.brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0;--lh:30px}
+.brand .logo{display:block;height:calc(var(--lh) * 390 / 206);width:auto;margin:calc(var(--lh) * -94 / 206) calc(var(--lh) * -126 / 206) calc(var(--lh) * -90 / 206) calc(var(--lh) * -110 / 206)}
+@media (max-width:420px){.brand{--lh:25px}}
+
 /* responsive */
 @media (max-width:860px){
   :root{--bar:64px}
@@ -259,7 +258,6 @@ html.fx .outcomes li + li{margin-top:0}
   .card ol li{grid-template-columns:76px 1fr;gap:12px}
 }
 @media (max-width:420px){
-  .brand{gap:8px}.brand > svg{width:44px;height:25px}.lockup b{font-size:14px}.lockup small{font-size:10px}
   .bar .btn{padding:10px 16px;font-size:14px}
   .btn-lg{width:100%;justify-content:center;white-space:normal;text-align:center}
 }
@@ -288,9 +286,8 @@ html.fx .outcomes li + li{margin-top:0}
 <i class="progress" aria-hidden="true"></i>
 
 <header class="bar">
-  <a class="brand" href="#top" aria-label="Google Developer Groups on Campus Universiti Putra Malaysia, back to top">
-    <svg aria-hidden="true"><use href="#gdg"/></svg>
-    <span class="lockup"><b>Google Developer Groups</b><small>On Campus Universiti Putra Malaysia</small></span>
+  <a class="brand" href="#top" aria-label="Google Developer Group, Universiti Putra Malaysia, back to top">
+    <img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390">
   </a>
   <a class="btn js-register" href="#register">Register</a>
 </header>
@@ -347,7 +344,7 @@ html.fx .outcomes li + li{margin-top:0}
       <div>
         <p class="js-wipe">Many people have an idea for an app but not the skills or support to build it. At <strong>Women in Tech 2027</strong> you learn by building one, with women who work in tech beside you.</p>
         <div class="org js-rise"><svg aria-hidden="true"><use href="#gdg"/></svg>
-          <p>Organised by <strong>Google Developer Groups on Campus Universiti Putra Malaysia</strong>, the student tech community at UPM. Held with Kesatuan Mahasiswa and the Student Affairs Division (BHEP), UPM.</p></div>
+          <p>Organised by <strong>Google Developer Group on Campus Universiti Putra Malaysia</strong>, the student tech community at UPM. Held with Kesatuan Mahasiswa and the Student Affairs Division (BHEP), UPM.</p></div>
       </div>
       <ul class="who">
         <li class="js-wipe"><b>Any background</b><span>Women of any age or field of study who are curious about tech.</span></li>
@@ -427,7 +424,7 @@ html.fx .outcomes li + li{margin-top:0}
 <footer class="foot">
   <div class="wrap foot-top">
     <div class="foot-brand">
-      <a class="brand" href="#top" aria-label="Google Developer Groups on Campus Universiti Putra Malaysia, back to top"><svg aria-hidden="true"><use href="#gdg"/></svg><span class="lockup"><b>Google Developer Groups</b><small>On Campus Universiti Putra Malaysia</small></span></a>
+      <a class="brand" href="#top" aria-label="Google Developer Group, Universiti Putra Malaysia, back to top"><img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390"></a>
       <p>Women in Tech 2027: Beyond Boundaries, Women Who Build.</p>
     </div>
     <div>
