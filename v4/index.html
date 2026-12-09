@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Women in Tech 2027 · GDGoC UPM</title>
-<meta name="description" content="Women in Tech 2027 · Beyond Boundaries: Women Who Build. A build day at the Faculty of Computer Science and Information Technology, UPM, where women of any background build an app prototype in teams. Sunday, 10 January 2027. No coding experience needed.">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/favicon-wit.svg">
+<title>Women in Tech 2027 | GDGoC UPM</title>
+<meta name="description" content="Women in Tech 2027, Beyond Boundaries: Women Who Build. A build day at the Faculty of Computer Science and Information Technology, UPM, where women of any background build an app prototype in teams. Sunday, 10 January 2027. No coding experience needed.">
 <meta name="theme-color" content="#120842">
 <script>
   // Motion build only when the visitor allows motion; a safety timer clears the loader if the libraries never arrive.
@@ -46,7 +47,7 @@ html.gl-on body{background:none}
 
 /* preloader */
 .loader{display:none}
-html.fx .loader{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--ink);transition:clip-path 1.1s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
+html.fx .loader{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--ink);transition:clip-path .8s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
 html.fx.loaded .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .loader .count{font-weight:850;font-size:clamp(96px,22vw,300px);line-height:.8;letter-spacing:-.05em;background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
 .loader p{position:absolute;left:var(--pad);bottom:36px;font-size:14px;color:var(--text-3);letter-spacing:.02em}
@@ -289,7 +290,7 @@ html.fx .outcomes li + li{margin-top:0}
 </svg>
 
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="loader" aria-hidden="true"><span class="count">00</span><p>Women in Tech 2027 · GDGoC UPM</p><i class="bar-line"></i></div>
+<div class="loader" aria-hidden="true"><span class="count">00</span><p>Women in Tech 2027 by GDGoC UPM</p><i class="bar-line"></i></div>
 <div class="cursor" aria-hidden="true"><div class="arrow"><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="top"><use href="#ptr"/></svg></div><span class="tag">you</span></div>
 <div class="bot" aria-hidden="true"><div class="flipper"><div class="arrow"><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="top"><use href="#ptr"/></svg></div></div><span class="tag">GDGoC UPM</span></div>
 <i class="progress" aria-hidden="true"></i>
@@ -304,7 +305,7 @@ html.fx .outcomes li + li{margin-top:0}
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="mark">
-      <h1 class="word" id="hero-title"><span class="w">WOMEN</span><span class="t">in <span class="px">Tech</span></span></h1>
+      <h1 class="word" id="hero-title" aria-label="Women in Tech"><span class="w">WOMEN</span><span class="t">in <span class="px">Tech</span></span></h1>
       <div class="meta">
         <p class="dateframe"><i></i><i></i><i></i><i></i><time datetime="2027-01-10">SUNDAY, 10 JANUARY 2027</time></p>
         <p class="tagline"><span>Beyond</span><span>boundaries:</span><span>women who build</span></p>
@@ -491,30 +492,39 @@ async function boot() {
   gsap.registerPlugin(ScrollTrigger, SplitText);
   const loader = document.querySelector(".loader"), count = loader.querySelector(".count");
   const shown = { p: 0 };
-  const tick = gsap.to(shown, { p: 90, duration: 1.4, ease: "power2.out", onUpdate: paint });
+  const tick = gsap.to(shown, { p: 90, duration: 0.55, ease: "power2.out", onUpdate: paint });
   function paint() { count.textContent = String(Math.round(shown.p)).padStart(2, "0"); loader.style.setProperty("--p", shown.p / 100); }
 
-  // The 3D scene loads alongside; the loader waits for it at most 2.5 s, and a late scene joins when it arrives.
-  const scenePromise = initScene().then(sc => { root.classList.add("gl-on"); return sc; }).catch(err => { console.warn("3D scene off:", err); return null; });
-  const scene = await Promise.race([scenePromise, new Promise(r => setTimeout(r, 2500))]);
   await document.fonts.ready;
   // Timers, not tween completion, gate the reveal: a backgrounded tab throttles animation frames and must not stall the page.
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  await Promise.race([tick, sleep(1500)]);
-  gsap.to(shown, { p: 100, duration: 0.35, ease: "power1.in", onUpdate: paint });
-  await sleep(380);
+  await Promise.race([tick, sleep(600)]);
+  gsap.to(shown, { p: 100, duration: 0.25, ease: "power1.in", onUpdate: paint });
+  await sleep(280);
   root.classList.add("loaded");
-  initMotion();
-  (scene === undefined ? scenePromise : Promise.resolve(scene)).then(sc => { if (sc) { choreograph3D(sc); ScrollTrigger.refresh(); } });
+  await initMotion();
+  // The 3D scene starts only once the hero is on its way, so building it never holds up the first screen; the pills fly in when it is ready.
+  // On touch screens it waits for the first touch or scroll, so a phone spends nothing on WebGL until the visitor moves.
+  const startScene = () => initScene().then(sc => { root.classList.add("gl-on"); choreograph3D(sc); }).catch(err => console.warn("3D scene off:", err));
+  if (matchMedia("(pointer: coarse)").matches) {
+    const go = () => { ["touchstart", "scroll", "pointerdown", "keydown"].forEach(e => removeEventListener(e, go)); startScene(); };
+    ["touchstart", "scroll", "pointerdown", "keydown"].forEach(e => addEventListener(e, go, { passive: true }));
+  } else startScene();
 }
 
 // ---------- WebGL: a live poster-glow background plus the four GDG pills in 3D ----------
 async function initScene() {
+  // Built in small steps with a pause between each, so a phone never stalls on one long task.
+  const slice = () => new Promise(r => setTimeout(r, 0));
   const THREE = await import("three");
+  await slice();
   const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
   const canvas = document.getElementById("gl");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  // No GPU (software WebGL such as SwiftShader or llvmpipe): every frame would be drawn on the main thread, so keep the CSS background instead.
+  const gl = renderer.getContext(), dbg = gl.getExtension("WEBGL_debug_renderer_info");
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "")) { renderer.dispose(); renderer.forceContextLoss(); throw new Error("software WebGL"); }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 768 ? 1.25 : 1.5));
   renderer.autoClear = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -564,17 +574,20 @@ async function initScene() {
     fragmentShader: "uniform sampler2D tMap; uniform float uTime; varying vec2 vUv; void main(){vec3 c=texture2D(tMap,vUv).rgb; c+=(fract(sin(dot(gl_FragCoord.xy+uTime,vec2(12.9898,78.233)))*43758.5453)-.5)*.035; gl_FragColor=vec4(c,1.);}"
   })));
 
+  await slice();
   // Pills: the GDG mark's four capsules, glossy, in Google's colours.
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+  await slice();
   const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100); cam.position.z = 9;
   scene.add(new THREE.AmbientLight(0xffffff, 0.35));
   const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 6); scene.add(key);
   const rim = new THREE.DirectionalLight(0xdd00ff, 1.2); rim.position.set(-5, -2, -3); scene.add(rim);
 
   const group = new THREE.Group(); scene.add(group);
-  const geo = new THREE.CapsuleGeometry(0.33, 0.96, 24, 48);
+  const geo = new THREE.CapsuleGeometry(0.33, 0.96, 12, 32);
   const A = 35.7 * Math.PI / 180;
   // Assembled positions measured from the official mark (units: mark width / 3.46).
   const specs = [
@@ -601,6 +614,9 @@ async function initScene() {
   }
   addEventListener("resize", resize); resize();
 
+  // Compile every shader off the main thread where the browser allows it, rather than stalling the first frame.
+  await renderer.compileAsync(scene, cam); await slice();
+  await renderer.compileAsync(bgScene, bgCam); await renderer.compileAsync(blitScene, bgCam); await slice();
   const clock = new THREE.Clock();
   let running = true;
   document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) loop(); });
@@ -624,7 +640,9 @@ async function initScene() {
 }
 
 // ---------- Scroll choreography ----------
-function initMotion() {
+async function initMotion() {
+  // Set up in a few slices with a pause between, so no single task blocks a phone for long; the hero goes first.
+  const slice = () => new Promise(r => setTimeout(r, 0));
   const ease = "expo.out";
   const lenis = new Lenis({ lerp: 0.08, syncTouch: true, syncTouchLerp: 0.075 });
   lenis.on("scroll", ScrollTrigger.update);
@@ -641,17 +659,18 @@ function initMotion() {
 
   // Hero entrance after the loader wipes away.
   const word = document.querySelector(".word"), w = word.querySelector(".w"), t = word.querySelector(".t");
-  const chars = SplitText.create(w, { type: "chars", charsClass: "ch" }).chars;
+  const chars = SplitText.create(w, { type: "chars", charsClass: "ch", aria: "hidden" }).chars;
   const ww = w.offsetWidth; w.classList.add("split");
   chars.forEach(c => { c.style.backgroundSize = ww + "px 100%"; c.style.backgroundPosition = -c.offsetLeft + "px 0"; });
-  gsap.timeline({ defaults: { ease }, delay: 0.55 })
-    .from(chars, { yPercent: 115, rotate: 10, duration: 1.5, stagger: 0.07, clearProps: "transform" })
-    .from(t, { xPercent: -8, autoAlpha: 0, duration: 1.3 }, 0.4)
-    .call(() => t.classList.add("flick"), null, 0.8).call(() => t.classList.remove("flick"), null, 0.88)
-    .call(() => t.classList.add("flick"), null, 0.95).call(() => t.classList.remove("flick"), null, 1.02)
-    .from(".dateframe", { clipPath: "inset(0 100% 0 0)", duration: 1.1 }, 0.75)
-    .from(".tagline span", { y: 30, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 0.85)
-    .from(".cue", { autoAlpha: 0, duration: 1 }, 1.3);
+  gsap.timeline({ defaults: { ease }, delay: 0.3 })
+    .from(chars, { yPercent: 115, rotate: 10, duration: 1, stagger: 0.05, clearProps: "transform" })
+    .from(t, { xPercent: -8, autoAlpha: 0, duration: 0.9 }, 0.25)
+    .call(() => t.classList.add("flick"), null, 0.55).call(() => t.classList.remove("flick"), null, 0.62)
+    .call(() => t.classList.add("flick"), null, 0.68).call(() => t.classList.remove("flick"), null, 0.74)
+    .from(".dateframe", { clipPath: "inset(0 100% 0 0)", duration: 0.8 }, 0.45)
+    .from(".tagline span", { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.5)
+    .from(".cue", { yPercent: 40, clipPath: "inset(0 0 100% 0)", duration: 0.8 }, 0.8);
+  await slice();
   // Leaving the hero: the wordmark sinks back and blurs as the page moves on.
   gsap.to(".mark", { yPercent: 18, scale: 0.92, filter: "blur(6px)", autoAlpha: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
@@ -665,6 +684,7 @@ function initMotion() {
     skew(gsap.utils.clamp(-14, 14, v / -180));
   } });
 
+  await slice();
   // The build: pinned while the outcomes play in turn and the pills click together into the GDG mark.
   const outs = gsap.utils.toArray(".outcomes li"), dots = gsap.utils.toArray(".steps i");
   gsap.set(outs.slice(1), { autoAlpha: 0, y: 40 });
@@ -676,15 +696,19 @@ function initMotion() {
   });
   buildTl.to({}, { duration: 0.6 });
 
+  await slice();
   // Running text wipes up from behind a clip, keeping the browser's own line breaks.
   gsap.utils.toArray(".js-wipe").forEach(el => gsap.from(el, { yPercent: 30, clipPath: "inset(0 0 100% 0)", autoAlpha: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
   gsap.utils.toArray(".js-rise").forEach(el => gsap.from(el, { y: 48, autoAlpha: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
+  await slice();
   // Big headings fill in word by word.
   gsap.utils.toArray(".js-fill").forEach(h => {
     const words = SplitText.create(h, { type: "words" }).words;
-    gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: h, start: "top 85%", end: "bottom 45%", scrub: true } });
+    // immediateRender off: headings stay full strength until they scroll in, and the dim start state begins at the screen's bottom edge, where nobody reads yet.
+    gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: "none", immediateRender: false, scrollTrigger: { trigger: h, start: "top bottom", end: "bottom 45%", scrub: true } });
   });
 
+  await slice();
   // The day: each card stacks over the last, which sinks back and dims.
   const cards = gsap.utils.toArray(".card");
   cards.forEach((c, i) => {
@@ -695,16 +719,19 @@ function initMotion() {
     gsap.from(c.querySelector(".when"), { yPercent: 60, autoAlpha: 0, duration: 1.2, ease, scrollTrigger: { trigger: c, start: "top 75%" } });
   });
 
+  await slice();
   // "Speakers soon": the words slide together and fill white.
   gsap.utils.toArray(".js-outline").forEach((o, i) => {
     gsap.fromTo(o, { x: () => (i ? 1 : -1) * innerWidth * 0.18 }, { x: 0, ease: "none", scrollTrigger: { trigger: o, start: "top bottom", end: "top 35%", scrub: 1, invalidateOnRefresh: true } });
     gsap.fromTo(o.querySelector(".fill"), { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: o, start: "top 75%", end: "top 30%", scrub: true } });
   });
 
+  await slice();
   // The close: letters rise with the scroll.
   const rt = SplitText.create(".regtitle", { type: "words,chars,lines", mask: "lines", linesClass: "rl" });
   gsap.from(rt.chars, { yPercent: 115, rotate: 10, stagger: 0.03, ease: "none", scrollTrigger: { trigger: ".regtitle", start: "top 92%", end: "top 40%", scrub: 1 } });
 
+  await slice();
   // Footer: the sign-off letters rise one by one and the columns follow.
   const fwEl = document.querySelector(".foot-word"), fw = SplitText.create(fwEl, { type: "chars", charsClass: "ch" }).chars;
   // Each letter carries its slice of the one gradient, so the word still reads as one sweep.
@@ -713,6 +740,7 @@ function initMotion() {
   gsap.from(fw, { yPercent: 100, autoAlpha: 0, stagger: 0.035, ease: "none", scrollTrigger: { trigger: ".foot-word", start: "top bottom", end: "bottom bottom", scrub: 1 } });
   gsap.from(".foot-top > *", { y: 40, autoAlpha: 0, duration: 1.2, stagger: 0.08, ease, scrollTrigger: { trigger: ".foot", start: "top 85%" } });
 
+  await slice();
   // The GDGoC UPM cursor: as each section arrives it glides over and points at one thing there. It keeps to the left side of the screen, pointing rightwards at each target from its left.
   {
     const bot = document.querySelector(".bot"), barrow = bot.querySelector(".arrow");
@@ -733,8 +761,8 @@ function initMotion() {
     };
     let foot = null; // measured on first use: the cursor is not laid out on a phone-width load
     // Every line of visible text near the target, in page coordinates.
-    const textNear = (r, pad) => {
-      const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+    const textNear = (r, pad, root) => {
+      const out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
         n.data.trim() && !n.parentElement.closest(".bot,.cursor,.loader,[hidden]") ? 1 : 2 });
       const range = document.createRange();
       for (let n; (n = w.nextNode());) {
@@ -759,7 +787,7 @@ function initMotion() {
       const box = el.getBoundingClientRect(), range = document.createRange(); range.selectNodeContents(el);
       const tr = [...range.getClientRects()].filter(q => q.width && q.height);
       const r = tr.length && !el.matches(".btn") ? { left: Math.min(...tr.map(q => q.left)), right: Math.max(...tr.map(q => q.right)), top: box.top, bottom: box.bottom } : box;
-      const y = r.top + Math.min((r.bottom - r.top) / 2, 30), texts = textNear(r, 220);
+      const y = r.top + Math.min((r.bottom - r.top) / 2, 30), texts = textNear(r, 220, el.closest(".card,section,footer") || document.body);
       const cands = [
         { x: r.left - 8, y, flip: true }, { x: r.left - 8, y: r.top + 6, flip: true },
         { x: r.left + 16, y: r.bottom + 6, flip: false }, { x: Math.min(r.right, r.left + 140) - 16, y: r.bottom + 6, flip: true },
@@ -787,7 +815,7 @@ function initMotion() {
       const r = target.getBoundingClientRect();
       // Things around the target keep moving (stacking cards, text easing in), so look again a few times a second.
       const now = performance.now();
-      if ((!spot || now - spot.at > 250) && r.top < innerHeight && r.bottom > 0) {
+      if ((!spot || now - spot.at > 600) && r.top < innerHeight && r.bottom > 0) {
         spot = place(target, spot); spot.at = now;
       }
       if (!spot) { bot.classList.remove("on"); return; }
