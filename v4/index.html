@@ -154,6 +154,10 @@ html.fx .outcomes li + li{margin-top:0}
 
 /* about */
 .about{padding-block:clamp(100px,12vw,180px)}
+/* Keywords in the big headings carry the hero's magenta-to-amber sweep; split words each take it, so the scroll fade still dims them. */
+.hl,.hl .wd{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em;margin-bottom:-.12em;padding-right:.04em;margin-right:-.04em}
+.hl .rc{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb)) no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl:has(.wd),.hl .wd:has(.rc){background:none}
 .big{font-weight:850;font-size:clamp(42px,6.4vw,96px);line-height:1;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
 .about .body{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(32px,6vw,96px);margin-top:clamp(48px,7vw,96px)}
 .about p{color:var(--text-2);max-width:44ch;font-size:18px}
@@ -340,7 +344,7 @@ html.fx .outcomes li + li{margin-top:0}
 
   <section class="build" id="build" aria-labelledby="build-title">
     <div class="wrap">
-      <h2 id="build-title">By 6:00 PM you leave with</h2>
+      <h2 id="build-title">By <span class="hl">6:00 PM</span> you leave with</h2>
       <ol class="outcomes">
         <li>A working app prototype<small>Designed with AI tools and built by your team of 5.</small></li>
         <li>Building skills<small>UI/UX design, app development, databases and cloud services.</small></li>
@@ -351,7 +355,7 @@ html.fx .outcomes li + li{margin-top:0}
   </section>
 
   <section class="about wrap" id="about" aria-labelledby="about-title">
-    <h2 class="big js-fill" id="about-title">For women who have an idea and want to build it.</h2>
+    <h2 class="big js-fill" id="about-title">For women who have an idea and want to <span class="hl">build it.</span></h2>
     <div class="body">
       <div>
         <p class="js-wipe">Many people have an idea for an app but not the skills or support to build it. At <strong>Women in Tech 2027</strong> you learn by building one, with women who work in tech beside you.</p>
@@ -369,7 +373,7 @@ html.fx .outcomes li + li{margin-top:0}
   <section class="day" id="agenda" aria-labelledby="day-title">
     <div class="wrap">
       <div class="day-head">
-        <h2 class="big js-fill" id="day-title">From idea to prototype in one day.</h2>
+        <h2 class="big js-fill" id="day-title">From idea to <span class="hl">prototype</span> in one day.</h2>
         <p class="js-wipe">Sunday, 10 January 2027 at the Faculty of Computer Science and Information Technology, UPM. Times may change.</p>
       </div>
       <div class="cards">
@@ -428,7 +432,7 @@ html.fx .outcomes li + li{margin-top:0}
   </section>
 
   <section class="close wrap" id="register" aria-labelledby="reg-title">
-    <h2 class="regtitle" id="reg-title">Come build<br>with us.</h2>
+    <h2 class="regtitle" id="reg-title">Come <span class="hl">build</span><br>with us.</h2>
     <p>80 places. Registration closes when they fill. Starts in <b class="js-countdown" style="color:var(--cy);font-weight:600">10 Jan 2027</b>.</p>
     <div class="cta">
       <a class="btn btn-lg js-register js-register-final mag" href="#register">Register for Women in Tech 2027 <svg aria-hidden="true"><use href="#arr"/></svg></a>
@@ -705,7 +709,12 @@ async function initMotion() {
   await slice();
   // Big headings fill in word by word.
   gsap.utils.toArray(".js-fill").forEach(h => {
-    const words = SplitText.create(h, { type: "words" }).words;
+    const words = SplitText.create(h, { type: "words", wordsClass: "wd" }).words;
+    // A keyword of several words shares one sweep: each word shows its slice of it.
+    h.querySelectorAll(".hl").forEach(hl => {
+      const box = hl.getBoundingClientRect();
+      hl.querySelectorAll(".wd").forEach(w => { w.style.backgroundSize = box.width + "px 100%"; w.style.backgroundPosition = (box.left - w.getBoundingClientRect().left) + "px 0"; w.style.backgroundRepeat = "no-repeat"; });
+    });
     // immediateRender off: headings stay full strength until they scroll in, and the dim start state begins at the screen's bottom edge, where nobody reads yet.
     gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: "none", immediateRender: false, scrollTrigger: { trigger: h, start: "top bottom", end: "bottom 45%", scrub: true } });
   });
@@ -730,7 +739,12 @@ async function initMotion() {
 
   await slice();
   // The close: letters rise with the scroll.
-  const rt = SplitText.create(".regtitle", { type: "words,chars,lines", mask: "lines", linesClass: "rl" });
+  const rt = SplitText.create(".regtitle", { type: "words,chars,lines", mask: "lines", linesClass: "rl", charsClass: "rc" });
+  // Each rising letter of a keyword carries its own slice of the one sweep, so the word still reads as one gradient.
+  document.querySelectorAll(".regtitle .hl").forEach(hl => {
+    const box = hl.getBoundingClientRect();
+    hl.querySelectorAll(".rc").forEach(c => { c.style.backgroundSize = box.width + "px 100%"; c.style.backgroundPosition = (box.left - c.getBoundingClientRect().left) + "px 0"; });
+  });
   gsap.from(rt.chars, { yPercent: 115, rotate: 10, stagger: 0.03, ease: "none", scrollTrigger: { trigger: ".regtitle", start: "top 92%", end: "top 40%", scrub: 1 } });
 
   await slice();
