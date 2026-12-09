@@ -732,7 +732,10 @@ async function initMotion() {
   const fitDeck = () => {
     cards.forEach(c => { c.style.top = c.style.marginTop = c.style.marginBottom = ""; });
     const pin = parseFloat(getComputedStyle(cards[0]).top);
-    const tops = cards.map(c => Math.min(pin, innerHeight - c.offsetHeight - 16));
+    // Safari's toolbar collapses while you scroll down through the deck, so fit cards to that taller screen (100lvh), not innerHeight.
+    const probe = document.body.appendChild(Object.assign(document.createElement("div"), { style: "position:fixed;top:0;height:100lvh;visibility:hidden;pointer-events:none" }));
+    const screenH = probe.offsetHeight || innerHeight; probe.remove();
+    const tops = cards.map(c => Math.min(pin, screenH - c.offsetHeight - 16));
     const release = Math.max(...cards.map((c, i) => tops[i] + c.offsetHeight));
     cards.forEach((c, i) => {
       c.style.top = tops[i] + "px";
