@@ -174,6 +174,7 @@ html.fx .outcomes li + li{margin-top:0}
 .day-head{margin-bottom:clamp(40px,5vw,72px)}
 .day-head p{color:var(--text-2);max-width:48ch;margin-top:20px;font-size:18px}
 .cards{display:grid;gap:clamp(24px,3vw,40px);padding-bottom:clamp(80px,10vw,140px)}
+.cards::after{content:"";height:var(--tail,0px);margin-top:calc(-1 * clamp(24px,3vw,40px))} /* room for the last card to climb to the sticky top: a sticky card cannot travel into padding */
 .card{position:sticky;top:calc(var(--bar) + 16px);min-height:min(64svh,600px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,80px);padding:clamp(28px,4vw,56px);border-radius:28px;
   background:linear-gradient(160deg,#241272,#170a52 60%);border:1px solid #ffffff1f;transform-origin:50% 0;overflow:hidden}
 .card::after{content:"";position:absolute;inset:0;background:#0b0430;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
@@ -724,6 +725,9 @@ async function initMotion() {
   await slice();
   // The day: each card stacks over the last, which sinks back and dims.
   const cards = gsap.utils.toArray(".card");
+  const deck = document.querySelector(".cards"), last = cards[cards.length - 1];
+  const fitTail = () => deck.style.setProperty("--tail", Math.max(0, innerHeight - last.offsetHeight - parseFloat(getComputedStyle(last).top)) + "px");
+  fitTail(); ScrollTrigger.addEventListener("refreshInit", fitTail);
   cards.forEach((c, i) => {
     const next = cards[i + 1];
     if (next) gsap.to(c, { scale: 0.9, "--dim": 0.6, ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top " + (innerWidth > 767 ? 88 : 80), scrub: true } });
