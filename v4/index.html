@@ -725,35 +725,40 @@ async function initMotion() {
   await slice();
   // The day: each card stacks over the last, which sinks back and dims.
   const cards = gsap.utils.toArray(".card");
-  // A sticky card lets go when the deck's end reaches the bottom of its margin box, so cards of different heights would leave one by one.
-  // Each card's bottom margin makes its margin box as tall as the tallest card, and the next card is pulled up by the same amount so the spacing
-  // stays as designed: every card lets go at the same moment, right as the last one lands, and the stack leaves as one.
+  // Each card pins at the CSS top (under the nav), or higher if it is too tall to show whole there, so its bottom edge always comes into view
+  // before the next card covers it. A sticky card lets go when the deck's end reaches the bottom of its margin box, so each card's bottom
+  // margin evens those out (the next card is pulled up by the same amount, keeping the spacing as designed): every card lets go at the same
+  // moment, right as the last one lands, and the stack leaves as one.
   const fitDeck = () => {
-    cards.forEach(c => { c.style.marginTop = c.style.marginBottom = ""; });
-    const tallest = Math.max(...cards.map(c => c.offsetHeight));
+    cards.forEach(c => { c.style.top = c.style.marginTop = c.style.marginBottom = ""; });
+    const pin = parseFloat(getComputedStyle(cards[0]).top);
+    const tops = cards.map(c => Math.min(pin, innerHeight - c.offsetHeight - 16));
+    const release = Math.max(...cards.map((c, i) => tops[i] + c.offsetHeight));
     cards.forEach((c, i) => {
-      const extra = tallest - c.offsetHeight;
+      c.style.top = tops[i] + "px";
+      const extra = release - tops[i] - c.offsetHeight;
       c.style.marginBottom = extra + "px";
       if (cards[i + 1]) cards[i + 1].style.marginTop = -extra + "px";
     });
   };
   fitDeck(); ScrollTrigger.addEventListener("refreshInit", fitDeck);
   // Every card that lands sends each card beneath it one step back: smaller, dimmer and a little higher, so the pile reads as a deck.
-  // depth = how many cards now sit on top, counting the one arriving as a fraction. A card taller than any card that will cover it is
-  // trimmed from the bottom as it sinks, so none of it shows below the card in front.
+  // depth = how many cards now sit on top, counting the one arriving as a fraction; leaving adds one more step to the whole pile as it
+  // scrolls away. Any part of a card that would show below a card in front of it is trimmed off.
   const STEP_SCALE = 0.06, STEP_RISE = 10;
   const stack = () => {
-    const vh = innerHeight, pin = parseFloat(getComputedStyle(cards[0]).top);
-    const top = c => c.getBoundingClientRect().top - gsap.getProperty(c, "y");
-    const arrived = cards.map(c => gsap.utils.clamp(0, 1, (vh - top(c)) / (vh - pin)));
-    // Leaving: once the pile starts to scroll away, every card, the front one too, takes one more step back.
-    const leaving = gsap.utils.clamp(0, 1, (pin - top(cards[cards.length - 1])) / (vh * 0.6));
-    cards.forEach((c, i) => {
+    const vh = innerHeight, n = cards.length;
+    const pinOf = c => parseFloat(c.style.top) || 0, layoutTop = c => c.getBoundingClientRect().top - gsap.getProperty(c, "y");
+    const arrived = cards.map(c => gsap.utils.clamp(0, 1, (vh - layoutTop(c)) / (vh - pinOf(c))));
+    const leaving = gsap.utils.clamp(0, 1, (pinOf(cards[n - 1]) - layoutTop(cards[n - 1])) / (vh * 0.6));
+    let floor = Infinity; // the highest visible bottom among the cards in front so far
+    for (let i = n - 1; i >= 0; i--) {
+      const c = cards[i], h = c.offsetHeight;
       const depth = arrived.slice(i + 1).reduce((a, b) => a + b, 0) + leaving, scale = 1 - STEP_SCALE * depth, rise = STEP_RISE * depth;
-      const later = cards.slice(i + 1).map(n => n.offsetHeight);
-      const cut = later.length ? Math.max(0, c.offsetHeight - (Math.min(...later) * (1 - STEP_SCALE * leaving) + rise - STEP_RISE * leaving - 2) / scale) * Math.min(1, depth) : 0;
-      gsap.set(c, { scale, y: -rise, "--dim": Math.min(0.7, 0.45 * depth), clipPath: `inset(0px 0px ${cut}px 0px round ${getComputedStyle(c).borderTopLeftRadius})` });
-    });
+      const top = layoutTop(c) - rise, cut = Math.max(0, (top + scale * h - (floor - 2)) / scale);
+      gsap.set(c, { scale, y: -rise, "--dim": Math.min(0.7, 0.45 * depth), clipPath: `inset(0px 0px ${Math.min(h, cut)}px 0px round ${getComputedStyle(c).borderTopLeftRadius})` });
+      floor = Math.min(floor, top + scale * (h - cut));
+    }
   };
   ScrollTrigger.create({ trigger: ".cards", start: "top bottom", end: "bottom top", onUpdate: stack, onRefresh: stack });
   cards.forEach((c, i) => {
