@@ -156,7 +156,7 @@ html.fx .outcomes li + li{margin-top:0}
 .about{padding-block:clamp(100px,12vw,180px)}
 /* Keywords in the big headings carry the hero's magenta-to-amber sweep; split words each take it, so the scroll fade still dims them. */
 .hl,.hl .wd{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em;margin-bottom:-.12em;padding-right:.04em;margin-right:-.04em}
-.hl .rc{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb)) no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl .rc{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb)) no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:.1em;margin-inline:-.1em} /* tight tracking pushes glyphs past their boxes; the padding gives the gradient room to paint them whole */
 .hl:has(.wd),.hl .wd:has(.rc){background:none}
 .big{font-weight:850;font-size:clamp(42px,6.4vw,96px);line-height:1;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
 .about .body{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(32px,6vw,96px);margin-top:clamp(48px,7vw,96px)}
