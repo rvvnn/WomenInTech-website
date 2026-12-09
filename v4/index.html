@@ -113,7 +113,7 @@ html.fx .bot.on{opacity:1}
 .dateframe i{position:absolute;width:9px;height:9px;background:#fff}
 .dateframe i:nth-child(1){top:-5px;left:-5px}.dateframe i:nth-child(2){top:-5px;right:-5px}.dateframe i:nth-child(3){bottom:-5px;left:-5px}.dateframe i:nth-child(4){bottom:-5px;right:-5px}
 .tagline{font-family:Michroma,var(--sans);font-size:clamp(14px,1.9vw,24px);letter-spacing:.14em;text-transform:uppercase;line-height:1.35;color:#e4dcff;text-align:right}
-.tagline span{display:block}
+.tagline span{display:block;white-space:nowrap}
 .cue{position:absolute;left:50%;bottom:24px;translate:-50% 0;font:500 13px var(--sans);letter-spacing:.02em;color:var(--text-3);display:flex;flex-direction:column;align-items:center;gap:8px}
 .cue i{width:1.5px;height:34px;background:linear-gradient(var(--text-3),transparent)}
 
@@ -219,6 +219,8 @@ html.fx .outcomes li + li{margin-top:0}
 .foot-event{display:flex;flex-direction:column;gap:4px;max-width:none}
 .foot-event b{color:var(--text);font-size:18px;font-weight:700;letter-spacing:-.01em}
 .foot-event span{font-size:14.5px;color:var(--text-3)}
+.foot-event b+span{margin-top:2px}
+.foot-event span+span{margin-top:-4px}
 .foot h3{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px}
 .foot ul{list-style:none;display:grid;gap:8px;font-size:16px}
 .foot ul a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .4s cubic-bezier(.16,1,.3,1)}
@@ -308,7 +310,7 @@ html.fx .outcomes li + li{margin-top:0}
       <h1 class="word" id="hero-title" aria-label="Women in Tech"><span class="w">WOMEN</span><span class="t">in <span class="px">Tech</span></span></h1>
       <div class="meta">
         <p class="dateframe"><i></i><i></i><i></i><i></i><time datetime="2027-01-10">SUNDAY, 10 JANUARY 2027</time></p>
-        <p class="tagline"><span>Beyond</span><span>boundaries:</span><span>women who build</span></p>
+        <p class="tagline"><span>Beyond boundaries:</span><span>women who build</span></p>
       </div>
     </div>
     <p class="cue" aria-hidden="true">Scroll<i></i></p>
@@ -439,7 +441,7 @@ html.fx .outcomes li + li{margin-top:0}
   <div class="wrap foot-top">
     <div class="foot-brand">
       <a class="brand" href="#top" aria-label="Google Developer Group, Universiti Putra Malaysia, back to top"><img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390"></a>
-      <p class="foot-event"><b>Women in Tech 2027</b><span>Beyond Boundaries: Women Who Build</span></p>
+      <p class="foot-event"><b>Women in Tech 2027</b><span>Beyond Boundaries:</span><span>Women Who Build</span></p>
     </div>
     <div>
       <h3>The day</h3>
