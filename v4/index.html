@@ -209,6 +209,9 @@ html.fx .outcomes li + li{margin-top:0}
 .foot::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--g-red) 0 25%,var(--g-blue) 0 50%,var(--g-yellow) 0 75%,var(--g-green) 0)}
 .foot-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr) auto;gap:clamp(28px,4vw,56px);padding-top:clamp(56px,7vw,96px)}
 .foot-brand p{margin-top:18px;color:var(--text-2);font-size:15.5px;max-width:30ch}
+.foot-event{display:flex;flex-direction:column;gap:4px;max-width:none}
+.foot-event b{color:var(--text);font-size:18px;font-weight:700;letter-spacing:-.01em}
+.foot-event span{font-size:14.5px;color:var(--text-3)}
 .foot h3{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px}
 .foot ul{list-style:none;display:grid;gap:8px;font-size:16px}
 .foot ul a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .4s cubic-bezier(.16,1,.3,1)}
@@ -425,7 +428,7 @@ html.fx .outcomes li + li{margin-top:0}
   <div class="wrap foot-top">
     <div class="foot-brand">
       <a class="brand" href="#top" aria-label="Google Developer Group, Universiti Putra Malaysia, back to top"><img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390"></a>
-      <p>Women in Tech 2027 · Beyond Boundaries: Women Who Build</p>
+      <p class="foot-event"><b>Women in Tech 2027</b><span>Beyond Boundaries: Women Who Build</span></p>
     </div>
     <div>
       <h3>The day</h3>
