@@ -743,11 +743,14 @@ async function initMotion() {
   const STEP_SCALE = 0.06, STEP_RISE = 10;
   const stack = () => {
     const vh = innerHeight, pin = parseFloat(getComputedStyle(cards[0]).top);
-    const arrived = cards.map(c => gsap.utils.clamp(0, 1, (vh - (c.getBoundingClientRect().top - gsap.getProperty(c, "y"))) / (vh - pin)));
+    const top = c => c.getBoundingClientRect().top - gsap.getProperty(c, "y");
+    const arrived = cards.map(c => gsap.utils.clamp(0, 1, (vh - top(c)) / (vh - pin)));
+    // Leaving: once the pile starts to scroll away, every card, the front one too, takes one more step back.
+    const leaving = gsap.utils.clamp(0, 1, (pin - top(cards[cards.length - 1])) / (vh * 0.6));
     cards.forEach((c, i) => {
-      const depth = arrived.slice(i + 1).reduce((a, b) => a + b, 0), scale = 1 - STEP_SCALE * depth, rise = STEP_RISE * depth;
+      const depth = arrived.slice(i + 1).reduce((a, b) => a + b, 0) + leaving, scale = 1 - STEP_SCALE * depth, rise = STEP_RISE * depth;
       const later = cards.slice(i + 1).map(n => n.offsetHeight);
-      const cut = later.length ? Math.max(0, c.offsetHeight - (Math.min(...later) + rise - 2) / scale) * Math.min(1, depth) : 0;
+      const cut = later.length ? Math.max(0, c.offsetHeight - (Math.min(...later) * (1 - STEP_SCALE * leaving) + rise - STEP_RISE * leaving - 2) / scale) * Math.min(1, depth) : 0;
       gsap.set(c, { scale, y: -rise, "--dim": Math.min(0.7, 0.45 * depth), clipPath: `inset(0px 0px ${cut}px 0px round ${getComputedStyle(c).borderTopLeftRadius})` });
     });
   };
