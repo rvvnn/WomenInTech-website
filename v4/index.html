@@ -83,13 +83,18 @@ html.fx.loaded .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .lockup b{font-weight:500;font-size:17px;letter-spacing:-.005em;white-space:nowrap}
 .lockup small{font-weight:500;font-size:11.5px;color:#57caff;white-space:nowrap}
 
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--sans);color:#fff;white-space:nowrap;padding:13px 24px;border-radius:999px;background:linear-gradient(90deg,#b800dc,#c4166a);transition:filter .2s,transform .2s}
-.btn:hover{filter:brightness(1.15)}
+/* buttons: crisp white slab; hover sweeps in a flat magenta and raises the poster's selection handles */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--sans);color:var(--ink);white-space:nowrap;padding:13px 22px;border-radius:3px;background:#fff;transition:color .35s,transform .2s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#a900cc;transform:scaleX(0);transform-origin:100% 50%;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.btn::after{content:"";position:absolute;inset:-11px;border:1.5px solid #ffffffa0;pointer-events:none;opacity:0;transition:inset .45s cubic-bezier(.16,1,.3,1),opacity .3s;
+  background:linear-gradient(#fff,#fff) 0 0/8px 8px no-repeat,linear-gradient(#fff,#fff) 100% 0/8px 8px no-repeat,linear-gradient(#fff,#fff) 0 100%/8px 8px no-repeat,linear-gradient(#fff,#fff) 100% 100%/8px 8px no-repeat;background-origin:border-box;margin:0}
+.btn:hover{color:#fff}
+.btn:hover::before{transform:scaleX(1);transform-origin:0 50%}
+.btn:hover::after{inset:-6px;opacity:1}
 .btn:active{transform:scale(.97)}
-.btn svg{width:18px;height:18px}
-.btn-lg{font-size:19px;padding:20px 34px}
-.pill{display:inline-block;border:1.5px solid #ffffffb0;border-radius:999px;padding:8px 16px;font:500 14px var(--sans);text-decoration:none;transition:background .2s}
-.pill:hover{background:#ffffff18}
+.btn svg{width:18px;height:18px;transition:translate .35s cubic-bezier(.16,1,.3,1)}
+.btn:hover svg{translate:4px 0}
+.btn-lg{font-size:19px;padding:20px 30px}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;display:grid;place-items:center;padding:var(--bar) var(--pad) 40px;overflow:clip;container-type:inline-size}
@@ -166,7 +171,7 @@ html.fx .outcomes li + li{margin-top:0}
 .card{position:sticky;top:calc(var(--bar) + 16px);min-height:min(78svh,720px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,80px);padding:clamp(28px,4vw,56px);border-radius:28px;
   background:linear-gradient(160deg,#241272,#170a52 60%);border:1px solid #ffffff1f;transform-origin:50% 0;overflow:hidden}
 .card::after{content:"";position:absolute;inset:0;background:#0b0430;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
-.card::before{content:"";position:absolute;right:-60px;top:-50px;width:260px;height:110px;border-radius:999px;background:var(--c);opacity:.9;rotate:-35deg;border:6px solid #1e1e1e}
+.card::before{content:"";position:absolute;right:clamp(24px,3vw,40px);top:clamp(28px,3.4vw,48px);width:clamp(96px,10vw,150px);height:clamp(38px,3.6vw,54px);border-radius:999px;background:var(--c);rotate:-35deg;border:4px solid #1e1e1e;box-shadow:0 10px 24px #0007}
 .card .when{font-weight:700;font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:-.04em}
 .card .when small{display:block;font-size:clamp(14px,1.9vw,29px);letter-spacing:0;font-weight:600;color:var(--text-3);margin-top:12px}
 .card h3{font-size:clamp(26px,2.8vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:clamp(20px,3vw,36px)}
@@ -176,8 +181,8 @@ html.fx .outcomes li + li{margin-top:0}
 .card ol time{color:var(--cy);font-weight:600}
 .card ol b{display:block;font-weight:600;color:#fff}
 .card ol span{color:var(--text-3);font-size:15px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.tools span{font:500 13px var(--sans);padding:5px 12px;border-radius:999px;background:#45fcff1f;color:var(--cy);border:1px solid #45fcff55}
+.tools{margin-top:20px;font-size:15px;font-weight:600;color:#fff}
+.tools span{display:block;margin-bottom:4px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
 .note{font-size:14px;color:var(--text-3);margin-top:16px}
 
 /* speakers */
@@ -216,9 +221,14 @@ html.fx .outcomes li + li{margin-top:0}
 .foot-word.split{background:none}
 .foot-word .ch{display:inline-block;background-image:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
 .foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding-block:22px 28px;border-top:1px solid var(--line);font-size:14px;color:var(--text-3)}
-.foot-base .clock b{color:var(--cy);font-weight:600}
-.foot-base i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g-green);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 #34a85380;animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 8px #34a85300}100%{box-shadow:0 0 0 0 #34a85300}}
+
+/* gradient text paints only inside its box; tight letter-spacing lets glyphs overhang, so pad the box out and pull the layout back in */
+.word .w,.word .t{padding-right:.12em}
+.word .w{padding-top:.08em;margin-top:-.08em}
+.regtitle div{padding:.12em .08em;margin:-.12em -.08em}
+.word .w .ch{padding-inline:.1em;margin-inline:-.1em}
+.loader .count{padding-inline:.1em}
+.foot-word .ch{padding-inline:.1em;margin-inline:-.1em}
 
 /* responsive */
 @media (max-width:860px){
@@ -356,7 +366,7 @@ html.fx .outcomes li + li{margin-top:0}
           </ol>
         </article>
         <article class="card" style="--c:var(--g-blue)">
-          <div><p class="when">9:55<small>to 1:15 PM</small></p><h3>Design it with AI</h3><p class="desc">A hands-on workshop on AI design tools, then your team picks a problem and starts the prototype.</p><div class="tools"><span>Google Stitch</span><span>AI Studio</span><span>Antigravity</span></div></div>
+          <div><p class="when">9:55<small>to 1:15 PM</small></p><h3>Design it with AI</h3><p class="desc">A hands-on workshop on AI design tools, then your team picks a problem and starts the prototype.</p><p class="tools"><span>Tools</span>Google Stitch · AI Studio · Antigravity</p></div>
           <ol>
             <li><time>9:55 AM</time><div><b>Prototype development workshop</b><span>Interfaces and a first working build.</span></div></li>
             <li><time>10:45 AM</time><div><b>Problem exploration and building</b><span>Pick from our list or bring your own.</span></div></li>
@@ -364,7 +374,7 @@ html.fx .outcomes li + li{margin-top:0}
           </ol>
         </article>
         <article class="card" style="--c:var(--g-yellow)">
-          <div><p class="when">1:15<small>to 5:00 PM</small></p><h3>Give it a backend</h3><p class="desc">Learn Firebase, then spend the afternoon connecting your app to a real database.</p><div class="tools"><span>Firestore</span><span>Firebase Auth</span><span>Hosting</span></div></div>
+          <div><p class="when">1:15<small>to 5:00 PM</small></p><h3>Give it a backend</h3><p class="desc">Learn Firebase, then spend the afternoon connecting your app to a real database.</p><p class="tools"><span>Tools</span>Firestore · Firebase Auth · Hosting</p></div>
           <ol>
             <li><time>1:15 PM</time><div><b>Firebase workshop</b><span>Add a backend to your prototype.</span></div></li>
             <li><time>1:55 PM</time><div><b>Building and Firebase integration</b><span>Two hours of team building time.</span></div></li>
@@ -429,7 +439,7 @@ html.fx .outcomes li + li{margin-top:0}
   <p class="foot-word" aria-hidden="true">WOMEN WHO BUILD</p>
   <div class="wrap foot-base">
     <span>© 2027 GDGoC UPM</span>
-    <span class="clock"><i></i>Serdang <b class="js-clock">--:--</b> MYT, local time at the venue</span>
+    <span>Women in Tech 2027 · Beyond Boundaries: Women Who Build</span>
   </div>
 </footer>
 
@@ -453,12 +463,6 @@ const start = new Date("2027-01-10T08:00:00+08:00");
 const days = Math.ceil((start - Date.now()) / 864e5);
 const label = days > 1 ? days + " days" : days === 1 ? "Tomorrow" : Date.now() < start.getTime() + 10 * 36e5 ? "Today" : "Thanks for building";
 document.querySelectorAll(".js-countdown").forEach(el => el.textContent = label);
-
-// Local time at the venue in the footer.
-const clock = document.querySelector(".js-clock");
-const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kuala_Lumpur", hour: "2-digit", minute: "2-digit" });
-const tickClock = () => clock.textContent = fmt.format(new Date());
-tickClock(); setInterval(tickClock, 15000);
 
 const bar = document.querySelector(".bar");
 const solid = () => bar.classList.toggle("is-solid", scrollY > innerHeight * 0.6);
@@ -730,15 +734,19 @@ function initMotion() {
 // The pills' journey: scattered round the wordmark, assembled into the GDG mark, parked at the edges, then orbiting the call to action.
 function choreograph3D({ THREE, U, pills, group, state }) {
   const narrow = () => innerWidth < 768;
-  const scatter = [[-3.6, 1.7, -0.6, 0.6, 0.4, 1.2], [3.8, -1.4, 0.4, -0.5, 0.8, -0.6], [-3.1, -1.9, 0.6, 1.1, -0.3, 0.4], [3.3, 1.9, -0.8, -0.8, 0.2, -1.4]];
-  const edge = [[-5.4, 2.2, -2, 0.8, 0.2, 0.9], [5.6, -2.3, -2, -0.4, 0.7, -0.5], [-5.2, -2.6, -2.5, 1.2, -0.4, 0.3], [5.3, 2.5, -2.5, -0.7, 0.3, -1.2]];
-  const ring = i => { const a = i / 4 * Math.PI * 2 + 0.6; return [Math.cos(a) * 3.6, Math.sin(a) * 2.1, Math.sin(a) * 0.8, a, a * 0.5, a + 1]; };
+  // Poses are screen-relative: fx, fy in -1..1 run to the visible edge at that depth, less a pill's reach, so pills sit whole in the corners.
+  const T = Math.tan(17.5 * Math.PI / 180), asp = () => innerWidth / innerHeight;
+  const ps = () => narrow() ? 0.6 : 1; // pill size off the mark
+  const at = (fx, fy, z, rx, ry, rz) => { const r = 0.85 * ps() + 0.1, hh = T * (9 - z), hw = hh * asp(); return [fx * (hw - r), fy * (hh - r), z, rx, ry, rz]; };
+  const scatter = i => [at(-0.95, 0.72, -0.6, 0.6, 0.4, 1.2), at(0.95, 0.62, 0.2, -0.5, 0.8, -0.6), at(-0.88, -0.9, 0.3, 1.1, -0.3, 0.4), at(0.92, -0.8, -0.8, -0.8, 0.2, -1.4)][i];
+  const edge = i => [at(-1, 0.85, -2, 0.8, 0.2, 0.9), at(1, -0.75, -2, -0.4, 0.7, -0.5), at(-1, -0.9, -2.5, 1.2, -0.4, 0.3), at(1, 0.9, -2.5, -0.7, 0.3, -1.2)][i];
+  const ring = i => [at(-0.9, 0.85, 0.3, 0.4, 0.2, 2.1), at(0.92, 0.8, -0.4, -0.3, 0.6, 0.7), at(-0.95, -0.82, -0.2, 0.9, -0.2, -0.5), at(0.88, -0.88, 0.4, -0.6, 0.4, 1.4)][i];
   // Half the visible width at z=0 (camera z 9, fov 35), so the mark always fits the right half of the screen.
-  const halfW = () => Math.tan(17.5 * Math.PI / 180) * 9 * innerWidth / innerHeight;
-  const sx = () => Math.min(1, halfW() / 4); // poses were set for a 16:10 screen; narrower screens pull them in
+  const halfW = () => T * 9 * asp();
+  const sx = () => 1;
   const markS = () => Math.min(1.25, (narrow() ? 1.7 : 0.85) * halfW() / 3.33), markX = () => narrow() ? 0 : halfW() * 0.5, markY = () => narrow() ? -1.3 : -0.1;
   const setPose = (p, pose) => { p.holder.position.set(pose[0] * sx(), pose[1], pose[2]); p.holder.rotation.set(pose[3], pose[4], pose[5]); };
-  pills.forEach((p, i) => setPose(p, scatter[i]));
+  pills.forEach((p, i) => { setPose(p, scatter(i)); p.holder.scale.setScalar(ps()); });
   // Pills fly in with the loader's exit.
   gsap.from(pills.map(p => p.holder.scale), { x: 0.001, y: 0.001, z: 0.001, duration: 1.6, stagger: 0.12, ease: "back.out(1.6)", delay: 0.4 });
 
@@ -751,11 +759,11 @@ function choreograph3D({ THREE, U, pills, group, state }) {
   // 1. Assemble during the pinned build section.
   const tl1 = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top 80%", end: "+=160%", scrub: 1.2, invalidateOnRefresh: true } });
   pills.forEach((p, i) => { const [pos, rot] = to(markPose, i); tl1.to(p.holder.position, { ...pos, ease: "power3.inOut" }, i * 0.08).to(p.holder.scale, { x: markS, y: markS, z: markS, ease: "power3.inOut" }, i * 0.08).to(p.holder.rotation, { ...rot, ease: "power3.inOut" }, i * 0.08); });
-  tl1.to(state, { float: 0.05, spin: 0, ease: "power2.inOut" }, 0).to(group.scale, { x: 1, y: 1, z: 1 }, 0);
+  tl1.to(state, { float: 0.05, spin: 0, ease: "power2.inOut" }, 0);
 
   // 2. Release to the edges while reading the about and the day.
   const tl2 = gsap.timeline({ scrollTrigger: { trigger: ".about", start: "top 60%", end: "top top", scrub: 1.2, invalidateOnRefresh: true } });
-  pills.forEach((p, i) => { const [pos, rot] = to(edge, i); tl2.to(p.holder.position, { ...pos, ease: "power2.inOut" }, i * 0.05).to(p.holder.scale, { x: 1, y: 1, z: 1, ease: "power2.inOut" }, i * 0.05).to(p.holder.rotation, { ...rot, ease: "power2.inOut" }, i * 0.05); });
+  pills.forEach((p, i) => { const [pos, rot] = to(edge, i); tl2.to(p.holder.position, { ...pos, ease: "power2.inOut" }, i * 0.05).to(p.holder.scale, { x: ps, y: ps, z: ps, ease: "power2.inOut" }, i * 0.05).to(p.holder.rotation, { ...rot, ease: "power2.inOut" }, i * 0.05); });
   tl2.to(state, { float: 0.7 }, 0);
 
   // 3. Gather into an orbit around the final call to action.

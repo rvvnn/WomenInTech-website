@@ -193,6 +193,12 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 .lockup small{font-weight:500;font-size:11.5px;color:#57caff;white-space:nowrap}
 @media (max-width:420px){.brand{gap:8px}.brand > svg{width:44px;height:25px}.lockup b{font-size:14px}.lockup small{font-size:10px}}
 
+/* gradient text paints only inside its box; tight letter-spacing lets glyphs overhang, so pad the box out and pull the layout back in */
+.word .w,.word .t{padding-right:.12em}
+.word .w{padding-top:.08em;margin-top:-.08em}
+.regtitle div{padding:.12em .08em;margin:-.12em -.08em}
+.word .w .ch{padding-inline:.1em;margin-inline:-.1em}
+
 /* responsive */
 @media (max-width:860px){
   :root{--bar:60px}
