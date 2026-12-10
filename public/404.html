@@ -7,6 +7,10 @@
 <meta name="theme-color" content="#120842">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-wit.svg">
 <title>Page not found | Women in Tech 2027</title>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/google-sans-flex-latin.woff2">
+<script type="importmap">{"imports":{"three":"/assets/vendor/three-0.170.0.module.min.js","three/addons/environments/RoomEnvironment.js":"/assets/vendor/RoomEnvironment-0.170.0.js"}}</script>
+<link rel="modulepreload" href="/assets/vendor/three-0.170.0.module.min.js">
+<link rel="modulepreload" href="/assets/vendor/RoomEnvironment-0.170.0.js">
 <style>
 @font-face{font-family:"Google Sans Flex";font-weight:100 1000;font-display:swap;src:url("/assets/fonts/google-sans-flex-latin.woff2") format("woff2")}
 *{box-sizing:border-box;margin:0}
@@ -32,17 +36,24 @@ a:active{transform:scale(.97)}
   <p>There's no page at this address.</p>
   <a href="/">Back to Women in Tech</a>
 </main>
-<script type="importmap">{"imports":{"three":"/assets/vendor/three-0.170.0.module.min.js","three/addons/environments/RoomEnvironment.js":"/assets/vendor/RoomEnvironment-0.170.0.js"}}</script>
 <script type="module">
 // 404 in glossy pills, with the GDG mark for its zero. They spring away from the pointer and burst on a tap. Without WebGL the plain number stays.
-const THREE = await import("three"), { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+// Set up in small steps, so a phone is never stuck on one long task.
+const slice = () => new Promise(r => setTimeout(r, 0));
+const [THREE, { RoomEnvironment }] = await Promise.all([import("three"), import("three/addons/environments/RoomEnvironment.js")]);
+await slice();
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }), canvas = renderer.domElement;
 canvas.setAttribute("aria-hidden", "true");
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// Without a real graphics chip the 3D would crawl, so the plain number stays.
+const gl = renderer.getContext(), dbg = gl.getExtension("WEBGL_debug_renderer_info");
+if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "")) { renderer.dispose(); renderer.forceContextLoss(); throw new Error("software WebGL"); }
+await slice();
+renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 768 ? 1.5 : 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; pmrem.dispose();
+await slice();
 const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(3, 4, 6); scene.add(key);
 const rim = new THREE.DirectionalLight(0xdd00ff, 2.2); rim.position.set(-5, -3, 1); scene.add(rim);
 const group = new THREE.Group(); scene.add(group);
@@ -52,8 +63,9 @@ const specs = [], R = 0.4, line = (x, y, x2, y2, z, color) => specs.push({ x: (x
 for (const cx of [-4.2, 4.2]) { line(cx + 0.3, 1.5, cx - 1.15, -0.5, 0, "#b9a6ff"); line(cx - 1.15, -0.5, cx + 1.2, -0.5, 0.02, "#d3c6ff"); line(cx + 0.5, 1.5, cx + 0.5, -1.5, 0.1, "#e8e1ff"); }
 const A = 35.7 * Math.PI / 180, K = 1.32;
 [[-1, 1, A, "#fd2b25", 0], [-1, -1, -A, "#1f86fb", 0.06], [1, -1, A, "#ffa600", 0], [1, 1, -A, "#00aa47", 0.06]].forEach(([sx, sy, angle, color, z]) => specs.push({ x: sx * 0.944 * K, y: sy * 0.284 * K, z, len: 0.96 * K, angle, r: 0.33 * K, color }));
+const shapes = {}, shape = (r, len) => shapes[r + " " + len.toFixed(2)] ||= new THREE.CapsuleGeometry(r, len, 10, 28);
 const pills = specs.map((s, i) => {
-  const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(s.r, s.len, 12, 32), new THREE.MeshPhysicalMaterial({ color: s.color, roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.4 }));
+  const mesh = new THREE.Mesh(shape(s.r, s.len), new THREE.MeshPhysicalMaterial({ color: s.color, roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.4 }));
   mesh.rotation.order = "ZXY"; group.add(mesh);
   const home = new THREE.Vector3(s.x, s.y, s.z), a = Math.random() * 6.28, spread = still ? 0 : 1;
   return { mesh, home, angle: s.angle - Math.PI / 2, pos: home.clone().add(new THREE.Vector3(Math.cos(a) * 13, Math.sin(a) * 9, -6).multiplyScalar(spread)), vel: new THREE.Vector3(), rot: new THREE.Vector3(4, 2, 5).multiplyScalar(spread), spin: new THREE.Vector3(), wait: i * 0.05, seed: i * 1.7 };
@@ -91,6 +103,7 @@ const frame = now => {
   group.rotation.set(pt.x > 90 ? 0 : -pt.y * 0.012, pt.x > 90 ? 0 : pt.x * 0.018, 0);
   place(t);
 };
+await slice(); await renderer.compileAsync(scene, cam); await slice();
 resize(); addEventListener("resize", resize); document.fonts.ready.then(resize);
 document.body.prepend(canvas); document.documentElement.classList.add("gl");
 if (!still) {
