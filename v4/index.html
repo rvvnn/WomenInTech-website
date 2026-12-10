@@ -208,7 +208,6 @@ html.fx .outcomes li + li{margin-top:0}
 .know{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(40px,6vw,80px) clamp(80px,10vw,140px);border-top:1px solid var(--line)}
 .know h3{font-size:clamp(20px,1.8vw,24px);font-weight:700;margin-bottom:10px}
 .know p{color:var(--text-2)}
-.tbc{font-style:normal;font:500 13px var(--sans);color:var(--amb)}
 
 /* close */
 .close{position:relative;min-height:100svh;display:grid;align-content:center;padding-block:clamp(100px,12vw,180px);text-align:center}
@@ -357,10 +356,11 @@ html.fx .outcomes li + li{margin-top:0}
       <h2 id="build-title">By <span class="hl">6:00 PM</span> you leave with</h2>
       <ol class="outcomes">
         <li>A working app prototype<small>Designed with AI tools and built by your team of 5.</small></li>
-        <li>Building skills<small>UI/UX design, app development, databases and cloud services.</small></li>
+        <li>Building skills<small>UI/UX basics, building with AI tools, connecting a database and cloud services, and teamwork.</small></li>
         <li>New contacts<small>Teammates, industry mentors and the GDGoC UPM community.</small></li>
+        <li>Something to take home<small>A tote bag, a sticker pack and an e-certificate.</small></li>
       </ol>
-      <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
@@ -375,7 +375,7 @@ html.fx .outcomes li + li{margin-top:0}
       <ul class="who">
         <li class="js-wipe"><b>Any background</b><span>Women of any age or field of study who are curious about tech.</span></li>
         <li class="js-wipe"><b>No coding needed</b><span>A workshop comes before each build session. If you already code, take your prototype further.</span></li>
-        <li class="js-wipe"><b>Mentors all day</b><span>Industry experts give advice at the consultation corner.</span></li>
+        <li class="js-wipe"><b>Help all day</b><span>Industry experts consult through both build sessions, and Stitch and Antigravity facilitators help every team.</span></li>
       </ul>
     </div>
   </section>
@@ -410,15 +410,15 @@ html.fx .outcomes li + li{margin-top:0}
           <div class="lead"><p class="when"><time>1:15 PM</time> to <time>5:00 PM</time></p><h3>Give it a backend</h3><p class="desc">Learn Firebase, then spend the afternoon connecting your app to a real database.</p><p class="tools">You'll use Firestore, Firebase Auth and Hosting.</p></div>
           <ol class="slots">
             <li><time>1:15 PM</time><div><b>Firebase workshop</b><span>Add a backend to your prototype.</span></div></li>
-            <li><time>1:55 PM</time><div><b>Building and Firebase integration</b><span>Two hours of team building time.</span></div></li>
+            <li><time>1:55 PM</time><div><b>Building and Firebase integration</b><span>Two hours of building. Stuck? A sample project already on Firebase shows the way.</span></div></li>
             <li><time>3:55 PM</time><div><b>Testing and final touches</b><span>Fix bugs and get ready to share.</span></div></li>
           </ol>
           <div class="ruler" aria-hidden="true"><i></i><span>8:00 AM</span><span>6:00 PM</span></div>
         </article>
         <article class="card" style="--c:var(--g-green);--a:90.00;--b:100.00">
-          <div class="lead"><p class="when"><time>5:00 PM</time> to <time>6:00 PM</time></p><h3>Share what you made</h3><p class="desc">Every team demos its prototype and submits it. The day ends with a group photo.</p></div>
+          <div class="lead"><p class="when"><time>5:00 PM</time> to <time>6:00 PM</time></p><h3>Share what you made</h3><p class="desc">Teams pair up to show their prototype as a demo, photos, a video or a link, and every team submits its project. With your OK, it may go on a showcase site.</p></div>
           <ol class="slots">
-            <li><time>5:00 PM</time><div><b>Project sharing and submission</b><span>Teams present to each other.</span></div></li>
+            <li><time>5:00 PM</time><div><b>Project sharing and submission</b><span>Team A shows Team B, and the other way round.</span></div></li>
             <li><time>5:30 PM</time><div><b>Closing and group photo</b><span>The day ends at 6:00 PM.</span></div></li>
           </ol>
           <div class="ruler" aria-hidden="true"><i></i><span>8:00 AM</span><span>6:00 PM</span></div>
@@ -435,7 +435,7 @@ html.fx .outcomes li + li{margin-top:0}
   <section class="wrap" id="faq" aria-labelledby="know-title">
     <h2 class="sr" id="know-title">Good to know</h2>
     <div class="know">
-      <div class="js-rise"><h3>What to bring</h3><p>A laptop and charger, and an idea or problem you care about if you have one. <em class="tbc">[Draft: organisers to confirm]</em></p></div>
+      <div class="js-rise"><h3>What to bring</h3><p>Your laptop, its charger and an open mind. We bring the rest, lunch included.</p></div>
       <div class="js-rise"><h3>Getting there</h3><p>Faculty of Computer Science and Information Technology, UPM. <a href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">Get directions</a></p></div>
       <div class="js-rise"><h3>Questions</h3><p><a href="#contact" data-m="moc.liamg@mpucogdg">Email us</a> or message <a href="https://www.instagram.com/gdg.upm/">@gdg.upm</a> on Instagram.</p></div>
     </div>
@@ -706,8 +706,8 @@ async function initMotion() {
   // The build: pinned while the outcomes play in turn and the pills click together into the GDG mark.
   const outs = gsap.utils.toArray(".outcomes li"), dots = gsap.utils.toArray(".steps i");
   gsap.set(outs.slice(1), { autoAlpha: 0, y: 40 });
-  const buildTl = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top top", end: "+=220%", pin: true, scrub: 1,
-    onUpdate: self => { const i = Math.min(2, Math.floor(self.progress * 3)); dots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
+  const buildTl = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top top", end: "+=290%", pin: true, scrub: 1,
+    onUpdate: self => { const i = Math.min(outs.length - 1, Math.floor(self.progress * outs.length)); dots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
   outs.forEach((o, i) => {
     if (i === 0) return;
     buildTl.to(outs[i - 1], { autoAlpha: 0, y: -40, duration: 0.4 }, i - 0.2).to(o, { autoAlpha: 1, y: 0, duration: 0.4 }, i);
