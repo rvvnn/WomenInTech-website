@@ -794,13 +794,13 @@ async function initScene() {
   const pills = specs.map((s, i) => {
     const holder = new THREE.Group(), mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: s.color, roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12 }));
     holder.add(mesh); group.add(holder);
-    return { holder, mesh, s, seed: i * 1.7 + 0.4 };
+    return { holder, mesh, s, seed: i * 1.7 + 0.4, pop: 0.001 };
   });
 
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener("pointermove", e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; U.uMouse.value.set(e.clientX / innerWidth, 1 - e.clientY / innerHeight); }, { passive: true });
 
-  const state = { float: 1, spin: 0 };
+  const state = { float: 1, size: 1 };
   function resize() {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
@@ -821,8 +821,9 @@ async function initScene() {
     const t = clock.getElapsedTime();
     U.uTime.value = t;
     mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
-    group.rotation.y = mouse.x * 0.12 + state.spin; group.rotation.x = mouse.y * 0.08; // small, so corner pills never swing off screen
+    group.rotation.y = mouse.x * 0.12; group.rotation.x = mouse.y * 0.08; // small, so corner pills never swing off screen
     pills.forEach(p => {
+      p.mesh.scale.setScalar(p.pop * state.size);
       p.mesh.position.y = Math.sin(t * 0.9 + p.seed) * 0.18 * state.float;
       p.mesh.rotation.x = Math.sin(t * 0.5 + p.seed) * 0.5 * state.float;
       p.mesh.rotation.y = t * 0.4 * state.float + p.seed * state.float;
@@ -1172,41 +1173,39 @@ function choreograph3D({ THREE, U, pills, group, state }) {
   const ring = i => [at(-0.95, 0.9, -2.2, 0.4, 0.2, 2.1), at(0.95, 0.88, -2.6, -0.3, 0.6, 0.7), at(-0.97, -0.95, -2.4, 0.9, -0.2, -0.5), at(0.95, -0.95, -2, -0.6, 0.4, 1.4)][i];
   // Half the visible width at z=0 (camera z 9, fov 35), so the mark always fits the right half of the screen.
   const halfW = () => T * 9 * asp();
-  const sx = () => 1;
-  const markS = () => Math.min(1.25, (narrow() ? 1.7 : 0.85) * halfW() / 3.33), markX = () => narrow() ? 0 : halfW() * 0.5, markY = () => narrow() ? -1.3 : -0.1;
-  const setPose = (p, pose) => { p.holder.position.set(pose[0] * sx(), pose[1], pose[2]); p.holder.rotation.set(pose[3], pose[4], pose[5]); };
-  pills.forEach((p, i) => { setPose(p, scatter(i)); p.holder.scale.setScalar(ps()); });
+  const markS = () => Math.min(1.25, (narrow() ? 1.7 : 0.85) * halfW() / 3.33), markX = () => narrow() ? 0 : halfW() * 0.5, markY = () => narrow() ? -1.8 : -0.1;
+  const setPose = (p, pose) => { p.holder.position.set(pose[0], pose[1], pose[2]); p.holder.rotation.set(pose[3], pose[4], pose[5]); };
   // Pills fly in with the loader's exit.
-  gsap.from(pills.map(p => p.holder.scale), { x: 0.001, y: 0.001, z: 0.001, duration: 1.6, stagger: 0.12, ease: "back.out(1.6)", delay: 0.4 });
+  // This grows the pill itself, not its holder: the holder's scale belongs to the scroll.
+  gsap.to(pills, { pop: 1, duration: 1.6, stagger: 0.12, ease: "back.out(1.6)", delay: 0.4 });
 
-  const to = (pose, i, extra = {}) => [
-    { x: () => (typeof pose === "function" ? pose(i) : pose[i])[0] * sx(), y: () => (typeof pose === "function" ? pose(i) : pose[i])[1], z: () => (typeof pose === "function" ? pose(i) : pose[i])[2], ...extra },
-    { x: () => (typeof pose === "function" ? pose(i) : pose[i])[3], y: () => (typeof pose === "function" ? pose(i) : pose[i])[4], z: () => (typeof pose === "function" ? pose(i) : pose[i])[5], ...extra }
-  ];
-  const markPose = i => { const m = pills[i].s.mark; return [(m[0] * markS() + markX()) / sx(), m[1] * markS() + markY(), m[2], 0, 0, pills[i].s.angle - Math.PI / 2]; };
-
-  // 1. Assemble during the pinned build section.
-  const tl1 = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top 80%", end: "+=160%", scrub: 1.2, invalidateOnRefresh: true } });
-  pills.forEach((p, i) => { const [pos, rot] = to(markPose, i); tl1.to(p.holder.position, { ...pos, ease: "power3.inOut" }, i * 0.08).to(p.holder.scale, { x: markS, y: markS, z: markS, ease: "power3.inOut" }, i * 0.08).to(p.holder.rotation, { ...rot, ease: "power3.inOut" }, i * 0.08); });
-  tl1.to(state, { float: 0.05, spin: 0, ease: "power2.inOut" }, 0);
-
-  // 2. Release to the edges while reading the about and the day.
-  const tl2 = gsap.timeline({ scrollTrigger: { trigger: ".about", start: "top 60%", end: "top top", scrub: 1.2, invalidateOnRefresh: true } });
-  pills.forEach((p, i) => { const [pos, rot] = to(edge, i); tl2.to(p.holder.position, { ...pos, ease: "power2.inOut" }, i * 0.05).to(p.holder.scale, { x: ps, y: ps, z: ps, ease: "power2.inOut" }, i * 0.05).to(p.holder.rotation, { ...rot, ease: "power2.inOut" }, i * 0.05); });
-  tl2.to(state, { float: 0.7 }, 0);
-
+  // Each leg of the journey is a plain 0..1 that follows the scroll, and one mix per frame turns the legs into a pose. Nothing else
+  // moves the pills, so however fast someone scrolls or jumps, they can only end up where that spot on the page says.
+  const markPose = i => { const m = pills[i].s.mark; return [m[0] * markS() + markX(), m[1] * markS() + markY(), m[2], 0, 0, pills[i].s.angle - Math.PI / 2]; };
+  const leg = { build: 0, about: 0, close: 0, gone: 0, back: 0 };
+  const follow = (key, scrollTrigger) => gsap.fromTo(leg, { [key]: 0 }, { [key]: 1, ease: "none", overwrite: false, immediateRender: false, scrollTrigger: { ...scrollTrigger, scrub: 1.2 } });
+  follow("build", { trigger: ".build", start: "top 80%", end: "+=160%" }); // assemble into the mark
+  follow("about", { trigger: ".about", start: "top 60%", end: "top top" }); // release to the edges
+  follow("close", { trigger: ".close", start: "top bottom", end: "top top" }); // orbit the final call to action
   // Speakers and committee have the screen to themselves: the pills shrink away, then return for the call to action.
-  const size = (a, b, scrollTrigger) => pills.forEach(p => gsap.fromTo(p.holder.scale, { x: a, y: a, z: a }, { x: b, y: b, z: b, ease: "none", immediateRender: false, scrollTrigger: { ...scrollTrigger, scrub: 1.8 /* slower than the other scenes, so it has the last word after a jump */, invalidateOnRefresh: true } }));
-  size(ps, 0.001, { trigger: ".speakers", start: "top 70%", end: "top 10%" });
-  size(0.001, ps, { trigger: ".close", start: "top 90%", end: "top 30%" });
+  follow("gone", { trigger: ".speakers", start: "top 70%", end: "top 10%" });
+  follow("back", { trigger: ".close", start: "top 90%", end: "top 30%" });
   // Landing mid-page (a reload, a link) runs the pills' entrance late and would bring them back, so they are switched off outright here.
   const hide = self => pills.forEach(p => { p.holder.visible = !self.isActive; });
   ScrollTrigger.create({ trigger: ".speakers", start: "top -40%", endTrigger: ".close", end: "top 90%", onToggle: hide, onRefresh: hide });
 
-  // 3. Gather into an orbit around the final call to action.
-  const tl3 = gsap.timeline({ scrollTrigger: { trigger: ".close", start: "top bottom", end: "top top", scrub: 1.2, invalidateOnRefresh: true } });
-  pills.forEach((p, i) => { const [pos, rot] = to(ring, i); tl3.to(p.holder.position, { ...pos, ease: "power2.inOut" }, i * 0.05).to(p.holder.rotation, { ...rot, ease: "power2.inOut" }, i * 0.05); });
-  tl3.to(state, { float: 1, ease: "none" }, 0);
+  const p3 = gsap.parseEase("power3.inOut"), p2 = gsap.parseEase("power2.inOut"), { interpolate: mix, clamp } = gsap.utils;
+  const part = (v, i, gap) => clamp(0, 1, (v * (0.5 + 3 * gap) - i * gap) / 0.5); // the four pills set off one after another
+  gsap.ticker.add(() => {
+    pills.forEach((p, i) => {
+      const a = p3(part(leg.build, i, 0.08)), b = p2(part(leg.about, i, 0.05)), c = p2(part(leg.close, i, 0.05));
+      const m = markPose(i), e = edge(i), r = ring(i);
+      setPose(p, scatter(i).map((v, k) => mix(mix(mix(v, m[k], a), e[k], b), r[k], c)));
+      p.holder.scale.setScalar(mix(mix(ps(), markS(), a), ps(), b));
+    });
+    state.float = mix(mix(mix(1, 0.05, p2(leg.build)), 0.7, leg.about), 1, leg.close);
+    state.size = mix(mix(1, 0.001, leg.gone), 1, leg.back);
+  });
 
   // Colour wash per section: the background's glow shifts hue as you move through the page.
   const wash = (trigger, a, b, c) => ScrollTrigger.create({ trigger, start: "top 55%", end: "bottom 55%",
