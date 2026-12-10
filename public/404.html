@@ -11,6 +11,11 @@
 <script type="importmap">{"imports":{"three":"/assets/vendor/three-0.170.0.module.min.js","three/addons/environments/RoomEnvironment.js":"/assets/vendor/RoomEnvironment-0.170.0.js"}}</script>
 <link rel="modulepreload" href="/assets/vendor/three-0.170.0.module.min.js">
 <link rel="modulepreload" href="/assets/vendor/RoomEnvironment-0.170.0.js">
+<script>
+  // The plain number stays out of sight while the 3D loads, and shows only if that fails or takes too long.
+  { const c = document.documentElement.classList, plain = () => document.querySelector("canvas") || c.remove("gl");
+    c.add("gl"); addEventListener("error", plain); addEventListener("unhandledrejection", plain); setTimeout(plain, 5000); }
+</script>
 <style>
 @font-face{font-family:"Google Sans Flex";font-weight:100 1000;font-display:swap;src:url("/assets/fonts/google-sans-flex-latin.woff2") format("woff2")}
 *{box-sizing:border-box;margin:0}
@@ -37,14 +42,14 @@ a:active{transform:scale(.97)}
   <a href="/">Back to Women in Tech</a>
 </main>
 <script type="module">
-// 404 in glossy pills, with the GDG mark for its zero. They spring away from the pointer and burst on a tap. Without WebGL the plain number stays.
+// 404 in glossy pills, with the GDG mark for its zero. They spring away from the pointer and burst on a tap. Without WebGL the plain number shows instead.
 // Set up in small steps, so a phone is never stuck on one long task.
 const slice = () => new Promise(r => setTimeout(r, 0));
 const [THREE, { RoomEnvironment }] = await Promise.all([import("three"), import("three/addons/environments/RoomEnvironment.js")]);
 await slice();
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }), canvas = renderer.domElement;
 canvas.setAttribute("aria-hidden", "true");
-// Without a real graphics chip the 3D would crawl, so the plain number stays.
+// Without a real graphics chip the 3D would crawl, so the plain number shows instead.
 const gl = renderer.getContext(), dbg = gl.getExtension("WEBGL_debug_renderer_info");
 if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "")) { renderer.dispose(); renderer.forceContextLoss(); throw new Error("software WebGL"); }
 await slice();
