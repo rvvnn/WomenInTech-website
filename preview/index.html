@@ -227,7 +227,7 @@ html:not(.fx) .reel .steps{display:none}
 .crew .big{max-width:none}
 .crew ul{list-style:none}
 .face{position:relative;overflow:hidden;border-radius:20px;background:var(--photo);isolation:isolate}
-.face :is(img,.ph){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.face :is(img,.ph){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .face::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#080224e6)}
 .face div{position:absolute;inset:auto 0 0;z-index:1;padding:clamp(14px,1.4vw,24px)}
 .face b{display:block;color:#fff;font-weight:600;font-size:16px;line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
@@ -328,6 +328,8 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
   .board .face{border-radius:18px;aspect-ratio:1}
   .board li.face:first-child{grid-row:span 2;aspect-ratio:auto}
   .face div{padding:12px}
+  .face::after{background:linear-gradient(180deg,transparent 30%,#080224f2)}
+  .board .face:not(:first-child) img{object-position:50% 30%}
   .face b{font-size:14px}
   .face span,.board .face span{font-size:13px;margin-top:2px}
   .board .face b{font-size:clamp(13px,3.8vw,21px)}
@@ -543,9 +545,9 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
     <div class="wrap">
       <h2 class="big js-fill" id="crew-title">Organising <span class="hl">committee</span></h2>
         <div class="board"><h3 class="uname">Top Board<span class="fill" aria-hidden="true">Top Board</span></h3><ul>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Mah Cai Ying</b><span>Director</span></div></li>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Phang Xin Hui</b><span>Co-Director</span></div></li>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Harrendrapathy a/l Pupathy</b><span>Treasurer</span></div></li>
+          <li class="face"><img src="../assets/committee/mah-cai-ying.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><div><b>Mah Cai Ying</b><span>Director</span></div></li>
+          <li class="face"><img src="../assets/committee/phang-xin-hui.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><div><b>Phang Xin Hui</b><span>Co-Director</span></div></li>
+          <li class="face"><img src="../assets/committee/harrendrapathy-pupathy.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><div><b>Harrendrapathy a/l Pupathy</b><span>Treasurer</span></div></li>
         </ul></div>
     </div>
     <div class="wall">
@@ -580,14 +582,14 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Bryan Lue Bing Yang</b><span>Unit Lead</span></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Ruvanesh a/l Jagatisvaran</b></div></li>
         </ul></div>
-        <div class="unit"><h3 class="uname">Stitch facilitators<span class="fill" aria-hidden="true">Stitch facilitators</span></h3><ul>
+        <div class="unit"><h3 class="uname">Google Stitch<span class="fill" aria-hidden="true">Google Stitch</span></h3><ul>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Chong Zi Xuan</b></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nur Alya Nabilah binti Muhammad Adzuan</b></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nureen Husna binti Sharil</b></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Wan Alia Kautsar binti Wan Mohd Hazim</b></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Zeti Ellyana binti Norman Yusof</b></div></li>
         </ul></div>
-        <div class="unit"><h3 class="uname">Antigravity facilitators<span class="fill" aria-hidden="true">Antigravity facilitators</span></h3><ul>
+        <div class="unit"><h3 class="uname">Google Antigravity<span class="fill" aria-hidden="true">Google Antigravity</span></h3><ul>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Andrea Ding Xin Yi</b></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Mohamed Rafik Ayesha</b></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Muhammad Aqeel Eddin</b></div></li>
@@ -595,7 +597,7 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Teh Xin Di</b></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Vince Lim Yong Hern</b></div></li>
         </ul></div>
-        <div class="unit"><h3 class="uname">Firebase facilitators<span class="fill" aria-hidden="true">Firebase facilitators</span></h3><ul>
+        <div class="unit"><h3 class="uname">Google Firebase<span class="fill" aria-hidden="true">Google Firebase</span></h3><ul>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Ammar Fauzan bin Arif Fahmi</b></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Ariff Danial bin Zabani</b></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Mohamad Irfan Danish</b></div></li>
