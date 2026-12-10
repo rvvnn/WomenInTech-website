@@ -7,6 +7,10 @@
 <title>Women in Tech 2027 | GDGoC UPM</title>
 <meta name="description" content="Women in Tech 2027, Beyond Boundaries: Women Who Build. A build day at the Faculty of Computer Science and Information Technology, UPM, where women of any background build an app prototype in teams. Sunday, 10 January 2027. No coding experience needed.">
 <meta name="theme-color" content="#120842">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/google-sans-flex-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/google-sans-flex-850-outline.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/pixelify-sans-700-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/michroma-400-latin.woff2">
 <script>
   // Motion build only when the visitor allows motion; a safety timer clears the loader if the libraries never arrive.
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fx");
@@ -48,7 +52,7 @@ html.gl-on body{background:none}
 
 /* preloader */
 .loader{display:none}
-html.fx .loader{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--ink);transition:clip-path .8s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
+html.fx .loader{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--ink);transition:clip-path .45s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
 html.fx.loaded .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .loader .count{font-weight:850;font-size:clamp(96px,22vw,300px);line-height:.8;letter-spacing:-.05em;background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
 .loader p{position:absolute;left:var(--pad);bottom:36px;font-size:14px;color:var(--text-3);letter-spacing:.02em}
@@ -511,21 +515,23 @@ async function boot() {
   gsap.registerPlugin(ScrollTrigger, SplitText);
   const loader = document.querySelector(".loader"), count = loader.querySelector(".count");
   const shown = { p: 0 };
-  const tick = gsap.to(shown, { p: 90, duration: 0.55, ease: "power2.out", onUpdate: paint });
+  const tick = gsap.to(shown, { p: 90, duration: 0.22, ease: "power2.out", onUpdate: paint });
   function paint() { count.textContent = String(Math.round(shown.p)).padStart(2, "0"); loader.style.setProperty("--p", shown.p / 100); }
 
+  const touch = matchMedia("(pointer: coarse)").matches;
+  if (!touch) import("three").catch(() => {}); // download it while the counter runs; initScene reports a failure
   await document.fonts.ready;
   // Timers, not tween completion, gate the reveal: a backgrounded tab throttles animation frames and must not stall the page.
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  await Promise.race([tick, sleep(600)]);
-  gsap.to(shown, { p: 100, duration: 0.25, ease: "power1.in", onUpdate: paint });
-  await sleep(280);
+  await Promise.race([tick, sleep(250)]);
+  gsap.to(shown, { p: 100, duration: 0.08, ease: "power1.in", onUpdate: paint });
+  await sleep(90);
   root.classList.add("loaded");
   await initMotion();
   // The 3D scene starts only once the hero is on its way, so building it never holds up the first screen; the pills fly in when it is ready.
   // On touch screens it waits for the first touch or scroll, so a phone spends nothing on WebGL until the visitor moves.
   const startScene = () => initScene().then(sc => { root.classList.add("gl-on"); choreograph3D(sc); }).catch(err => console.warn("3D scene off:", err));
-  if (matchMedia("(pointer: coarse)").matches) {
+  if (touch) {
     const go = () => { ["touchstart", "scroll", "pointerdown", "keydown"].forEach(e => removeEventListener(e, go)); startScene(); };
     ["touchstart", "scroll", "pointerdown", "keydown"].forEach(e => addEventListener(e, go, { passive: true }));
   } else startScene();
@@ -686,8 +692,8 @@ async function initMotion() {
   const word = document.querySelector(".word"), w = word.querySelector(".w"), t = word.querySelector(".t");
   const chars = SplitText.create(w, { type: "chars", charsClass: "ch", aria: "hidden" }).chars;
   w.classList.add("split"); sweep(w, chars);
-  gsap.timeline({ defaults: { ease }, delay: 0.3 })
-    .from(chars, { yPercent: 115, rotate: 10, duration: 1, stagger: 0.05, clearProps: "transform" })
+  gsap.timeline({ defaults: { ease } })
+    .from(chars, { yPercent: 115, rotate: 10, duration: 0.8, stagger: 0.04, clearProps: "transform" })
     .from(t, { xPercent: -8, autoAlpha: 0, duration: 0.9 }, 0.25)
     .call(() => t.classList.add("flick"), null, 0.55).call(() => t.classList.remove("flick"), null, 0.62)
     .call(() => t.classList.add("flick"), null, 0.68).call(() => t.classList.remove("flick"), null, 0.74)
@@ -944,7 +950,7 @@ function choreograph3D({ THREE, U, pills, state }) {
   const setPose = (p, pose) => { p.holder.position.set(pose[0], pose[1], pose[2]); p.holder.rotation.set(pose[3], pose[4], pose[5]); };
   // Pills fly in with the loader's exit.
   // This grows the pill itself, not its holder: the holder's scale belongs to the scroll.
-  gsap.to(pills, { pop: 1, duration: 1.6, stagger: 0.12, ease: "back.out(1.6)", delay: 0.4 });
+  gsap.to(pills, { pop: 1, duration: 0.9, stagger: 0.06, ease: "back.out(1.6)" });
 
   // Each leg of the journey is a plain 0..1 that follows the scroll, and one mix per frame turns the legs into a pose. Nothing else
   // moves the pills, so however fast someone scrolls or jumps, they can only end up where that spot on the page says.
