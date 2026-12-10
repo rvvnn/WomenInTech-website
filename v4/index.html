@@ -6,6 +6,14 @@
 <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon-wit.svg">
 <title>Women in Tech 2027 | GDGoC UPM</title>
 <meta name="description" content="Women in Tech 2027, Beyond Boundaries: Women Who Build. A build day at the Faculty of Computer Science and Information Technology, UPM, where women of any background build an app prototype in teams. Sunday, 10 January 2027. No coding experience needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wit2027.bulba.workers.dev/">
+<meta property="og:title" content="Women in Tech 2027: Beyond Boundaries">
+<meta property="og:description" content="A build day for women of any background at UPM. Sunday, 10 January 2027, 8:00 AM to 6:00 PM.">
+<meta property="og:image" content="https://wit2027.bulba.workers.dev/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#120842">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/google-sans-flex-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/google-sans-flex-850-outline.woff2">
@@ -46,10 +54,11 @@ a{color:inherit;text-underline-offset:.2em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* the live background and 3D scene */
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none;opacity:0;transition:opacity 1.2s}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none;opacity:0;transition:opacity .6s}
 html.gl-on #gl{opacity:1}
 html.gl-on body{background:none}
 
+[tabindex="-1"]:focus{outline:none} /* sections focused by a page link */
 /* preloader */
 .loader{display:none}
 html.fx .loader{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--ink);transition:clip-path .45s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
@@ -678,13 +687,16 @@ async function initMotion() {
     if (id.length < 2 || a.classList.contains("js-register-final")) return;
     e.preventDefault();
     lenis.scrollTo(id === "#top" ? 0 : id, { duration: 1.6 });
+    const to = document.querySelector(id); to.tabIndex = -1; to.focus({ preventScroll: true }); // so Tab carries on from there
   }));
   gsap.to(".progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
 
   // Split words keep one gradient: each part shows its slice of it, measured again whenever the layout changes (a rotated tablet).
   const pageX = e => e ? e.offsetLeft + pageX(e.offsetParent) : 0;
   const sweep = (box, parts) => {
-    const paint = () => parts.forEach(c => { c.style.backgroundSize = box.offsetWidth + "px 100%"; c.style.backgroundPosition = pageX(box) - pageX(c) + "px 0"; c.style.backgroundRepeat = "no-repeat"; });
+    // Measure everything, then write: mixing the two makes the browser lay the page out again for every letter.
+    const paint = () => { const w = box.offsetWidth, x0 = pageX(box), xs = [...parts].map(pageX);
+      parts.forEach((c, i) => Object.assign(c.style, { backgroundSize: w + "px 100%", backgroundPosition: x0 - xs[i] + "px 0", backgroundRepeat: "no-repeat" })); };
     paint(); ScrollTrigger.addEventListener("refresh", paint);
   };
 
