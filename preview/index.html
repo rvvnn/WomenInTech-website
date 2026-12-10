@@ -204,38 +204,53 @@ html.fx .outcomes li + li{margin-top:0}
 .reel{position:relative;height:100svh;display:grid;place-items:center;padding:calc(var(--bar) + 24px) var(--pad) 40px}
 .reel-in{position:relative;width:min(1100px,100%);height:min(560px,100%)}
 .spk{position:absolute;inset:0;display:grid;text-align:left;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(28px,5vw,80px)}
-.spk .pic{position:relative;justify-self:center;height:min(520px,100%);aspect-ratio:5/8;border-radius:999px;overflow:hidden;border:3px solid #1e1e1e;box-shadow:0 30px 60px #0008;
-  background:radial-gradient(80% 60% at 30% 20%,color-mix(in oklab,var(--c) 80%,#fff),transparent 70%),linear-gradient(160deg,var(--c),color-mix(in oklab,var(--c) 40%,#170a52))}
+.spk .pic{position:relative;justify-self:center;height:min(520px,100%);aspect-ratio:5/8;border-radius:999px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px #0008;background:var(--photo)}
 .spk .pic img{width:100%;height:100%;object-fit:cover}
-.spk .pic b{position:absolute;inset:0;display:grid;place-items:center;font-weight:850;font-size:clamp(64px,8vw,120px);letter-spacing:-.04em;color:#ffffffd9} /* initials until the photo arrives */
 .spk .name{display:block;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(44px,7.4vw,112px);line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #ffffff73;position:relative;width:max-content;max-width:100%}
 .spk .name .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(-30% -10% -30% -10%)}
 .spk .role{margin-top:18px;font-size:clamp(18px,1.7vw,22px);color:var(--text-2)}
 .spk .role b{color:#fff;font-weight:600}
 .spk .bio{margin-top:14px;max-width:40ch;color:var(--text-3);font-size:16px}
-.spk .session{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:10px 16px;border-radius:999px;background:color-mix(in oklab,var(--c) 22%,transparent);border:1px solid color-mix(in oklab,var(--c) 55%,transparent);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .3s}
-.spk .session:hover{background:color-mix(in oklab,var(--c) 38%,transparent)}
-.spk .session time{color:color-mix(in oklab,var(--c) 55%,#fff);font-variant-numeric:tabular-nums}
+.spk .session{margin-top:24px;font-size:17px;font-weight:600;color:#fff}
+.spk .session a{text-decoration-thickness:1px;text-underline-offset:.3em}
+.spk .session a:hover{text-decoration-thickness:2px}
 .reel .steps{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);margin:0}
 html:not(.fx) .reel{height:auto;display:block}
 html:not(.fx) .reel-in{height:auto;display:grid;gap:80px}
 html:not(.fx) .spk{position:relative}
 html:not(.fx) .reel .steps{display:none}
-/* the committee */
-.crew{padding-block:clamp(80px,10vw,140px) 0}
-.crew-head p{color:var(--text-2);max-width:48ch;margin-top:20px;font-size:18px}
-.units{display:grid;gap:clamp(40px,5vw,64px);margin-top:clamp(40px,5vw,72px)}
-.unit h3{font-family:"Google Sans Code",ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:24px}
-.unit ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:28px 20px}
-.unit li{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px}
-.unit .av{width:56px;height:56px;border-radius:999px;overflow:hidden;border:2px solid #1e1e1e;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(160deg,var(--c),color-mix(in oklab,var(--c) 45%,#170a52));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.unit .av img{width:100%;height:100%;object-fit:cover}
-.unit li:hover .av{transform:scale(1.06) rotate(-4deg)}
-.unit b{display:block;font-weight:600;color:#fff;font-size:16px;line-height:1.3}
-.unit span{display:block;color:var(--text-3);font-size:14px}
+/* photo placeholder ground and figure */
+:root{--photo:linear-gradient(180deg,#2c3f9e,#111a5c)}
+.ph{position:absolute;inset:0;width:100%;height:100%;color:#ffffff26}
+/* committee: three large portraits, then a wall of them that travels sideways */
+.crew{padding-top:clamp(80px,10vw,140px)}
+.crew .big{max-width:none}
+.crew ul{list-style:none}
+.face{position:relative;overflow:hidden;border-radius:20px;background:var(--photo);isolation:isolate}
+.face :is(img,.ph){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#080224e6)}
+.face div{position:absolute;inset:auto 0 0;z-index:1;padding:clamp(14px,1.4vw,24px)}
+.face b{display:block;color:#fff;font-weight:600;font-size:16px;line-height:1.25;text-wrap:balance}
+.face span{display:block;margin-top:3px;color:var(--text-2);font-size:15px;line-height:1.3}
+@media (hover:hover){.face:hover :is(img,.ph){transform:scale(1.03)}}
+.uname{position:relative;width:max-content;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(44px,8svh,88px);line-height:1.1;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.5px #ffffff73}
+.uname .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0}
+.board{margin-top:clamp(40px,5vw,72px)}
+.board .uname{font-size:clamp(30px,4vw,52px)}
+.board ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,24px);margin-top:24px}
+.board .face{aspect-ratio:4/5;border-radius:28px}
+.board .face b{font-size:clamp(21px,2.1vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.board .face span{font-size:17px;margin-top:6px}
+.wall{margin-top:clamp(64px,8vw,120px);overflow:hidden}
+.track{display:flex;width:max-content;gap:clamp(64px,8vw,128px);padding-inline:var(--pad)}
+.unit ul{--row:clamp(170px,calc((100svh - var(--bar) - 230px)/2),340px);display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,var(--row));grid-auto-columns:calc(var(--row)*.8);gap:14px;margin-top:20px}
+html.fx .wall{height:100svh;display:flex;align-items:center;padding-top:var(--bar)}
+html:not(.fx) .track{display:block;width:auto}
+html:not(.fx) .unit{margin-bottom:56px}
+html:not(.fx) .unit ul{display:flex;flex-wrap:wrap}
+html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
 /* speakers */
 .speakers{padding-block:clamp(80px,10vw,160px);text-align:center}
-.spk-head p{color:var(--text-2);max-width:46ch;margin:28px auto 0;font-size:18px}
 .outline{position:relative;display:inline-block;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(52px,12vw,180px);line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #ffffff66}
 .outline .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(-30% -10% -30% -10%)} /* ink spills past the line box (the p's tail, the last s), so the clip reaches past it */
 
@@ -306,6 +321,10 @@ html:not(.fx) .reel .steps{display:none}
   .spk .bio{margin-inline:auto;font-size:15px}
   .spk .session{margin-top:16px}
   .reel-in{height:100%}
+  .board ul{grid-template-columns:1fr 1fr}
+  .board li:first-child{grid-column:1/-1}
+  .board li.face:first-child{aspect-ratio:1}
+  .board .face{border-radius:20px}
   .reel{padding-bottom:64px}
   .reel .steps{bottom:22px}
   .hero{height:auto;min-height:100svh;padding-top:calc(var(--bar) + 56px)}
@@ -340,6 +359,7 @@ html:not(.fx) .reel .steps{display:none}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs><linearGradient id="ptrb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fe9ff"/><stop offset=".55" stop-color="#4285f4"/><stop offset="1" stop-color="#2a5fd0"/></linearGradient><linearGradient id="ptrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ad0"/><stop offset=".55" stop-color="#e81fb0"/><stop offset="1" stop-color="#ffbe19"/></linearGradient></defs>
+  <symbol id="person" viewBox="0 0 80 100" preserveAspectRatio="xMidYMax slice"><g fill="currentColor"><circle cx="40" cy="43" r="15"/><path d="M8 100c1-23 14-35 32-35s31 12 32 35z"/></g></symbol>
   <symbol id="ptr" viewBox="0 0 24 24"><path d="M3 2l18 8-8 2.6L10 21z"/></symbol>
   <symbol id="arr" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -474,25 +494,24 @@ html:not(.fx) .reel .steps{display:none}
   <section class="speakers" id="speakers" aria-labelledby="speakers-title">
     <div class="spk-head wrap">
       <h2 id="speakers-title"><span class="outline js-outline">Speakers<span class="fill" aria-hidden="true">Speakers</span></span></h2>
-      <p class="js-wipe">Women who build in industry, on the panel and leading the workshops.</p>
     </div>
     <div class="reel">
       <div class="reel-in">
-        <article class="spk" style="--c:var(--g-red)">
-          <div class="pic"><b aria-hidden="true">SO</b></div>
-          <div class="txt"><h3 class="name">Speaker One<span class="fill" aria-hidden="true">Speaker One</span></h3><p class="role"><b>Panellist</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><a class="session" href="#agenda"><time>8:45 AM</time>Panel session</a></div>
+        <article class="spk">
+          <div class="pic"><svg class="ph" aria-hidden="true"><use href="#person"/></svg></div>
+          <div class="txt"><h3 class="name">Speaker One<span class="fill" aria-hidden="true">Speaker One</span></h3><p class="role"><b>Panellist</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Panel session, 8:45 AM</a></p></div>
         </article>
-        <article class="spk" style="--c:var(--g-red)">
-          <div class="pic"><b aria-hidden="true">ST</b></div>
-          <div class="txt"><h3 class="name">Speaker Two<span class="fill" aria-hidden="true">Speaker Two</span></h3><p class="role"><b>Panellist</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><a class="session" href="#agenda"><time>8:45 AM</time>Panel session</a></div>
+        <article class="spk">
+          <div class="pic"><svg class="ph" aria-hidden="true"><use href="#person"/></svg></div>
+          <div class="txt"><h3 class="name">Speaker Two<span class="fill" aria-hidden="true">Speaker Two</span></h3><p class="role"><b>Panellist</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Panel session, 8:45 AM</a></p></div>
         </article>
-        <article class="spk" style="--c:var(--g-blue)">
-          <div class="pic"><b aria-hidden="true">SR</b></div>
-          <div class="txt"><h3 class="name">Speaker Three<span class="fill" aria-hidden="true">Speaker Three</span></h3><p class="role"><b>Workshop lead</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><a class="session" href="#agenda"><time>9:55 AM</time>Prototype workshop</a></div>
+        <article class="spk">
+          <div class="pic"><svg class="ph" aria-hidden="true"><use href="#person"/></svg></div>
+          <div class="txt"><h3 class="name">Speaker Three<span class="fill" aria-hidden="true">Speaker Three</span></h3><p class="role"><b>Workshop lead</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Prototype workshop, 9:55 AM</a></p></div>
         </article>
-        <article class="spk" style="--c:var(--g-yellow)">
-          <div class="pic"><b aria-hidden="true">SF</b></div>
-          <div class="txt"><h3 class="name">Speaker Four<span class="fill" aria-hidden="true">Speaker Four</span></h3><p class="role"><b>Workshop lead</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><a class="session" href="#agenda"><time>1:15 PM</time>Firebase workshop</a></div>
+        <article class="spk">
+          <div class="pic"><svg class="ph" aria-hidden="true"><use href="#person"/></svg></div>
+          <div class="txt"><h3 class="name">Speaker Four<span class="fill" aria-hidden="true">Speaker Four</span></h3><p class="role"><b>Workshop lead</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Firebase workshop, 1:15 PM</a></p></div>
         </article>
       </div>
       <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
@@ -508,70 +527,71 @@ html:not(.fx) .reel .steps{display:none}
     </div>
   </section>
 
-  <section class="crew wrap" id="team" aria-labelledby="crew-title">
-    <div class="crew-head">
-      <h2 class="big js-fill" id="crew-title">The team behind <span class="hl">the day.</span></h2>
-      <p class="js-wipe">40 students of GDGoC UPM, planning every hour of it.</p>
+  <section class="crew" id="team" aria-labelledby="crew-title">
+    <div class="wrap">
+      <h2 class="big js-fill" id="crew-title">Organising <span class="hl">committee</span></h2>
+        <div class="board"><h3 class="uname">Top Board<span class="fill" aria-hidden="true">Top Board</span></h3><ul>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Mah Cai Ying</b><span>Director</span></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Phang Xin Hui</b><span>Co-Director</span></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Harrendrapathy a/l Pupathy</b><span>Treasurer</span></div></li>
+        </ul></div>
     </div>
-    <div class="units">
-      <div class="unit js-rise" style="--c:var(--mag)"><h3>Top Board</h3><ul>
-        <li><span class="av" aria-hidden="true">MC</span><div><b>Mah Cai Ying</b><span>Director</span></div></li>
-        <li><span class="av" aria-hidden="true">PX</span><div><b>Phang Xin Hui</b><span>Co-Director</span></div></li>
-        <li><span class="av" aria-hidden="true">HP</span><div><b>Harrendrapathy a/l Pupathy</b><span>Treasurer</span></div></li>
-      </ul></div>
-      <div class="unit js-rise" style="--c:var(--g-red)"><h3>Public relations</h3><ul>
-        <li><span class="av" aria-hidden="true">AI</span><div><b>Annisa Izzati Iskandar</b><span>PR Lead</span></div></li>
-        <li><span class="av" aria-hidden="true">LJ</span><div><b>Lee Jia Wei</b><span>Sponsorship Lead</span></div></li>
-        <li><span class="av" aria-hidden="true">AM</span><div><b>Alghifari Muhammad Fabian</b></div></li>
-        <li><span class="av" aria-hidden="true">KA</span><div><b>Khairiah Afifah binti Mohd Khalid</b></div></li>
-        <li><span class="av" aria-hidden="true">NY</span><div><b>Na Youngjoo</b></div></li>
-        <li><span class="av" aria-hidden="true">NA</span><div><b>Nurain Aisyah binti Mohd Faizal</b></div></li>
-        <li><span class="av" aria-hidden="true">ZZ</span><div><b>Zou Zhengxuan</b></div></li>
-      </ul></div>
-      <div class="unit js-rise" style="--c:var(--g-blue)"><h3>Publicity</h3><ul>
-        <li><span class="av" aria-hidden="true">CW</span><div><b>Chee Wei Jing</b></div></li>
-        <li><span class="av" aria-hidden="true">NA</span><div><b>Nur Amalina binti Babah</b></div></li>
-        <li><span class="av" aria-hidden="true">NS</span><div><b>Nur Sakinah binti Muhammad Ehsan Sabri</b></div></li>
-      </ul></div>
-      <div class="unit js-rise" style="--c:var(--mag)"><h3>Multimedia</h3><ul>
-        <li><span class="av" aria-hidden="true">MR</span><div><b>Muhammad Reza Husnayn bin Mohd Ghouse</b></div></li>
-        <li><span class="av" aria-hidden="true">NN</span><div><b>Nur Nasyrah Ahmad</b></div></li>
-        <li><span class="av" aria-hidden="true">PN</span><div><b>Puteri Nur Khadeeja binti Faizul Nizam</b></div></li>
-        <li><span class="av" aria-hidden="true">SM</span><div><b>Siti Mariah binti Mohd Basuni</b></div></li>
-      </ul></div>
-      <div class="unit js-rise" style="--c:var(--g-green)"><h3>Logistics</h3><ul>
-        <li><span class="av" aria-hidden="true">KR</span><div><b>Kanagesswari a/p Rajasegaran</b></div></li>
-        <li><span class="av" aria-hidden="true">LQ</span><div><b>Lui Qi Theng</b></div></li>
-        <li><span class="av" aria-hidden="true">NA</span><div><b>Nur Afiqah binti Abdul Rahman</b></div></li>
-        <li><span class="av" aria-hidden="true">YR</span><div><b>Yutika a/p Ramesh</b></div></li>
-      </ul></div>
-      <div class="unit js-rise" style="--c:var(--g-yellow)"><h3>Technical</h3><ul>
-        <li><span class="av" aria-hidden="true">BL</span><div><b>Bryan Lue Bing Yang</b></div></li>
-        <li><span class="av" aria-hidden="true">RJ</span><div><b>Ruvanesh a/l Jagatisvaran</b></div></li>
-      </ul></div>
-      <div class="unit js-rise" style="--c:var(--g-blue)"><h3>Google Stitch facilitators</h3><ul>
-        <li><span class="av" aria-hidden="true">CZ</span><div><b>Chong Zi Xuan</b></div></li>
-        <li><span class="av" aria-hidden="true">NA</span><div><b>Nur Alya Nabilah binti Muhammad Adzuan</b></div></li>
-        <li><span class="av" aria-hidden="true">NH</span><div><b>Nureen Husna binti Sharil</b></div></li>
-        <li><span class="av" aria-hidden="true">WA</span><div><b>Wan Alia Kautsar binti Wan Mohd Hazim</b></div></li>
-        <li><span class="av" aria-hidden="true">ZE</span><div><b>Zeti Ellyana binti Norman Yusof</b></div></li>
-      </ul></div>
-      <div class="unit js-rise" style="--c:var(--g-red)"><h3>Google Antigravity facilitators</h3><ul>
-        <li><span class="av" aria-hidden="true">AD</span><div><b>Andrea Ding Xin Yi</b></div></li>
-        <li><span class="av" aria-hidden="true">MR</span><div><b>Mohamed Rafik Ayesha</b></div></li>
-        <li><span class="av" aria-hidden="true">MA</span><div><b>Muhammad Aqeel Eddin</b></div></li>
-        <li><span class="av" aria-hidden="true">TY</span><div><b>Tan Yi Xuan</b></div></li>
-        <li><span class="av" aria-hidden="true">TX</span><div><b>Teh Xin Di</b></div></li>
-        <li><span class="av" aria-hidden="true">VL</span><div><b>Vince Lim Yong Hern</b></div></li>
-      </ul></div>
-      <div class="unit js-rise" style="--c:var(--g-yellow)"><h3>Firebase facilitators</h3><ul>
-        <li><span class="av" aria-hidden="true">AF</span><div><b>Ammar Fauzan bin Arif Fahmi</b></div></li>
-        <li><span class="av" aria-hidden="true">AD</span><div><b>Ariff Danial bin Zabani</b></div></li>
-        <li><span class="av" aria-hidden="true">MI</span><div><b>Mohamad Irfan Danish</b></div></li>
-        <li><span class="av" aria-hidden="true">MD</span><div><b>Muhammad Daniesh Rieza bin Noor Izahan</b></div></li>
-        <li><span class="av" aria-hidden="true">MN</span><div><b>Muhammad Norhakimi bin Mohd Asri</b></div></li>
-        <li><span class="av" aria-hidden="true">NB</span><div><b>Nureen Batrisyia binti Ab Halim @ Zaidanie</b></div></li>
-      </ul></div>
+    <div class="wall">
+      <div class="track">
+        <div class="unit"><h3 class="uname">Public relations<span class="fill" aria-hidden="true">Public relations</span></h3><ul>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Annisa Izzati Iskandar</b><span>PR Lead</span></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Lee Jia Wei</b><span>Sponsorship Lead</span></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Alghifari Muhammad Fabian</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Khairiah Afifah binti Mohd Khalid</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Na Youngjoo</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nurain Aisyah binti Mohd Faizal</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Zou Zhengxuan</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Publicity<span class="fill" aria-hidden="true">Publicity</span></h3><ul>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Chee Wei Jing</b><span>Unit Lead</span></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nur Amalina binti Babah</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nur Sakinah binti Muhammad Ehsan Sabri</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Multimedia<span class="fill" aria-hidden="true">Multimedia</span></h3><ul>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nur Nasyrah Ahmad</b><span>Unit Lead</span></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Muhammad Reza Husnayn bin Mohd Ghouse</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Puteri Nur Khadeeja binti Faizul Nizam</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Siti Mariah binti Mohd Basuni</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Logistics<span class="fill" aria-hidden="true">Logistics</span></h3><ul>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Yutika a/p Ramesh</b><span>Unit Lead</span></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Kanagesswari a/p Rajasegaran</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Lui Qi Theng</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nur Afiqah binti Abdul Rahman</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Technical<span class="fill" aria-hidden="true">Technical</span></h3><ul>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Bryan Lue Bing Yang</b><span>Unit Lead</span></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Ruvanesh a/l Jagatisvaran</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Google Stitch facilitators<span class="fill" aria-hidden="true">Google Stitch facilitators</span></h3><ul>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Chong Zi Xuan</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nur Alya Nabilah binti Muhammad Adzuan</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nureen Husna binti Sharil</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Wan Alia Kautsar binti Wan Mohd Hazim</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Zeti Ellyana binti Norman Yusof</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Google Antigravity facilitators<span class="fill" aria-hidden="true">Google Antigravity facilitators</span></h3><ul>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Andrea Ding Xin Yi</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Mohamed Rafik Ayesha</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Muhammad Aqeel Eddin</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Tan Yi Xuan</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Teh Xin Di</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Vince Lim Yong Hern</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Firebase facilitators<span class="fill" aria-hidden="true">Firebase facilitators</span></h3><ul>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Ammar Fauzan bin Arif Fahmi</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Ariff Danial bin Zabani</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Mohamad Irfan Danish</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Muhammad Daniesh Rieza bin Noor Izahan</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Muhammad Norhakimi bin Mohd Asri</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nureen Batrisyia binti Ab Halim @ Zaidanie</b></div></li>
+        </ul></div>
+      </div>
     </div>
   </section>
 
@@ -840,7 +860,7 @@ async function initMotion() {
   // The build: pinned while the outcomes play in turn and the pills click together into the GDG mark.
   const outs = gsap.utils.toArray(".outcomes li"), dots = gsap.utils.toArray(".steps i");
   gsap.set(outs.slice(1), { autoAlpha: 0, y: 40 });
-  const buildTl = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top top", end: "+=290%", pin: true, scrub: 1,
+  const buildTl = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top top", end: "+=290%", pin: true, refreshPriority: 3, scrub: 1,
     onUpdate: self => { const i = Math.min(outs.length - 1, Math.floor(self.progress * outs.length)); dots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
   outs.forEach((o, i) => {
     if (i === 0) return;
@@ -924,7 +944,7 @@ async function initMotion() {
   // Speaker reel: pinned, one speaker at a time; the portrait opens like a pill and the name fills in.
   const spks = gsap.utils.toArray(".spk"), sdots = gsap.utils.toArray(".reel .steps i");
   gsap.set(spks.slice(1), { autoAlpha: 0 });
-  const reelTl = gsap.timeline({ scrollTrigger: { trigger: ".reel", start: "top top", end: () => "+=" + spks.length * 90 + "%", pin: true, scrub: 1, invalidateOnRefresh: true,
+  const reelTl = gsap.timeline({ scrollTrigger: { trigger: ".reel", start: "top top", end: () => "+=" + spks.length * 90 + "%", pin: true, refreshPriority: 2, scrub: 1, invalidateOnRefresh: true,
     onUpdate: self => { const i = Math.min(spks.length - 1, Math.floor(self.progress * spks.length)); sdots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
   spks.forEach((s, i) => {
     const pic = s.querySelector(".pic"), fill = s.querySelector(".name .fill"), rest = s.querySelectorAll(".role,.bio,.session");
@@ -934,8 +954,16 @@ async function initMotion() {
       .from(rest, { y: 24, autoAlpha: 0, stagger: 0.06, duration: 0.3 }, (i ? i : 0) + 0.15);
   });
   reelTl.to({}, { duration: 0.5 });
-  // Committee: members rise in, unit by unit.
-  gsap.utils.toArray(".unit").forEach(u => gsap.from(u.querySelectorAll("li"), { y: 30, autoAlpha: 0, stagger: 0.05, duration: 0.9, ease, scrollTrigger: { trigger: u, start: "top 85%" } }));
+
+  await slice();
+  // Committee: the three big portraits open upward, then the wall pins and travels sideways; each unit's name fills as it arrives.
+  gsap.from(".board .face", { clipPath: "inset(100% 0% 0% 0% round 28px)", stagger: 0.15, ease: "none", scrollTrigger: { trigger: ".board", start: "top 80%", end: "top 15%", scrub: 1 } });
+  gsap.fromTo(".board .fill", { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: ".board", start: "top 85%", end: "top 45%", scrub: true } });
+  const track = document.querySelector(".track"), run = () => track.scrollWidth - innerWidth;
+  const wallTween = gsap.to(track, { x: () => -run(), ease: "none", scrollTrigger: { trigger: ".wall", start: "top top", end: () => "+=" + run(), pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 1 } });
+  gsap.utils.toArray(".unit").forEach(u => {
+    gsap.fromTo(u.querySelector(".fill"), { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: u, containerAnimation: wallTween, start: "left 95%", end: "left 60%", scrub: true } });
+  });
 
   await slice();
   // The close: letters rise with the scroll.
@@ -965,7 +993,7 @@ async function initMotion() {
     const stops = [
       [".hero", q(".dateframe")], [".intro", q(".intro .btn")], [".build", q(".steps")], [".about", q(".about .org svg")],
       ...gsap.utils.toArray(".card").map(c => [c, c.querySelector(".when")]),
-      [".speakers", q(".spk-head p")], ["#faq", q(".know h3")], [".close", q(".close .btn")], [".foot", q(".foot-brand .brand")]
+      ["#faq", q(".know h3")], [".close", q(".close .btn")], [".foot", q(".foot-brand .brand")]
     ];
     const flipper = bot.querySelector(".flipper"), btag = bot.querySelector(".tag");
     // The cursor's footprint around its tip, unflipped and flipped, measured once at rest.
@@ -1117,6 +1145,11 @@ function choreograph3D({ THREE, U, pills, group, state }) {
   const tl2 = gsap.timeline({ scrollTrigger: { trigger: ".about", start: "top 60%", end: "top top", scrub: 1.2, invalidateOnRefresh: true } });
   pills.forEach((p, i) => { const [pos, rot] = to(edge, i); tl2.to(p.holder.position, { ...pos, ease: "power2.inOut" }, i * 0.05).to(p.holder.scale, { x: ps, y: ps, z: ps, ease: "power2.inOut" }, i * 0.05).to(p.holder.rotation, { ...rot, ease: "power2.inOut" }, i * 0.05); });
   tl2.to(state, { float: 0.7 }, 0);
+
+  // Speakers and committee have the screen to themselves: the pills shrink away, then return for the call to action.
+  const size = (a, b, scrollTrigger) => pills.forEach(p => gsap.fromTo(p.holder.scale, { x: a, y: a, z: a }, { x: b, y: b, z: b, ease: "none", immediateRender: false, scrollTrigger: { ...scrollTrigger, scrub: 1.8 /* slower than the other scenes, so it has the last word after a jump */, invalidateOnRefresh: true } }));
+  size(ps, 0.001, { trigger: ".speakers", start: "top 70%", end: "top 10%" });
+  size(0.001, ps, { trigger: ".close", start: "top 90%", end: "top 30%" });
 
   // 3. Gather into an orbit around the final call to action.
   const tl3 = gsap.timeline({ scrollTrigger: { trigger: ".close", start: "top bottom", end: "top top", scrub: 1.2, invalidateOnRefresh: true } });
