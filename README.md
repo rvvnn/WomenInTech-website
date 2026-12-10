@@ -10,8 +10,8 @@ Live at https://wit2027.bulba.workers.dev/
 |---|---|
 | `index.html` | The site: HTML, CSS and JavaScript in one file |
 | `preview/index.html` | A copy with a draft speakers section, at `/preview/`. Hidden from search engines. |
-| `assets/` | Fonts, logos, committee photos, map data, calendar file |
-| `public/` | Files served from the root: `robots.txt`, `sitemap.xml`, `llms.txt`, redirects |
+| `assets/` | Fonts, logos, committee photos, map data, calendar file, JavaScript libraries |
+| `public/` | Files served from the root: `robots.txt`, `sitemap.xml`, `llms.txt`, redirects, cache rules |
 | `deploy.sh` | Publishes to Cloudflare Workers |
 
 The two pages share no code, so a change to one usually needs making in the other.
@@ -33,7 +33,9 @@ Then open http://localhost:8417/.
 ./deploy.sh             # publish
 ```
 
-Needs Node and a Cloudflare login (`npx wrangler login`). Only the two pages, the assets they name and `public/` are uploaded.
+Needs Node and a Cloudflare login (`npx wrangler login`). Only the two pages, the assets they name and `public/` are uploaded. The script first checks both pages for JavaScript syntax errors and publishes nothing if it finds one.
+
+Fonts and libraries are cached by browsers for a year. To change one, give the file a new name.
 
 ## Registration link
 
@@ -41,7 +43,7 @@ Set `REGISTER_URL` in both pages. While it is empty, the final Register button s
 
 ## How it works
 
-- GSAP and Lenis handle scrolling and animation. Three.js draws the background, the pills and the footer rocket. All three load from jsDelivr.
+- GSAP and Lenis handle scrolling and animation. Three.js draws the background, the pills and the footer rocket. All three are in `assets/vendor/`, with the version in each file name, so the page loads nothing from other sites.
 - The campus map is drawn on a 2D canvas from `assets/campus.json`, which comes from OpenStreetMap.
 - With reduced motion turned on, the page skips the animation and 3D. Without WebGL, it skips the 3D only.
 
