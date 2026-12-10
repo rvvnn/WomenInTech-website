@@ -1,6 +1,6 @@
 #!/bin/sh
 # Publishes v4 (at / and /v4/) and the preview to wit2027.bulba.workers.dev.
-# Stages only those pages and the assets they name: this folder also holds private paperwork that must never go online.
+# Stages only those pages and the assets they name.
 set -eu
 cd "$(dirname "$0")"
 site=$(mktemp -d); trap 'rm -rf "$site" "$site.list"' EXIT

@@ -1,4 +1,5 @@
 .DS_Store
-.impeccable/hook.cache.json
-.impeccable/config.local.json
 .wrangler/
+.claude/
+.impeccable/
+*.pdf
