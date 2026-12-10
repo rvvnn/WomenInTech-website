@@ -92,6 +92,42 @@ html.fx .bot.on{opacity:1}
 .bar.is-solid{background:#120842e6;border-bottom:1px solid var(--line)}
 .bar.is-hidden:not(:focus-within){transform:translateY(-100%)}
 
+.nav{display:flex;gap:clamp(2px,.8vw,12px);margin-inline:auto 20px}
+.nav a{position:relative;padding:12px;font-size:16px;font-weight:500;color:var(--text-2);text-decoration:none;transition:color .25s}
+.nav a::after{content:"";position:absolute;inset:auto 12px 8px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.nav a:hover,.nav [aria-current]{color:#fff}
+.nav a:hover::after,.nav [aria-current]::after{transform:scaleX(1);transform-origin:0 50%}
+.burger{display:none;position:relative;width:48px;height:48px;margin-right:-12px;border:0;background:none;color:#fff;cursor:pointer}
+.burger i{position:absolute;left:11px;right:11px;top:calc(50% - 1px);height:2.5px;border-radius:2px;background:currentColor;transform:translateY(-4.5px);transition:transform .5s cubic-bezier(.16,1,.3,1) .15s}
+.burger i + i{transform:translateY(4.5px)}
+/* phone menu: four curtains in the GDG colours drop past, the last one stays, and the links rise onto it */
+.menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:none;color:#fff;overflow:hidden}
+.menu::backdrop{background:none}
+.curtains i{position:absolute;inset:0 0 auto;height:125%;border-radius:0 0 50% 50%/0 0 18% 18%;transform:translateY(-101%);transition:transform .65s cubic-bezier(.76,0,.24,1) calc((4 - var(--i))*45ms)}
+.curtains i:nth-child(1){--i:0;background:var(--g-red)}
+.curtains i:nth-child(2){--i:1;background:var(--g-yellow)}
+.curtains i:nth-child(3){--i:2;background:var(--g-green)}
+.curtains i:nth-child(4){--i:3;background:var(--g-blue)}
+.curtains i:nth-child(5){--i:4;background:radial-gradient(90% 45% at 50% 82%,#8f2be0,transparent),linear-gradient(#120842,#2a1280)}
+.menu.on .curtains i{transform:none;transition-delay:calc(var(--i)*70ms)}
+.menu-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:calc(var(--bar) + 8px) var(--pad) max(28px,env(safe-area-inset-bottom));overflow-y:auto;opacity:0;transition:opacity .25s}
+.menu.on .menu-in{opacity:1;transition-delay:.6s}
+.menu .burger{display:block;position:absolute;right:var(--pad);top:calc((var(--bar) - 48px)/2)}
+.menu.on .burger i{transform:rotate(45deg);transition-delay:.7s}
+.menu.on .burger i + i{transform:rotate(-45deg)}
+.menu ul{list-style:none;margin:auto 0}
+.menu li{overflow:hidden;overflow:clip;overflow-clip-margin:0}
+.menu li a{display:block;width:max-content;max-width:100%;color:#fff;text-decoration:none;font-weight:850;font-size:min(15.5vw,10.5svh);line-height:1.18;letter-spacing:-.04em}
+.menu li span{display:block;padding-right:.06em;transform:translateY(115%) rotate(7deg);transform-origin:0 100%;transition:transform .3s}
+.menu.on li span{transform:none;transition:transform .9s cubic-bezier(.16,1,.3,1) calc(.6s + var(--i)*65ms)}
+.menu li :is(a:active,[aria-current]) span{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu-foot{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.menu-foot p{margin:0;font-size:16px;font-weight:600}
+html:has(.menu[open]){overflow:hidden}
+html.cur .menu,html.cur .menu :is(a,button){cursor:auto}
+@media (max-width:959px){.nav{display:none} .burger{display:block} .bar .btn{margin-left:auto;margin-right:8px}}
+@media (max-width:359px){.bar .btn{display:none}}
+
 /* buttons: crisp white slab; hover sweeps in a flat magenta and raises the poster's selection handles */
 .btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--sans);color:var(--ink);white-space:nowrap;padding:13px 22px;border-radius:3px;background:#fff;transition:color .35s,transform .2s}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#a900cc;transform:scaleX(0);transform-origin:100% 50%;transition:transform .55s cubic-bezier(.16,1,.3,1)}
@@ -107,15 +143,15 @@ html.fx .bot.on{opacity:1}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;display:grid;place-items:center;padding:var(--bar) var(--pad) 40px;overflow:clip;container-type:inline-size}
-.mark{position:relative;width:min(100%,1100px)}
-.word{font-weight:850;line-height:.86;letter-spacing:-.035em;font-size:clamp(64px,17cqi,200px)}
+.mark{--fw:clamp(64px,min(17cqi,23svh),200px);position:relative;width:min(100%,1100px)}
+.word{font-weight:850;line-height:.86;letter-spacing:-.035em;font-size:var(--fw)}
 .word .w{display:block;width:max-content;padding-bottom:.04em;overflow:hidden;background:linear-gradient(90deg,var(--mag) 0%,#ff4fae 55%,var(--amb) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .word .w.split{background:none}
 .word .w .ch{display:inline-block;background-image:linear-gradient(90deg,var(--mag) 0%,#ff4fae 55%,var(--amb) 100%);background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
 .word .t{display:block;margin-left:.7em;white-space:nowrap;background:linear-gradient(180deg,#fff 0%,var(--sil) 55%,#8e8aa6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .px{font-family:"Pixelify Sans",var(--sans);font-weight:700;letter-spacing:-.01em}
 .word .t.flick .px{font-family:var(--sans);font-weight:850}
-.meta{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:clamp(36px,5vw,64px)}
+.meta{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:clamp(32px,4.4vw,60px)}
 .dateframe{position:relative;display:inline-block;padding:12px 22px;font:600 clamp(18px,2.2vw,28px) var(--sans);letter-spacing:.04em;background:#3a2bb055;border:1.5px solid #ffffffd0;white-space:nowrap}
 .dateframe i{position:absolute;width:9px;height:9px;background:#fff}
 .dateframe i:nth-child(1){top:-5px;left:-5px}.dateframe i:nth-child(2){top:-5px;right:-5px}.dateframe i:nth-child(3){bottom:-5px;left:-5px}.dateframe i:nth-child(4){bottom:-5px;right:-5px}
@@ -311,8 +347,19 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
 
 /* the chapter's official horizontal logo for dark backgrounds, used as supplied; negative margins trim its transparent canvas (visible area 1684x206 of 1920x390) */
 .brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0;--lh:30px}
-.brand .logo{display:block;height:calc(var(--lh) * 390 / 206);width:auto;margin:calc(var(--lh) * -94 / 206) calc(var(--lh) * -126 / 206) calc(var(--lh) * -90 / 206) calc(var(--lh) * -110 / 206)}
-@media (max-width:420px){.brand{--lh:25px}}
+.logo{display:block;height:calc(var(--lh) * 390 / 206);width:auto;margin:calc(var(--lh) * -94 / 206) calc(var(--lh) * -126 / 206) calc(var(--lh) * -90 / 206) calc(var(--lh) * -110 / 206)}
+.bar .brand{--lh:25px}
+.wit{font-weight:850;font-size:23px;line-height:.86;letter-spacing:-.03em;color:#fff}
+.wit b,.wit > span{display:block;width:max-content;font-weight:850;padding-right:.1em}
+.wit b{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wit > span{margin-left:.5em;background:linear-gradient(180deg,#fff 0%,var(--sil) 55%,#8e8aa6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gdg{margin-left:16px;padding-left:16px;border-left:1px solid #ffffff4d;overflow:hidden}
+@media (max-width:1159px){.gdg{width:calc(17px + 1.72*var(--lh))}} /* just the bracket mark; the hero carries the full logo */
+@media (max-width:767px){.bar .brand{--lh:22px} .wit{font-size:20px} .gdg{margin-left:12px;padding-left:12px;width:calc(13px + 1.72*var(--lh))}}
+.menu .wit{position:absolute;left:var(--pad);top:calc((var(--bar) - 1.72em)/2)}
+/* One sentence in the logo's own lettering: same size, weight and baseline as "Google Developer Group", as wide as WOMEN. */
+.by{--lh:1.69em;margin-bottom:1.15em;font-size:calc(var(--fw)*.212);font-weight:360;line-height:1;color:#fff;white-space:nowrap}
+.by .logo{display:inline-block;vertical-align:-.976em}
 
 /* responsive */
 @media (max-width:860px){
@@ -353,7 +400,7 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
   .unit ul{--row:clamp(120px,calc((100svh - var(--bar) - 120px)/3),210px);grid-template-rows:repeat(3,var(--row));gap:10px;margin-top:14px}
   .unit .face{border-radius:16px}
   .hero{height:auto;min-height:100svh;padding-top:calc(var(--bar) + 56px)}
-  .word{font-size:clamp(60px,24cqi,140px)}
+  .mark{--fw:clamp(60px,24cqi,140px)}
   .word .t{margin-left:.35em}
   .meta{flex-direction:column;align-items:flex-start}
   .tagline{text-align:left}
@@ -411,15 +458,28 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
 <i class="progress" aria-hidden="true"></i>
 
 <header class="bar">
-  <a class="brand" href="#top" aria-label="Google Developer Group, Universiti Putra Malaysia, back to top">
-    <img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390">
+  <a class="brand" href="#top" aria-label="Women in Tech 2027 by GDGoC UPM, back to top">
+    <span class="wit" aria-hidden="true"><b>WOMEN</b><span>in <span class="px">Tech</span></span></span>
+    <span class="gdg"><img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390"></span>
   </a>
+  <nav class="nav" aria-label="Sections"><a class="js-spy" href="#build">Build</a><a class="js-spy" href="#agenda">Schedule</a><a class="js-spy" href="#speakers">Speakers</a><a class="js-spy" href="#faq">Info</a><a class="js-spy" href="#team">Committee</a></nav>
   <a class="btn js-register" href="#register">Register</a>
+  <button class="burger js-menu" type="button" aria-label="Menu" aria-haspopup="dialog"><i></i><i></i></button>
 </header>
+<dialog class="menu" aria-label="Menu" data-lenis-prevent>
+  <div class="curtains" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="menu-in">
+    <span class="wit" aria-hidden="true"><b>WOMEN</b><span>in <span class="px">Tech</span></span></span>
+    <button class="burger js-menu-close" type="button" aria-label="Close menu"><i></i><i></i></button>
+    <ul><li style="--i:0"><a class="js-spy" href="#build"><span>Build</span></a></li><li style="--i:1"><a class="js-spy" href="#agenda"><span>Schedule</span></a></li><li style="--i:2"><a class="js-spy" href="#speakers"><span>Speakers</span></a></li><li style="--i:3"><a class="js-spy" href="#faq"><span>Info</span></a></li><li style="--i:4"><a class="js-spy" href="#team"><span>Committee</span></a></li></ul>
+    <div class="menu-foot"><p>Sunday, 10 January 2027</p><a class="btn js-register" href="#register">Register</a></div>
+  </div>
+</dialog>
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="mark">
+      <p class="by">A <img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="Google Developer Group, Universiti Putra Malaysia" width="1920" height="390"> initiative</p>
       <h1 class="word" id="hero-title" aria-label="Women in Tech"><span class="w">WOMEN</span><span class="t">in <span class="px">Tech</span></span></h1>
       <div class="meta">
         <p class="dateframe"><i></i><i></i><i></i><i></i><time datetime="2027-01-10">SUNDAY, 10 JANUARY 2027</time></p>
@@ -685,6 +745,26 @@ const bar = document.querySelector(".bar");
 const solid = () => bar.classList.toggle("is-solid", scrollY > innerHeight * 0.6);
 addEventListener("scroll", solid, { passive: true }); solid();
 
+// Section links: the one on screen is marked, in the bar and in the phone menu.
+const spies = [...document.querySelectorAll(".js-spy")];
+const spy = new IntersectionObserver(es => es.forEach(e => spies.forEach(a => { if (a.hash === "#" + e.target.id) e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); })), { rootMargin: "-45% 0px -54%" });
+new Set(spies.map(a => a.hash)).forEach(h => spy.observe(document.querySelector(h)));
+
+// Phone menu: a dialog, so Esc, focus and screen readers behave. It closes once the curtains are back up.
+const menu = document.querySelector(".menu");
+document.querySelector(".js-menu").addEventListener("click", () => { menu.showModal(); menu.offsetWidth; menu.classList.add("on"); });
+let wiping;
+const closeMenu = target => {
+  if (wiping) return;
+  menu.classList.remove("on");
+  wiping = setTimeout(() => { wiping = 0; menu.close(); if (target) { target.tabIndex = -1; target.focus({ preventScroll: true }); } }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850);
+};
+menu.querySelector(".js-menu-close").addEventListener("click", () => closeMenu());
+menu.addEventListener("cancel", e => { e.preventDefault(); closeMenu(); });
+menu.addEventListener("close", () => menu.classList.remove("on")); // a second Esc closes it without asking
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => closeMenu(a.hash && document.querySelector(a.hash))));
+matchMedia("(min-width: 960px)").addEventListener("change", e => e.matches && menu.open && closeMenu()); // a turned tablet has the links in its bar
+
 const root = document.documentElement;
 const motion = root.classList.contains("fx") && window.gsap && window.ScrollTrigger && window.SplitText && window.Lenis;
 if (!motion) root.classList.remove("fx"); // without the libraries, the layouts that wait for motion would stay stacked
@@ -879,6 +959,7 @@ async function initMotion() {
     .from(t, { xPercent: -8, autoAlpha: 0, duration: 0.9 }, 0.25)
     .call(() => t.classList.add("flick"), null, 0.55).call(() => t.classList.remove("flick"), null, 0.62)
     .call(() => t.classList.add("flick"), null, 0.68).call(() => t.classList.remove("flick"), null, 0.74)
+    .from(".by", { y: 30, autoAlpha: 0, duration: 0.8 }, 0.4)
     .from(".dateframe", { clipPath: "inset(0 100% 0 0)", duration: 0.8 }, 0.45)
     .from(".tagline span", { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.5)
     .from(".cue", { yPercent: 40, clipPath: "inset(0 0 100% 0)", duration: 0.8 }, 0.8);
@@ -1163,7 +1244,7 @@ function choreograph3D({ THREE, U, pills, state }) {
   const T = Math.tan(17.5 * Math.PI / 180), asp = () => innerWidth / innerHeight;
   const ps = () => narrow() ? 0.6 : 1; // pill size off the mark
   const at = (fx, fy, z, rx, ry, rz) => { const r = 0.85 * ps() + 0.2, hh = T * (9 - z), hw = hh * asp(); return [fx * (hw - r), fy * (hh - r), z, rx, ry, rz]; };
-  const scatter = i => [at(-0.95, 0.85, -1.8, 0.6, 0.4, 1.2), at(0.96, 0.8, -1.2, -0.5, 0.8, -0.6), at(-0.97, -1, -3, 1.1, -0.3, 0.4), at(0.97, -1, -2.6, -0.8, 0.2, -1.4)][i];
+  const scatter = i => [narrow() || asp() < 1 ? at(-0.95, 0.85, -1.8, 0.6, 0.4, 1.2) : at(0.6, 0.02, -2.4, 0.6, 0.4, 1.2), at(0.96, 0.8, -1.2, -0.5, 0.8, -0.6), at(-0.97, -1, -3, 1.1, -0.3, 0.4), at(0.97, -1, -2.6, -0.8, 0.2, -1.4)][i];
   const edge = i => [at(-1, 0.85, -2, 0.8, 0.2, 0.9), at(1, -0.75, -2, -0.4, 0.7, -0.5), at(-1, -0.9, -2.5, 1.2, -0.4, 0.3), at(1, 0.9, -2.5, -0.7, 0.3, -1.2)][i];
   const ring = i => [at(-0.95, 0.9, -2.2, 0.4, 0.2, 2.1), at(0.95, 0.88, -2.6, -0.3, 0.6, 0.7), at(-0.97, -0.95, -2.4, 0.9, -0.2, -0.5), at(0.95, -0.95, -2, -0.6, 0.4, 1.4)][i];
   // Half the visible width at z=0 (camera z 9, fov 35), so the mark always fits the right half of the screen.

@@ -99,6 +99,42 @@ html.fx .bot.on{opacity:1}
 .bar.is-solid{background:#120842e6;border-bottom:1px solid var(--line)}
 .bar.is-hidden:not(:focus-within){transform:translateY(-100%)}
 
+.nav{display:flex;gap:clamp(2px,.8vw,12px);margin-inline:auto 20px}
+.nav a{position:relative;padding:12px;font-size:16px;font-weight:500;color:var(--text-2);text-decoration:none;transition:color .25s}
+.nav a::after{content:"";position:absolute;inset:auto 12px 8px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.nav a:hover,.nav [aria-current]{color:#fff}
+.nav a:hover::after,.nav [aria-current]::after{transform:scaleX(1);transform-origin:0 50%}
+.burger{display:none;position:relative;width:48px;height:48px;margin-right:-12px;border:0;background:none;color:#fff;cursor:pointer}
+.burger i{position:absolute;left:11px;right:11px;top:calc(50% - 1px);height:2.5px;border-radius:2px;background:currentColor;transform:translateY(-4.5px);transition:transform .5s cubic-bezier(.16,1,.3,1) .15s}
+.burger i + i{transform:translateY(4.5px)}
+/* phone menu: four curtains in the GDG colours drop past, the last one stays, and the links rise onto it */
+.menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:none;color:#fff;overflow:hidden}
+.menu::backdrop{background:none}
+.curtains i{position:absolute;inset:0 0 auto;height:125%;border-radius:0 0 50% 50%/0 0 18% 18%;transform:translateY(-101%);transition:transform .65s cubic-bezier(.76,0,.24,1) calc((4 - var(--i))*45ms)}
+.curtains i:nth-child(1){--i:0;background:var(--g-red)}
+.curtains i:nth-child(2){--i:1;background:var(--g-yellow)}
+.curtains i:nth-child(3){--i:2;background:var(--g-green)}
+.curtains i:nth-child(4){--i:3;background:var(--g-blue)}
+.curtains i:nth-child(5){--i:4;background:radial-gradient(90% 45% at 50% 82%,#8f2be0,transparent),linear-gradient(#120842,#2a1280)}
+.menu.on .curtains i{transform:none;transition-delay:calc(var(--i)*70ms)}
+.menu-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:calc(var(--bar) + 8px) var(--pad) max(28px,env(safe-area-inset-bottom));overflow-y:auto;opacity:0;transition:opacity .25s}
+.menu.on .menu-in{opacity:1;transition-delay:.6s}
+.menu .burger{display:block;position:absolute;right:var(--pad);top:calc((var(--bar) - 48px)/2)}
+.menu.on .burger i{transform:rotate(45deg);transition-delay:.7s}
+.menu.on .burger i + i{transform:rotate(-45deg)}
+.menu ul{list-style:none;margin:auto 0}
+.menu li{overflow:hidden;overflow:clip;overflow-clip-margin:0}
+.menu li a{display:block;width:max-content;max-width:100%;color:#fff;text-decoration:none;font-weight:850;font-size:min(15.5vw,10.5svh);line-height:1.18;letter-spacing:-.04em}
+.menu li span{display:block;padding-right:.06em;transform:translateY(115%) rotate(7deg);transform-origin:0 100%;transition:transform .3s}
+.menu.on li span{transform:none;transition:transform .9s cubic-bezier(.16,1,.3,1) calc(.6s + var(--i)*65ms)}
+.menu li :is(a:active,[aria-current]) span{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu-foot{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.menu-foot p{margin:0;font-size:16px;font-weight:600}
+html:has(.menu[open]){overflow:hidden}
+html.cur .menu,html.cur .menu :is(a,button){cursor:auto}
+@media (max-width:959px){.nav{display:none} .burger{display:block} .bar .btn{margin-left:auto;margin-right:8px}}
+@media (max-width:359px){.bar .btn{display:none}}
+
 /* buttons: crisp white slab; hover sweeps in a flat magenta and raises the poster's selection handles */
 .btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--sans);color:var(--ink);white-space:nowrap;padding:13px 22px;border-radius:3px;background:#fff;transition:color .35s,transform .2s}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#a900cc;transform:scaleX(0);transform-origin:100% 50%;transition:transform .55s cubic-bezier(.16,1,.3,1)}
@@ -114,15 +150,15 @@ html.fx .bot.on{opacity:1}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;display:grid;place-items:center;padding:var(--bar) var(--pad) 40px;overflow:clip;container-type:inline-size}
-.mark{position:relative;width:min(100%,1100px)}
-.word{font-weight:850;line-height:.86;letter-spacing:-.035em;font-size:clamp(64px,17cqi,200px)}
+.mark{--fw:clamp(64px,min(17cqi,23svh),200px);position:relative;width:min(100%,1100px)}
+.word{font-weight:850;line-height:.86;letter-spacing:-.035em;font-size:var(--fw)}
 .word .w{display:block;width:max-content;padding-bottom:.04em;overflow:hidden;background:linear-gradient(90deg,var(--mag) 0%,#ff4fae 55%,var(--amb) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .word .w.split{background:none}
 .word .w .ch{display:inline-block;background-image:linear-gradient(90deg,var(--mag) 0%,#ff4fae 55%,var(--amb) 100%);background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
 .word .t{display:block;margin-left:.7em;white-space:nowrap;background:linear-gradient(180deg,#fff 0%,var(--sil) 55%,#8e8aa6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .px{font-family:"Pixelify Sans",var(--sans);font-weight:700;letter-spacing:-.01em}
 .word .t.flick .px{font-family:var(--sans);font-weight:850}
-.meta{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:clamp(36px,5vw,64px)}
+.meta{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:clamp(32px,4.4vw,60px)}
 .dateframe{position:relative;display:inline-block;padding:12px 22px;font:600 clamp(18px,2.2vw,28px) var(--sans);letter-spacing:.04em;background:#3a2bb055;border:1.5px solid #ffffffd0;white-space:nowrap}
 .dateframe i{position:absolute;width:9px;height:9px;background:#fff}
 .dateframe i:nth-child(1){top:-5px;left:-5px}.dateframe i:nth-child(2){top:-5px;right:-5px}.dateframe i:nth-child(3){bottom:-5px;left:-5px}.dateframe i:nth-child(4){bottom:-5px;right:-5px}
@@ -210,6 +246,37 @@ html.fx .outcomes li + li{margin-top:0}
 .ruler::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;border-radius:2px;background:#ffffff1f}
 .ruler i{position:absolute;top:2px;height:16px;left:calc(var(--a) * 1%);width:calc((var(--b) - var(--a)) * 1%);min-width:16px;border-radius:999px;background:var(--c);border:2.5px solid #1e1e1e;box-shadow:0 6px 14px #0006;transform-origin:0 50%}
 
+/* photo placeholder ground and figure */
+:root{--photo:linear-gradient(180deg,#2c3f9e,#111a5c)}
+.ph{position:absolute;inset:0;width:100%;height:100%;color:#ffffff26}
+/* committee: three large portraits, then a wall of them that travels sideways */
+.crew{padding-top:clamp(80px,10vw,140px)}
+.crew .big{max-width:none}
+.crew ul{list-style:none}
+.face{position:relative;overflow:hidden;border-radius:20px;background:var(--photo);isolation:isolate}
+.face :is(img,.ph){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#080224e6)}
+.face div{position:absolute;inset:auto 0 0;z-index:1;padding:clamp(14px,1.4vw,24px)}
+.face b{display:block;color:#fff;font-weight:600;font-size:16px;line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
+.face span{display:block;margin-top:3px;color:var(--text-2);font-size:15px;line-height:1.3}
+.face :is(img,.ph),.face::after{border-radius:inherit} /* the card's own rounded clip can drop out while the photo zooms */
+@media (hover:hover){.face:hover :is(img,.ph){transform:scale(1.03)}}
+.uname{position:relative;width:max-content;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(44px,8svh,88px);line-height:1.1;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.5px #ffffff73}
+.uname .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0}
+.board{margin-top:clamp(40px,5vw,72px)}
+.board .uname{font-size:clamp(30px,4vw,52px)}
+.board ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,24px);margin-top:24px}
+.board .face{aspect-ratio:4/5;border-radius:28px}
+.board .face b{font-size:clamp(21px,2.1vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.board .face span{font-size:17px;margin-top:6px}
+.wall{margin-top:clamp(64px,8vw,120px);overflow:hidden}
+.track{display:flex;width:max-content;gap:clamp(44px,5vw,80px);padding-inline:var(--pad)}
+.unit ul{--row:clamp(170px,calc((100svh - var(--bar) - 230px)/2),340px);display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,var(--row));grid-auto-columns:calc(var(--row)*.8);gap:14px;margin-top:20px}
+html.fx .wall{height:100svh;display:flex;align-items:center;padding-top:var(--bar)}
+html:not(.fx) .track{display:block;width:auto}
+html:not(.fx) .unit{margin-bottom:56px}
+html:not(.fx) .unit ul{display:flex;flex-wrap:wrap}
+html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
 /* speakers */
 .speakers{padding-block:clamp(80px,10vw,160px);text-align:center}
 .speakers p{color:var(--text-2);max-width:46ch;margin:28px auto 0;font-size:18px}
@@ -261,8 +328,19 @@ html.fx .outcomes li + li{margin-top:0}
 
 /* the chapter's official horizontal logo for dark backgrounds, used as supplied; negative margins trim its transparent canvas (visible area 1684x206 of 1920x390) */
 .brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0;--lh:30px}
-.brand .logo{display:block;height:calc(var(--lh) * 390 / 206);width:auto;margin:calc(var(--lh) * -94 / 206) calc(var(--lh) * -126 / 206) calc(var(--lh) * -90 / 206) calc(var(--lh) * -110 / 206)}
-@media (max-width:420px){.brand{--lh:25px}}
+.logo{display:block;height:calc(var(--lh) * 390 / 206);width:auto;margin:calc(var(--lh) * -94 / 206) calc(var(--lh) * -126 / 206) calc(var(--lh) * -90 / 206) calc(var(--lh) * -110 / 206)}
+.bar .brand{--lh:25px}
+.wit{font-weight:850;font-size:23px;line-height:.86;letter-spacing:-.03em;color:#fff}
+.wit b,.wit > span{display:block;width:max-content;font-weight:850;padding-right:.1em}
+.wit b{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wit > span{margin-left:.5em;background:linear-gradient(180deg,#fff 0%,var(--sil) 55%,#8e8aa6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gdg{margin-left:16px;padding-left:16px;border-left:1px solid #ffffff4d;overflow:hidden}
+@media (max-width:1159px){.gdg{width:calc(17px + 1.72*var(--lh))}} /* just the bracket mark; the hero carries the full logo */
+@media (max-width:767px){.bar .brand{--lh:22px} .wit{font-size:20px} .gdg{margin-left:12px;padding-left:12px;width:calc(13px + 1.72*var(--lh))}}
+.menu .wit{position:absolute;left:var(--pad);top:calc((var(--bar) - 1.72em)/2)}
+/* One sentence in the logo's own lettering: same size, weight and baseline as "Google Developer Group", as wide as WOMEN. */
+.by{--lh:1.69em;margin-bottom:1.15em;font-size:calc(var(--fw)*.212);font-weight:360;line-height:1;color:#fff;white-space:nowrap}
+.by .logo{display:inline-block;vertical-align:-.976em}
 
 /* responsive */
 @media (max-width:860px){
@@ -276,8 +354,26 @@ html.fx .outcomes li + li{margin-top:0}
   .card .slots{align-self:start}
 }
 @media (max-width:767px){
+  /* committee on phones: one tall portrait beside two square ones, then three rows to a screen */
+  .crew{padding-top:64px}
+  .board{margin-top:28px}
+  .board ul{grid-template-columns:1.2fr 1fr;gap:10px;margin-top:16px}
+  .board .face{border-radius:18px;aspect-ratio:1}
+  .board li.face:first-child{grid-row:span 2;aspect-ratio:auto}
+  .face div{padding:12px}
+  .face::after{background:linear-gradient(180deg,transparent 30%,#080224f2)}
+  .board .face:not(:first-child) img{object-position:50% 30%}
+  .face b{font-size:14px}
+  .face span,.board .face span{font-size:13px;margin-top:2px}
+  .board .face b{font-size:clamp(13px,3.8vw,21px)}
+  .board .face:first-child b{font-size:clamp(17px,5.4vw,26px)}
+  .wall{margin-top:24px}
+  .track{gap:44px}
+  .track .uname{font-size:36px}
+  .unit ul{--row:clamp(120px,calc((100svh - var(--bar) - 120px)/3),210px);grid-template-rows:repeat(3,var(--row));gap:10px;margin-top:14px}
+  .unit .face{border-radius:16px}
   .hero{height:auto;min-height:100svh;padding-top:calc(var(--bar) + 56px)}
-  .word{font-size:clamp(60px,24cqi,140px)}
+  .mark{--fw:clamp(60px,24cqi,140px)}
   .word .t{margin-left:.35em}
   .meta{flex-direction:column;align-items:flex-start}
   .tagline{text-align:left}
@@ -299,6 +395,7 @@ html.fx .outcomes li + li{margin-top:0}
   .build{padding-top:var(--bar)}
   .build h2{font-size:34px;max-width:none}
   .outcomes{margin-top:20px}
+  .unit ul{--row:calc(100svh - var(--bar) - 130px);grid-template-rows:var(--row)} /* one row, so nobody is cut off */
 }
 @media (max-width:420px){
   .bar .btn{padding:10px 16px;font-size:14px}
@@ -314,6 +411,7 @@ html.fx .outcomes li + li{margin-top:0}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs><linearGradient id="ptrb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fe9ff"/><stop offset=".55" stop-color="#4285f4"/><stop offset="1" stop-color="#2a5fd0"/></linearGradient><linearGradient id="ptrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ad0"/><stop offset=".55" stop-color="#e81fb0"/><stop offset="1" stop-color="#ffbe19"/></linearGradient></defs>
+  <symbol id="person" viewBox="0 0 80 100" preserveAspectRatio="xMidYMax slice"><g fill="currentColor"><circle cx="40" cy="43" r="15"/><path d="M8 100c1-23 14-35 32-35s31 12 32 35z"/></g></symbol>
   <symbol id="ptr" viewBox="0 0 24 24"><path d="M3 2l18 8-8 2.6L10 21z"/></symbol>
   <symbol id="arr" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="spark" viewBox="0 0 24 24"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBE19"/><stop offset="1" stop-color="#DD00FF"/></linearGradient></defs><path d="M12 0c.9 6.5 4.6 10.6 12 12-7.4 1.4-11.1 5.5-12 12-.9-6.5-4.6-10.6-12-12C7.4 10.6 11.1 6.5 12 0z" fill="url(#sg)"/></symbol>
@@ -327,15 +425,28 @@ html.fx .outcomes li + li{margin-top:0}
 <i class="progress" aria-hidden="true"></i>
 
 <header class="bar">
-  <a class="brand" href="#top" aria-label="Google Developer Group, Universiti Putra Malaysia, back to top">
-    <img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390">
+  <a class="brand" href="#top" aria-label="Women in Tech 2027 by GDGoC UPM, back to top">
+    <span class="wit" aria-hidden="true"><b>WOMEN</b><span>in <span class="px">Tech</span></span></span>
+    <span class="gdg"><img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390"></span>
   </a>
+  <nav class="nav" aria-label="Sections"><a class="js-spy" href="#build">Build</a><a class="js-spy" href="#agenda">Schedule</a><a class="js-spy" href="#speakers">Speakers</a><a class="js-spy" href="#faq">Info</a><a class="js-spy" href="#team">Committee</a></nav>
   <a class="btn js-register" href="#register">Register</a>
+  <button class="burger js-menu" type="button" aria-label="Menu" aria-haspopup="dialog"><i></i><i></i></button>
 </header>
+<dialog class="menu" aria-label="Menu" data-lenis-prevent>
+  <div class="curtains" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="menu-in">
+    <span class="wit" aria-hidden="true"><b>WOMEN</b><span>in <span class="px">Tech</span></span></span>
+    <button class="burger js-menu-close" type="button" aria-label="Close menu"><i></i><i></i></button>
+    <ul><li style="--i:0"><a class="js-spy" href="#build"><span>Build</span></a></li><li style="--i:1"><a class="js-spy" href="#agenda"><span>Schedule</span></a></li><li style="--i:2"><a class="js-spy" href="#speakers"><span>Speakers</span></a></li><li style="--i:3"><a class="js-spy" href="#faq"><span>Info</span></a></li><li style="--i:4"><a class="js-spy" href="#team"><span>Committee</span></a></li></ul>
+    <div class="menu-foot"><p>Sunday, 10 January 2027</p><a class="btn js-register" href="#register">Register</a></div>
+  </div>
+</dialog>
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="mark">
+      <p class="by">A <img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="Google Developer Group, Universiti Putra Malaysia" width="1920" height="390"> initiative</p>
       <h1 class="word" id="hero-title" aria-label="Women in Tech"><span class="w">WOMEN</span><span class="t">in <span class="px">Tech</span></span></h1>
       <div class="meta">
         <p class="dateframe"><i></i><i></i><i></i><i></i><time datetime="2027-01-10">SUNDAY, 10 JANUARY 2027</time></p>
@@ -457,6 +568,74 @@ html.fx .outcomes li + li{margin-top:0}
     </div>
   </section>
 
+  <section class="crew" id="team" aria-labelledby="crew-title">
+    <div class="wrap">
+      <h2 class="big js-fill" id="crew-title">Organising <span class="hl">committee</span></h2>
+        <div class="board"><h3 class="uname">Top Board<span class="fill" aria-hidden="true">Top Board</span></h3><ul>
+          <li class="face"><img src="../assets/committee/mah-cai-ying.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><div><b>Mah Cai Ying</b><span>Director</span></div></li>
+          <li class="face"><img src="../assets/committee/phang-xin-hui.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><div><b>Phang Xin Hui</b><span>Co-Director</span></div></li>
+          <li class="face"><img src="../assets/committee/harrendrapathy-pupathy.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><div><b>Harrendrapathy a/l Pupathy</b><span>Treasurer</span></div></li>
+        </ul></div>
+    </div>
+    <div class="wall">
+      <div class="track">
+        <div class="unit"><h3 class="uname">Public relations<span class="fill" aria-hidden="true">Public relations</span></h3><ul>
+          <li class="face"><img src="../assets/committee/annisa-izzati-iskandar.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Annisa Izzati Iskandar</b><span>PR Lead</span></div></li>
+          <li class="face"><img src="../assets/committee/lee-jia-wei.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Lee Jia Wei</b><span>Sponsorship Lead</span></div></li>
+          <li class="face"><img src="../assets/committee/alghifari-muhammad-fabian.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Alghifari Muhammad Fabian</b></div></li>
+          <li class="face"><img src="../assets/committee/khairiah-afifah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Khairiah Afifah binti Mohd Khalid</b></div></li>
+          <li class="face"><img src="../assets/committee/na-youngjoo.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Na Youngjoo</b></div></li>
+          <li class="face"><img src="../assets/committee/nurain-aisyah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nurain Aisyah binti Mohd Faizal</b></div></li>
+          <li class="face"><img src="../assets/committee/zou-zhengxuan.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Zou Zhengxuan</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Publicity<span class="fill" aria-hidden="true">Publicity</span></h3><ul>
+          <li class="face"><img src="../assets/committee/chee-wei-jing.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Chee Wei Jing</b><span>Unit Lead</span></div></li>
+          <li class="face"><img src="../assets/committee/nur-amalina.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nur Amalina binti Babah</b></div></li>
+          <li class="face"><img src="../assets/committee/nur-sakinah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nur Sakinah binti Muhammad Ehsan Sabri</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Multimedia<span class="fill" aria-hidden="true">Multimedia</span></h3><ul>
+          <li class="face"><img src="../assets/committee/nur-nasyrah-ahmad.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nur Nasyrah Ahmad</b><span>Unit Lead</span></div></li>
+          <li class="face"><img src="../assets/committee/muhammad-reza-husnayn.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Muhammad Reza Husnayn bin Mohd Ghouse</b></div></li>
+          <li class="face"><img src="../assets/committee/puteri-nur-khadeeja.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Puteri Nur Khadeeja binti Faizul Nizam</b></div></li>
+          <li class="face"><img src="../assets/committee/siti-mariah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Siti Mariah binti Mohd Basuni</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Logistics<span class="fill" aria-hidden="true">Logistics</span></h3><ul>
+          <li class="face"><img src="../assets/committee/yutika-ramesh.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Yutika a/p Ramesh</b><span>Unit Lead</span></div></li>
+          <li class="face"><img src="../assets/committee/kanagesswari-rajasegaran.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Kanagesswari a/p Rajasegaran</b></div></li>
+          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Lui Qi Theng</b></div></li>
+          <li class="face"><img src="../assets/committee/nur-afiqah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nur Afiqah binti Abdul Rahman</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Technical<span class="fill" aria-hidden="true">Technical</span></h3><ul>
+          <li class="face"><img src="../assets/committee/bryan-lue-bing-yang.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Bryan Lue Bing Yang</b><span>Unit Lead</span></div></li>
+          <li class="face"><img src="../assets/committee/ruvanesh-jagatisvaran.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Ruvanesh a/l Jagatisvaran</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Google Stitch<span class="fill" aria-hidden="true">Google Stitch</span></h3><ul>
+          <li class="face"><img src="../assets/committee/chong-zi-xuan.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Chong Zi Xuan</b></div></li>
+          <li class="face"><img src="../assets/committee/nur-alya-nabilah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nur Alya Nabilah binti Muhammad Adzuan</b></div></li>
+          <li class="face"><img src="../assets/committee/nureen-husna.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nureen Husna binti Sharil</b></div></li>
+          <li class="face"><img src="../assets/committee/wan-alia-kautsar.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Wan Alia Kautsar binti Wan Mohd Hazim</b></div></li>
+          <li class="face"><img src="../assets/committee/zeti-ellyana.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Zeti Ellyana binti Norman Yusof</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Google Antigravity<span class="fill" aria-hidden="true">Google Antigravity</span></h3><ul>
+          <li class="face"><img src="../assets/committee/andrea-ding-xin-yi.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Andrea Ding Xin Yi</b></div></li>
+          <li class="face"><img src="../assets/committee/mohamed-rafik-ayesha.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Mohamed Rafik Ayesha</b></div></li>
+          <li class="face"><img src="../assets/committee/muhammad-aqeel-eddin.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Muhammad Aqeel Eddin</b></div></li>
+          <li class="face"><img src="../assets/committee/tan-yi-xuan.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Tan Yi Xuan</b></div></li>
+          <li class="face"><img src="../assets/committee/teh-xin-di.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Teh Xin Di</b></div></li>
+          <li class="face"><img src="../assets/committee/vince-lim-yong-hern.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Vince Lim Yong Hern</b></div></li>
+        </ul></div>
+        <div class="unit"><h3 class="uname">Google Firebase<span class="fill" aria-hidden="true">Google Firebase</span></h3><ul>
+          <li class="face"><img src="../assets/committee/ammar-fauzan.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Ammar Fauzan bin Arif Fahmi</b></div></li>
+          <li class="face"><img src="../assets/committee/ariff-danial.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Ariff Danial bin Zabani</b></div></li>
+          <li class="face"><img src="../assets/committee/mohamad-irfan-danish.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Mohamad Irfan Danish</b></div></li>
+          <li class="face"><img src="../assets/committee/muhammad-daniesh-rieza.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Muhammad Daniesh Rieza bin Noor Izahan</b></div></li>
+          <li class="face"><img src="../assets/committee/muhammad-norhakimi.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Muhammad Norhakimi bin Mohd Asri</b></div></li>
+          <li class="face"><img src="../assets/committee/nureen-batrisyia.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nureen Batrisyia binti Ab Halim @ Zaidanie</b></div></li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
   <section class="close wrap" id="register" aria-labelledby="reg-title">
     <h2 class="regtitle" id="reg-title">Come <span class="hl">build</span><br>with us.</h2>
     <p>80 places. Registration closes when they fill. <span class="js-starts">It starts <b class="js-countdown" style="color:var(--cy);font-weight:600">10 Jan 2027</b>.</span></p>
@@ -514,6 +693,26 @@ document.querySelectorAll(".js-countdown").forEach(el => { if (starts) el.textCo
 const bar = document.querySelector(".bar");
 const solid = () => bar.classList.toggle("is-solid", scrollY > innerHeight * 0.6);
 addEventListener("scroll", solid, { passive: true }); solid();
+
+// Section links: the one on screen is marked, in the bar and in the phone menu.
+const spies = [...document.querySelectorAll(".js-spy")];
+const spy = new IntersectionObserver(es => es.forEach(e => spies.forEach(a => { if (a.hash === "#" + e.target.id) e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); })), { rootMargin: "-45% 0px -54%" });
+new Set(spies.map(a => a.hash)).forEach(h => spy.observe(document.querySelector(h)));
+
+// Phone menu: a dialog, so Esc, focus and screen readers behave. It closes once the curtains are back up.
+const menu = document.querySelector(".menu");
+document.querySelector(".js-menu").addEventListener("click", () => { menu.showModal(); menu.offsetWidth; menu.classList.add("on"); });
+let wiping;
+const closeMenu = target => {
+  if (wiping) return;
+  menu.classList.remove("on");
+  wiping = setTimeout(() => { wiping = 0; menu.close(); if (target) { target.tabIndex = -1; target.focus({ preventScroll: true }); } }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850);
+};
+menu.querySelector(".js-menu-close").addEventListener("click", () => closeMenu());
+menu.addEventListener("cancel", e => { e.preventDefault(); closeMenu(); });
+menu.addEventListener("close", () => menu.classList.remove("on")); // a second Esc closes it without asking
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => closeMenu(a.hash && document.querySelector(a.hash))));
+matchMedia("(min-width: 960px)").addEventListener("change", e => e.matches && menu.open && closeMenu()); // a turned tablet has the links in its bar
 
 const root = document.documentElement;
 const motion = root.classList.contains("fx") && window.gsap && window.ScrollTrigger && window.SplitText && window.Lenis;
@@ -639,7 +838,7 @@ async function initScene() {
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener("pointermove", e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; U.uMouse.value.set(e.clientX / innerWidth, 1 - e.clientY / innerHeight); }, { passive: true });
 
-  const state = { float: 1 };
+  const state = { float: 1, size: 1 };
   function resize() {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
@@ -659,7 +858,7 @@ async function initScene() {
     mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
     group.rotation.y = mouse.x * 0.12; group.rotation.x = mouse.y * 0.08; // small, so corner pills never swing off screen
     pills.forEach(p => {
-      p.mesh.scale.setScalar(p.pop);
+      p.mesh.scale.setScalar(p.pop * state.size);
       p.mesh.position.y = Math.sin(t * 0.9 + p.seed) * 0.18 * state.float;
       p.mesh.rotation.x = Math.sin(t * 0.5 + p.seed) * 0.5 * state.float;
       p.mesh.rotation.y = t * 0.4 * state.float + p.seed * state.float;
@@ -709,6 +908,7 @@ async function initMotion() {
     .from(t, { xPercent: -8, autoAlpha: 0, duration: 0.9 }, 0.25)
     .call(() => t.classList.add("flick"), null, 0.55).call(() => t.classList.remove("flick"), null, 0.62)
     .call(() => t.classList.add("flick"), null, 0.68).call(() => t.classList.remove("flick"), null, 0.74)
+    .from(".by", { y: 30, autoAlpha: 0, duration: 0.8 }, 0.4)
     .from(".dateframe", { clipPath: "inset(0 100% 0 0)", duration: 0.8 }, 0.45)
     .from(".tagline span", { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.5)
     .from(".cue", { yPercent: 40, clipPath: "inset(0 0 100% 0)", duration: 0.8 }, 0.8);
@@ -730,7 +930,7 @@ async function initMotion() {
   // The build: pinned while the outcomes play in turn and the pills click together into the GDG mark.
   const outs = gsap.utils.toArray(".outcomes li"), dots = gsap.utils.toArray(".build .steps i");
   gsap.set(outs.slice(1), { opacity: 0, y: 40 }); // opacity, not visibility: screen readers still read all four
-  const buildTl = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top top", end: "+=290%", pin: true, scrub: 1,
+  const buildTl = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top top", end: "+=290%", pin: true, refreshPriority: 3, scrub: 1,
     onUpdate: self => { const i = Math.min(outs.length - 1, Math.floor(self.progress * outs.length)); dots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
   outs.forEach((o, i) => {
     if (i === 0) return;
@@ -804,6 +1004,22 @@ async function initMotion() {
   gsap.utils.toArray(".js-outline").forEach((o, i) => {
     gsap.fromTo(o, { x: () => (i ? 1 : -1) * innerWidth * 0.18 }, { x: 0, ease: "none", scrollTrigger: { trigger: o, start: "top bottom", end: "top 35%", scrub: 1, invalidateOnRefresh: true } });
     gsap.fromTo(o.querySelector(".fill"), { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: o, start: "top 75%", end: "top 30%", scrub: true } });
+  });
+
+  await slice();
+  // Committee: the three big portraits open upward, then the wall pins and travels sideways; each unit's name fills as it arrives.
+  gsap.from(".board .face", { clipPath: "inset(100% 0% 0% 0% round 28px)", stagger: 0.15, ease: "none", scrollTrigger: { trigger: ".board", start: "top 80%", end: "top 15%", scrub: 1 } });
+  gsap.fromTo(".board .fill", { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: ".board", start: "top 85%", end: "top 45%", scrub: true } });
+  // Lazy images inside the sideways wall would only load once on screen, so fetch them all as the section comes near.
+  ScrollTrigger.create({ trigger: ".crew", start: "top 250%", once: true, onEnter: () => document.querySelectorAll(".face img").forEach(m => { m.loading = "eager"; }) });
+  const track = document.querySelector(".track"), run = () => track.scrollWidth - innerWidth;
+  const wallTween = gsap.to(track, { x: () => -run(), ease: "none", scrollTrigger: { trigger: ".wall", start: "top top", end: () => "+=" + run() * 0.6 /* travels faster than the scroll, so the section stays short */, pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 1 } });
+  // The fill's edge has to stay on screen however wide the name is: it starts with the name's left edge at 70% across and ends as its
+  // right edge crosses the middle (further left for short names). The first name starts in place and the last one never gets that far.
+  gsap.utils.toArray(".uname", track).forEach((h, i, all) => {
+    const span = i === 0 ? { start: "left 5%", end: () => innerWidth < 768 ? "left -45%" : "left -20%" } : i === all.length - 1 ? { start: "left 60%", end: "right 97%" }
+      : { start: "left 70%", end: () => `right ${Math.min(60, h.offsetWidth / innerWidth * 100 + 20)}%` };
+    gsap.fromTo(h.querySelector(".fill"), { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: h, containerAnimation: wallTween, ...span, scrub: true } });
   });
 
   await slice();
@@ -953,7 +1169,7 @@ function choreograph3D({ THREE, U, pills, state }) {
   const T = Math.tan(17.5 * Math.PI / 180), asp = () => innerWidth / innerHeight;
   const ps = () => narrow() ? 0.6 : 1; // pill size off the mark
   const at = (fx, fy, z, rx, ry, rz) => { const r = 0.85 * ps() + 0.2, hh = T * (9 - z), hw = hh * asp(); return [fx * (hw - r), fy * (hh - r), z, rx, ry, rz]; };
-  const scatter = i => [at(-0.95, 0.85, -1.8, 0.6, 0.4, 1.2), at(0.96, 0.8, -1.2, -0.5, 0.8, -0.6), at(-0.97, -1, -3, 1.1, -0.3, 0.4), at(0.97, -1, -2.6, -0.8, 0.2, -1.4)][i];
+  const scatter = i => [narrow() || asp() < 1 ? at(-0.95, 0.85, -1.8, 0.6, 0.4, 1.2) : at(0.6, 0.02, -2.4, 0.6, 0.4, 1.2), at(0.96, 0.8, -1.2, -0.5, 0.8, -0.6), at(-0.97, -1, -3, 1.1, -0.3, 0.4), at(0.97, -1, -2.6, -0.8, 0.2, -1.4)][i];
   const edge = i => [at(-1, 0.85, -2, 0.8, 0.2, 0.9), at(1, -0.75, -2, -0.4, 0.7, -0.5), at(-1, -0.9, -2.5, 1.2, -0.4, 0.3), at(1, 0.9, -2.5, -0.7, 0.3, -1.2)][i];
   const ring = i => [at(-0.95, 0.9, -2.2, 0.4, 0.2, 2.1), at(0.95, 0.88, -2.6, -0.3, 0.6, 0.7), at(-0.97, -0.95, -2.4, 0.9, -0.2, -0.5), at(0.95, -0.95, -2, -0.6, 0.4, 1.4)][i];
   // Half the visible width at z=0 (camera z 9, fov 35), so the mark always fits the right half of the screen.
@@ -967,11 +1183,18 @@ function choreograph3D({ THREE, U, pills, state }) {
   // Each leg of the journey is a plain 0..1 that follows the scroll, and one mix per frame turns the legs into a pose. Nothing else
   // moves the pills, so however fast someone scrolls or jumps, they can only end up where that spot on the page says.
   const markPose = i => { const m = pills[i].s.mark; return [m[0] * markS() + markX(), m[1] * markS() + markY(), m[2], 0, 0, pills[i].s.angle - Math.PI / 2]; };
-  const leg = { build: 0, about: 0, close: 0 };
+  const leg = { build: 0, about: 0, close: 0, gone: 0, back: 0 };
   const follow = (key, scrollTrigger) => gsap.fromTo(leg, { [key]: 0 }, { [key]: 1, ease: "none", overwrite: false, immediateRender: false, scrollTrigger: { ...scrollTrigger, scrub: 1.2 } });
   follow("build", { trigger: ".build", start: "top 80%", end: "+=160%" }); // assemble into the mark
   follow("about", { trigger: ".about", start: "top 60%", end: "top top" }); // release to the edges
   follow("close", { trigger: ".close", start: "top bottom", end: "top top" }); // orbit the final call to action
+  // The committee has the screen to themselves: the pills shrink away, then return for the call to action.
+  follow("gone", { trigger: ".crew", start: "top 70%", end: "top 10%" });
+  follow("back", { trigger: ".close", start: "top 90%", end: "top 30%" });
+  // Landing mid-page (a reload, a link) runs the pills' entrance late and would bring them back, so they are switched off outright here.
+  const hide = self => pills.forEach(p => { p.holder.visible = !self.isActive; });
+  ScrollTrigger.create({ trigger: ".crew", start: "top -40%", endTrigger: ".close", end: "top 90%", onToggle: hide, onRefresh: hide });
+
   const p3 = gsap.parseEase("power3.inOut"), p2 = gsap.parseEase("power2.inOut"), { interpolate: mix, clamp } = gsap.utils;
   const part = (v, i, gap) => clamp(0, 1, (v * (0.5 + 3 * gap) - i * gap) / 0.5); // the four pills set off one after another
   gsap.ticker.add(() => {
@@ -982,6 +1205,7 @@ function choreograph3D({ THREE, U, pills, state }) {
       p.holder.scale.setScalar(mix(mix(ps(), markS(), a), ps(), b));
     });
     state.float = mix(mix(mix(1, 0.05, p2(leg.build)), 0.7, leg.about), 1, leg.close);
+    state.size = mix(mix(1, 0.001, leg.gone), 1, leg.back);
   });
 
   // Colour wash per section: the background's glow shifts hue as you move through the page.
@@ -993,6 +1217,7 @@ function choreograph3D({ THREE, U, pills, state }) {
   wash(".about", "#160840", "#3a1170", "#c02bd0");
   wash(".day", "#120842", "#22106c", "#6a2be0");
   wash(".speakers", "#170838", "#3b0f5c", "#dd00ff");
+  wash(".crew", "#120842", "#22106c", "#3f8dff");
   wash(".close", "#1a0a3c", "#4a1460", "#ff4fae");
 }
 </script>
