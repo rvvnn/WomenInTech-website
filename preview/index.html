@@ -553,18 +553,18 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
     <div class="wall">
       <div class="track">
         <div class="unit"><h3 class="uname">Public relations<span class="fill" aria-hidden="true">Public relations</span></h3><ul>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Annisa Izzati Iskandar</b><span>PR Lead</span></div></li>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Lee Jia Wei</b><span>Sponsorship Lead</span></div></li>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Alghifari Muhammad Fabian</b></div></li>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Khairiah Afifah binti Mohd Khalid</b></div></li>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Na Youngjoo</b></div></li>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nurain Aisyah binti Mohd Faizal</b></div></li>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Zou Zhengxuan</b></div></li>
+          <li class="face"><img src="../assets/committee/annisa-izzati-iskandar.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Annisa Izzati Iskandar</b><span>PR Lead</span></div></li>
+          <li class="face"><img src="../assets/committee/lee-jia-wei.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Lee Jia Wei</b><span>Sponsorship Lead</span></div></li>
+          <li class="face"><img src="../assets/committee/alghifari-muhammad-fabian.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Alghifari Muhammad Fabian</b></div></li>
+          <li class="face"><img src="../assets/committee/khairiah-afifah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Khairiah Afifah binti Mohd Khalid</b></div></li>
+          <li class="face"><img src="../assets/committee/na-youngjoo.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Na Youngjoo</b></div></li>
+          <li class="face"><img src="../assets/committee/nurain-aisyah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nurain Aisyah binti Mohd Faizal</b></div></li>
+          <li class="face"><img src="../assets/committee/zou-zhengxuan.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Zou Zhengxuan</b></div></li>
         </ul></div>
         <div class="unit"><h3 class="uname">Publicity<span class="fill" aria-hidden="true">Publicity</span></h3><ul>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Chee Wei Jing</b><span>Unit Lead</span></div></li>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nur Amalina binti Babah</b></div></li>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nur Sakinah binti Muhammad Ehsan Sabri</b></div></li>
+          <li class="face"><img src="../assets/committee/chee-wei-jing.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Chee Wei Jing</b><span>Unit Lead</span></div></li>
+          <li class="face"><img src="../assets/committee/nur-amalina.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nur Amalina binti Babah</b></div></li>
+          <li class="face"><img src="../assets/committee/nur-sakinah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nur Sakinah binti Muhammad Ehsan Sabri</b></div></li>
         </ul></div>
         <div class="unit"><h3 class="uname">Multimedia<span class="fill" aria-hidden="true">Multimedia</span></h3><ul>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nur Nasyrah Ahmad</b><span>Unit Lead</span></div></li>
@@ -573,7 +573,7 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Siti Mariah binti Mohd Basuni</b></div></li>
         </ul></div>
         <div class="unit"><h3 class="uname">Logistics<span class="fill" aria-hidden="true">Logistics</span></h3><ul>
-          <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Yutika a/p Ramesh</b><span>Unit Lead</span></div></li>
+          <li class="face"><img src="../assets/committee/yutika-ramesh.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Yutika a/p Ramesh</b><span>Unit Lead</span></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Kanagesswari a/p Rajasegaran</b></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Lui Qi Theng</b></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Nur Afiqah binti Abdul Rahman</b></div></li>
@@ -973,6 +973,8 @@ async function initMotion() {
   // Committee: the three big portraits open upward, then the wall pins and travels sideways; each unit's name fills as it arrives.
   gsap.from(".board .face", { clipPath: "inset(100% 0% 0% 0% round 28px)", stagger: 0.15, ease: "none", scrollTrigger: { trigger: ".board", start: "top 80%", end: "top 15%", scrub: 1 } });
   gsap.fromTo(".board .fill", { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: ".board", start: "top 85%", end: "top 45%", scrub: true } });
+  // Lazy images inside the sideways wall would only load once on screen, so fetch them all as the section comes near.
+  ScrollTrigger.create({ trigger: ".crew", start: "top 250%", once: true, onEnter: () => document.querySelectorAll(".face img").forEach(m => { m.loading = "eager"; }) });
   const track = document.querySelector(".track"), run = () => track.scrollWidth - innerWidth;
   const wallTween = gsap.to(track, { x: () => -run(), ease: "none", scrollTrigger: { trigger: ".wall", start: "top top", end: () => "+=" + run() * 0.6 /* travels faster than the scroll, so the section stays short */, pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 1 } });
   // The fill's edge has to stay on screen however wide the name is: it starts with the name's left edge at 70% across and ends as its
