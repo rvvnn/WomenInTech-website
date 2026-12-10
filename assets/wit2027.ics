@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GDGoC UPM//Women in Tech 2027//EN
+BEGIN:VEVENT
+UID:wit2027@wit2027.bulba.workers.dev
+DTSTAMP:20261210T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T100000Z
+SUMMARY:Women in Tech 2027
+LOCATION:Faculty of Computer Science and Information Technology\, UPM
+DESCRIPTION:Bring your laptop and its charger. Registration opens at 8:00 AM.
+END:VEVENT
+END:VCALENDAR

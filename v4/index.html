@@ -78,7 +78,7 @@ html.fx.loaded .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .cursor.flip .tag,.bot.flip .tag{left:auto;right:14px;transform-origin:100% 0}
 .down .arrow{scale:.82}
 @media (pointer:fine){
-  html.cur,html.cur a,html.cur button{cursor:none}
+  html.cur,html.cur a,html.cur button,html.cur summary{cursor:none}
   html.cur .cursor{display:block;position:fixed;left:0;top:0;z-index:85;pointer-events:none;perspective:260px}
   .cursor.out{opacity:0}
 }
@@ -155,11 +155,12 @@ html.cur .menu,html.cur .menu :is(a,button){cursor:auto}
 .word .w{display:block;width:max-content;padding-bottom:.04em;overflow:hidden;background:linear-gradient(90deg,var(--mag) 0%,#ff4fae 55%,var(--amb) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .word .w.split{background:none}
 .word .w .ch{display:inline-block;background-image:linear-gradient(90deg,var(--mag) 0%,#ff4fae 55%,var(--amb) 100%);background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
-.word .t{display:block;margin-left:.7em;white-space:nowrap;background:linear-gradient(180deg,#fff 0%,var(--sil) 55%,#8e8aa6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.word .t{display:block;margin-left:.8em;white-space:nowrap;background:linear-gradient(180deg,#fff 0%,var(--sil) 55%,#8e8aa6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .px{font-family:"Pixelify Sans",var(--sans);font-weight:700;letter-spacing:-.01em}
 .word .t.flick .px{font-family:var(--sans);font-weight:850}
 .meta{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:clamp(32px,4.4vw,60px)}
-.dateframe{position:relative;display:inline-block;padding:12px 22px;font:600 clamp(18px,2.2vw,28px) var(--sans);letter-spacing:.04em;background:#3a2bb055;border:1.5px solid #ffffffd0;white-space:nowrap}
+.dateframe{position:relative;display:inline-block;padding:12px 22px;font:600 clamp(18px,2.2vw,28px) var(--sans);letter-spacing:.04em;background:#3a2bb055;border:1.5px solid #fff;box-shadow:0 2px 22px #c9b8ff59,inset 0 0 22px #c9b8ff38;white-space:nowrap}
+.dateframe::before,.dateframe::after{content:"";position:absolute;left:calc(50% - 4.5px);width:9px;height:9px;background:#fff}.dateframe::before{top:-5px}.dateframe::after{bottom:-5px}
 .dateframe i{position:absolute;width:9px;height:9px;background:#fff}
 .dateframe i:nth-child(1){top:-5px;left:-5px}.dateframe i:nth-child(2){top:-5px;right:-5px}.dateframe i:nth-child(3){bottom:-5px;left:-5px}.dateframe i:nth-child(4){bottom:-5px;right:-5px}
 .tagline{font-family:Michroma,var(--sans);font-size:clamp(14px,1.9vw,24px);letter-spacing:.14em;text-transform:uppercase;line-height:1.35;color:#e4dcff;text-align:right}
@@ -283,10 +284,36 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
 .outline{position:relative;display:inline-block;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(52px,12vw,180px);line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #ffffff66}
 .outline .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(-30% -10% -30% -10%)} /* ink spills past the line box (the p's tail, the last s), so the clip reaches past it */
 
-/* good to know */
-.know{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(40px,6vw,80px) clamp(80px,10vw,140px);border-top:1px solid var(--line)}
-.know h3{font-size:clamp(20px,1.8vw,24px);font-weight:700;margin-bottom:10px}
-.know p{color:var(--text-2)}
+/* info: the campus in 3D, then the answers */
+.know{position:relative;padding-block:clamp(72px,8vw,120px);overflow:clip}
+.know .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:0 clamp(24px,4vw,64px)}
+.know .where{margin-top:22px;color:var(--text-2);font-size:18px;max-width:34ch}
+@media (min-width:861px){.know .big{position:relative;z-index:1;white-space:nowrap;max-width:none}}
+.know .where span{display:block;margin-top:10px}
+.know .where b{display:block;color:#fff;font-weight:600}
+.know .cta{margin-top:28px}
+.know .cta > a:not(.btn){font-weight:600}
+.map{position:relative;grid-column:2;grid-row:1/3;align-self:center;aspect-ratio:1;--out:clamp(0px,6vw,110px);margin-right:calc(-1*var(--out))}
+.osm{position:absolute;right:var(--out);bottom:10%;padding:8px 0;font-size:12px;color:var(--text-3);text-decoration:none}
+.osm:hover{text-decoration:underline}
+.map canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
+.spot{position:absolute;opacity:0;transition:opacity .8s .4s;border:1.5px solid #0a7cf5}
+.map.up .spot{opacity:1}
+.spot i{position:absolute;width:9px;height:9px;background:#0a7cf5;border-radius:1.5px}
+.spot i:nth-child(1){left:-5px;top:-5px}.spot i:nth-child(2){right:-5px;top:-5px}.spot i:nth-child(3){left:-5px;bottom:-5px}.spot i:nth-child(4){right:-5px;bottom:-5px}
+.spot b{position:absolute;left:50%;bottom:calc(100% + 9px);translate:-50% 0;font:700 15px/1 var(--sans);white-space:nowrap;color:#fff;text-shadow:0 1px 8px var(--ink)}
+.faq{margin-top:clamp(28px,3vw,44px);border-top:1px solid var(--line);interpolate-size:allow-keywords}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;list-style:none;cursor:pointer;font-size:19px;font-weight:600;letter-spacing:-.01em;transition:translate .5s cubic-bezier(.16,1,.3,1)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(#fff,#fff) 50%/100% 2px no-repeat,linear-gradient(#fff,#fff) 50%/2px 100% no-repeat;transition:rotate .5s cubic-bezier(.16,1,.3,1)}
+.faq [open] summary::after{rotate:135deg}
+@media (hover:hover){.faq summary:hover{translate:8px 0}}
+.faq summary span{background:linear-gradient(90deg,var(--mag),#ff4fae 33%,var(--amb) 50%,#fff 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .6s cubic-bezier(.16,1,.3,1)}
+.faq [open] summary span{background-position:0 0}
+.faq p{color:var(--text-2);padding:0 40px 20px 0;max-width:52ch}
+.faq ::details-content{height:0;overflow:clip;transition:height .5s cubic-bezier(.16,1,.3,1),content-visibility .5s allow-discrete}
+.faq [open]::details-content{height:auto}
 
 /* close */
 .close{position:relative;min-height:100svh;display:grid;align-content:center;padding-block:clamp(100px,12vw,180px);text-align:center}
@@ -297,21 +324,31 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
 /* footer: a sign-off, not an afterthought */
 .foot{position:relative;margin-top:clamp(40px,6vw,80px);background:linear-gradient(180deg,#0d0633e6,#08031f);overflow:clip;container-type:inline-size}
 .foot::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--g-red) 0 25%,var(--g-blue) 0 50%,var(--g-yellow) 0 75%,var(--g-green) 0)}
-.foot-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr) auto;gap:clamp(28px,4vw,56px);padding-top:clamp(56px,7vw,96px)}
+.foot-top{display:grid;grid-template-columns:1fr auto auto auto;gap:clamp(28px,4vw,64px);padding-top:clamp(56px,7vw,96px)}
 .foot-brand p{margin-top:18px;color:var(--text-2);font-size:15.5px;max-width:30ch}
-.foot-event{display:flex;flex-direction:column;gap:4px;max-width:none}
-.foot-event b{color:var(--text);font-size:18px;font-weight:700;letter-spacing:-.01em}
-.foot-event span{font-size:14.5px;color:var(--text-3)}
-.foot-event b+span{margin-top:2px}
-.foot-event span+span{margin-top:-4px}
-.foot h3{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px}
-.foot ul{list-style:none;display:grid;gap:8px;font-size:16px}
+.foot .foot-event{max-width:none;font:400 13px/1.5 Michroma,var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#e4dcff}
+.foot-event span{display:block;white-space:nowrap}
+.social{display:flex;gap:4px;margin:22px 0 0 -11px}
+.social a{display:grid;place-items:center;width:44px;height:44px;color:#fff;transition:color .3s,translate .4s cubic-bezier(.16,1,.3,1)}
+.social a:hover{color:#ff4fae;translate:0 -3px}
+.social svg{width:22px;height:22px;fill:currentColor}
+.foot-when{display:grid;gap:14px;align-content:start;font-size:17px;color:var(--text-2)}
+.foot-when b{display:block;margin-bottom:4px;font-size:clamp(20px,1.9vw,25px);line-height:1.25;letter-spacing:-.015em;font-weight:700;color:#fff;white-space:nowrap}
+.foot-when a{display:block;max-width:30ch;text-decoration-color:#ffffff50}
+.foot-when a:hover{color:#fff;text-decoration-color:currentColor}
+.foot ul{list-style:none;display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:start;gap:2px clamp(28px,3vw,48px);font-size:16px}
+.foot ul a{display:inline-block;padding-block:6px}
 .foot ul a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .4s cubic-bezier(.16,1,.3,1)}
 .foot ul a:hover{background-size:100% 1.5px}
-.foot ul span{color:var(--text-2)}
-.totop{display:grid;place-items:center;width:clamp(88px,9vw,120px);aspect-ratio:1;border-radius:50%;border:1.5px solid #ffffff60;text-decoration:none;font:600 14px var(--sans);text-align:center;line-height:1.2;transition:background .3s,color .3s,border-color .3s}
-.totop:hover{background:#fff;color:var(--ink);border-color:#fff}
-.totop svg{width:20px;height:20px;rotate:-90deg;margin:0 auto 4px;display:block}
+/* Back to top: a rocket with its label in orbit around it */
+.totop{display:block;width:196px;text-decoration:none;align-self:center;margin-block:-56px -30px}
+.ship{position:relative;display:grid;place-items:start center;aspect-ratio:1}
+.ship canvas{position:absolute;inset:0}
+.ship .rocket{width:81px;height:132px;overflow:visible}
+.ship .lbl{position:absolute;bottom:12px;font:700 15px var(--sans)}
+.ship.live .rocket{display:none}
+.ship.live .lbl{opacity:0}
+canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
 .foot-word{display:block;margin-block:clamp(48px,7vw,96px) 0;font-weight:850;font-size:9.5cqi;line-height:.8;letter-spacing:-.045em;white-space:nowrap;text-align:center;
   background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
 .foot-word.split{background:none}
@@ -327,33 +364,52 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
 .foot-word .ch{padding-inline:.1em;margin-inline:-.1em}
 
 /* the chapter's official horizontal logo for dark backgrounds, used as supplied; negative margins trim its transparent canvas (visible area 1684x206 of 1920x390) */
-.brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0;--lh:30px}
+.brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0;--lh:25px}
 .logo{display:block;height:calc(var(--lh) * 390 / 206);width:auto;margin:calc(var(--lh) * -94 / 206) calc(var(--lh) * -126 / 206) calc(var(--lh) * -90 / 206) calc(var(--lh) * -110 / 206)}
-.bar .brand{--lh:25px}
 .wit{font-weight:850;font-size:23px;line-height:.86;letter-spacing:-.03em;color:#fff}
 .wit b,.wit > span{display:block;width:max-content;font-weight:850;padding-right:.1em}
 .wit b{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
 .wit > span{margin-left:.5em;background:linear-gradient(180deg,#fff 0%,var(--sil) 55%,#8e8aa6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gdg{margin-left:16px;padding-left:16px;border-left:1px solid #ffffff4d;overflow:hidden}
 @media (max-width:1159px){.gdg{width:calc(17px + 1.72*var(--lh))}} /* just the bracket mark; the hero carries the full logo */
-@media (max-width:767px){.bar .brand{--lh:22px} .wit{font-size:20px} .gdg{margin-left:12px;padding-left:12px;width:calc(13px + 1.72*var(--lh))}}
+@media (max-width:767px){.brand{--lh:22px} .wit{font-size:20px} .gdg{margin-left:12px;padding-left:12px;width:calc(13px + 1.72*var(--lh))}}
 .menu .wit{position:absolute;left:var(--pad);top:calc((var(--bar) - 1.72em)/2)}
-/* One sentence in the logo's own lettering: same size, weight and baseline as "Google Developer Group", as wide as WOMEN. */
-.by{--lh:1.69em;margin-bottom:1.15em;font-size:calc(var(--fw)*.212);font-weight:360;line-height:1;color:#fff;white-space:nowrap}
-.by .logo{display:inline-block;vertical-align:-.976em}
+/* The poster's selection box around WOMEN: square handles, lines that stop short of them, no line underneath, and a blue highlight behind the word. */
+.sel{--r:.03em;--s:.115em;--t:clamp(2px,.018em,3px);display:block;position:relative;width:max-content;margin:0 0 .05em .175em;padding-right:.04em}
+.sel::before,.sel::after{content:"";position:absolute;inset:-.02em var(--r) -.03em -.12em;pointer-events:none}
+.sel::before{--c:linear-gradient(#2882fd,#2882fd) no-repeat;margin:calc(var(--t)/-2);background:var(--c) 50% 0/calc(100% - 2*var(--s)) var(--t),var(--c) 0 50%/var(--t) calc(100% - 2*var(--s)),var(--c) 100% 50%/var(--t) calc(100% - 2*var(--s))}
+.sel::after{margin:.07em;border-radius:.015em;background:linear-gradient(#3d3cff,#3a2bd0b0 45%,#3a2bd000)}
+.sel i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border-radius:.02em;background:#0a7cf5}
+.sel i:nth-child(1),.sel i:nth-child(2){top:-.02em}.sel i:nth-child(3),.sel i:nth-child(4){bottom:-.03em}
+.sel i:nth-child(odd){left:-.12em}.sel i:nth-child(even){right:var(--r)}
+.sel .w{position:relative;z-index:1}
+/* the credit shares the logo's own lettering: same size, weight and baseline as "Google Developer Group" */
+@media (max-width:767px) and (max-height:640px){.cue{display:none}}
+.by{--lh:1.69em;margin-bottom:1.75em;font-size:clamp(12.5px,min(4.1cqi,var(--fw)*.165),22px);font-weight:360;line-height:1;color:#fff;white-space:nowrap}
+.by .logo{display:inline-block;vertical-align:-.976em;margin-left:calc(var(--lh)*-110/206 + .1em)}
 
 /* responsive */
 @media (max-width:860px){
   :root{--bar:64px}
   .intro-grid,.about .body,.card{grid-template-columns:1fr}
   .who li{grid-template-columns:1fr;gap:6px}
-  .know{grid-template-columns:1fr}
-  .foot-top{grid-template-columns:1fr 1fr}
-  .foot-brand{grid-column:1/-1}
+  .know .wrap{grid-template-columns:1fr}
+  .map{grid-area:auto;--out:var(--pad);margin:-8px calc(-1*var(--pad)) -24px}
+  .faq{margin-top:20px}
+  .foot-top{grid-template-columns:repeat(4,1fr)}
+  .foot nav{grid-column:span 2}
+  .foot .totop{grid-column:span 2}
+  .foot-brand,.foot-when{grid-column:span 2}
+  .totop{justify-self:end}
   .card{min-height:auto;border-radius:22px}
   .card .slots{align-self:start}
 }
 @media (max-width:767px){
+  .foot-top{grid-template-columns:1fr auto}
+  .foot-brand,.foot-when{grid-column:1/-1}
+  .foot nav,.foot .totop{grid-column:auto}
+  .foot-top{column-gap:8px}
+  .totop{width:158px;margin-block:-24px 0}
   /* committee on phones: one tall portrait beside two square ones, then three rows to a screen */
   .crew{padding-top:64px}
   .board{margin-top:28px}
@@ -373,8 +429,8 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
   .unit ul{--row:clamp(120px,calc((100svh - var(--bar) - 120px)/3),210px);grid-template-rows:repeat(3,var(--row));gap:10px;margin-top:14px}
   .unit .face{border-radius:16px}
   .hero{height:auto;min-height:100svh;padding-top:calc(var(--bar) + 56px)}
-  .mark{--fw:clamp(60px,24cqi,140px)}
-  .word .t{margin-left:.35em}
+  .mark{--fw:clamp(56px,22.5cqi,140px)}
+  .word .t{margin-left:.45em}
   .meta{flex-direction:column;align-items:flex-start}
   .tagline{text-align:left}
   .dateframe{font-size:clamp(14px,4.2vw,20px);padding:10px 14px}
@@ -401,6 +457,7 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
   .bar .btn{padding:10px 16px;font-size:14px}
   .btn-lg{width:100%;justify-content:center;white-space:normal;text-align:center}
 }
+@media (max-width:374px){.foot .totop{grid-column:1/-1;justify-self:center;width:180px;margin-top:0}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
@@ -446,8 +503,8 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="mark">
-      <p class="by">A <img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="Google Developer Group, Universiti Putra Malaysia" width="1920" height="390"> initiative</p>
-      <h1 class="word" id="hero-title" aria-label="Women in Tech"><span class="w">WOMEN</span><span class="t">in <span class="px">Tech</span></span></h1>
+      <p class="by">An initiative by <img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="Google Developer Group, Universiti Putra Malaysia" width="1920" height="390"></p>
+      <h1 class="word" id="hero-title" aria-label="Women in Tech"><span class="sel"><i></i><i></i><i></i><i></i><span class="w">WOMEN</span></span><span class="t">in <span class="px">Tech</span></span></h1>
       <div class="meta">
         <p class="dateframe"><i></i><i></i><i></i><i></i><time datetime="2027-01-10">SUNDAY, 10 JANUARY 2027</time></p>
         <p class="tagline"><span>Beyond boundaries:</span><span>women who build</span></p>
@@ -559,12 +616,22 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
     <p class="js-wipe">We are confirming the panellists and workshop leads from industry. Follow <a href="https://www.instagram.com/gdg.upm/">@gdg.upm</a> to hear first.</p>
   </section>
 
-  <section class="wrap" id="faq" aria-labelledby="know-title">
-    <h2 class="sr" id="know-title">Good to know</h2>
-    <div class="know">
-      <div class="js-rise"><h3>What to bring</h3><p>Your laptop, its charger and an open mind. We bring the rest, lunch included.</p></div>
-      <div class="js-rise"><h3>Getting there</h3><p>Faculty of Computer Science and Information Technology, UPM. <a href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">Get directions</a></p></div>
-      <div class="js-rise"><h3>Questions</h3><p><a href="#contact" data-m="moc.liamg@mpucogdg">Email us</a> or message <a href="https://www.instagram.com/gdg.upm/">@gdg.upm</a> on Instagram.</p></div>
+  <section class="know" id="faq" aria-labelledby="know-title">
+    <div class="wrap">
+      <div>
+        <h2 class="big js-fill" id="know-title">See you at <span class="hl">UPM.</span></h2>
+        <p class="where js-wipe"><b>Sunday, 10 January 2027</b><b>8:00 AM to 6:00 PM</b><span>Faculty of Computer Science and Information Technology (FSKTM), UPM</span></p>
+        <div class="cta js-rise"><a class="btn mag" href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">Get directions <svg aria-hidden="true"><use href="#arr"/></svg></a><a href="../assets/wit2027.ics">Add to calendar</a></div>
+      </div>
+      <div class="map"><canvas aria-hidden="true"></canvas><div class="spot" aria-hidden="true"><i></i><i></i><i></i><i></i><b>FSKTM</b></div><a class="osm" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
+      <div class="faq js-rise">
+        <details name="faq" open><summary><span>How much is it?</span></summary><p>RM15. You get lunch, a tote bag, a sticker pack and an e-certificate.</p></details>
+        <details name="faq"><summary><span>Who can join?</span></summary><p>Women of any age or field of study. You don't need to know how to code, and if you do, you can take your prototype further.</p></details>
+        <details name="faq"><summary><span>Do I need a team or an idea?</span></summary><p>Neither. We form teams of 5 in the morning, and you can pick a problem from our list or bring your own.</p></details>
+        <details name="faq"><summary><span>What should I bring?</span></summary><p>Your laptop and its charger.</p></details>
+        <details name="faq"><summary><span>What time should I arrive?</span></summary><p>8:00 AM to check in. The opening starts at 8:30 AM and the day ends at 6:00 PM.</p></details>
+        <details name="faq"><summary><span>Still have a question?</span></summary><p><a href="#contact" data-m="moc.liamg@mpucogdg">Email us</a> or message <a href="https://www.instagram.com/gdg.upm/">@gdg.upm</a> on Instagram.</p></details>
+      </div>
     </div>
   </section>
 
@@ -649,22 +716,28 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
 <footer class="foot">
   <div class="wrap foot-top">
     <div class="foot-brand">
-      <a class="brand" href="#top" aria-label="Google Developer Group, Universiti Putra Malaysia, back to top"><img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390"></a>
-      <p class="foot-event"><b>Women in Tech 2027</b><span>Beyond Boundaries:</span><span>Women Who Build</span></p>
+      <a class="brand" href="#top" aria-label="Women in Tech 2027 by GDGoC UPM, back to top">
+    <span class="wit" aria-hidden="true"><b>WOMEN</b><span>in <span class="px">Tech</span></span></span>
+    <span class="gdg"><img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390"></span>
+  </a>
+      <p class="foot-event"><span>Beyond Boundaries:</span><span>Women Who Build</span></p>
+      <div class="social">
+        <a href="https://www.instagram.com/gdg.upm/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+        <a href="https://www.linkedin.com/company/gdgoc-upm/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="#contact" data-m="moc.liamg@mpucogdg" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3.5h20A2 2 0 0 1 24 5.5v.7l-12 7.3L0 6.2v-.7a2 2 0 0 1 2-2zM0 8.6l12 7.3 12-7.3v9.9a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></svg></a>
+      </div>
     </div>
-    <div>
-      <h3>The day</h3>
-      <ul><li><span>Sun, 10 Jan 2027</span></li><li><span>8:00 AM to 6:00 PM</span></li><li><a href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">Faculty of Computer Science and Information Technology, UPM</a></li></ul>
+    <div class="foot-when">
+      <p><b>Sunday, 10 January 2027</b>8:00 AM to 6:00 PM</p>
+      <p><a href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">Faculty of Computer Science and Information Technology, UPM</a></p>
     </div>
-    <div>
-      <h3>On this page</h3>
-      <ul><li><a href="#build">What you leave with</a></li><li><a href="#agenda">Schedule</a></li><li><a href="#faq">Good to know</a></li><li><a href="#register">Register</a></li></ul>
-    </div>
-    <div>
-      <h3>Follow</h3>
-      <ul><li><a href="https://www.instagram.com/gdg.upm/">Instagram</a></li><li><a href="https://www.linkedin.com/company/gdgoc-upm/">LinkedIn</a></li><li><a href="#contact" data-m="moc.liamg@mpucogdg">Email</a></li></ul>
-    </div>
-    <a class="totop mag" href="#top"><span><svg aria-hidden="true"><use href="#arr"/></svg>Back<br>to top</span></a>
+    <nav aria-label="Footer"><ul><li><a href="#build">Build</a></li><li><a href="#agenda">Schedule</a></li><li><a href="#speakers">Speakers</a></li><li><a href="#faq">Info</a></li><li><a href="#team">Committee</a></li><li><a href="#register">Register</a></li></ul></nav>
+    <a class="totop mag" href="#top"><span class="ship"><svg class="rocket" viewBox="0 0 64 104" aria-hidden="true">
+      <defs><linearGradient id="rk" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d612f0"/><stop offset=".55" stop-color="#ff4fae"/><stop offset="1" stop-color="#ffb02e"/></linearGradient></defs>
+      <path d="M16 45 3 61v19l15-9zM48 45l13 16v19l-15-9z" fill="url(#rk)"/><path d="M23 69h18l-2 8H25z" fill="#4a3cc4"/>
+      <path d="M32 2C46 14 51 34 47 71H17C13 34 18 14 32 2z" fill="#f3efff"/><path d="M32 2c7 6 12 14 14.4 22H17.6C20 16 25 8 32 2z" fill="url(#rk)"/>
+      <circle cx="32" cy="40" r="8" fill="#17257e"/><circle cx="32" cy="40" r="8" fill="none" stroke="#8b7cf5" stroke-width="3"/>
+    </svg><span class="lbl">Back to top</span></span></a>
   </div>
   <p class="foot-word" aria-hidden="true">WOMEN WHO BUILD</p>
 </footer>
@@ -696,6 +769,140 @@ addEventListener("scroll", solid, { passive: true }); solid();
 
 // Section links: the one on screen is marked, in the bar and in the phone menu.
 const spies = [...document.querySelectorAll(".js-spy")];
+// The campus map: real streets and buildings (OpenStreetMap, metres from the faculty), drawn in 3D and turned by the scroll.
+{
+  const map = document.querySelector(".map"), cv = map.querySelector("canvas"), g = cv.getContext("2d"), spot = map.querySelector(".spot");
+  const still = !document.documentElement.classList.contains("fx"), clamp = x => Math.min(1, Math.max(0, x));
+  let data, live = false, rise = still ? 1 : 0, last = 0;
+  // Traffic: the bigger roads joined into one network. Cars keep left, turn at junctions, and come back in at the map's faded edge.
+  let cars, net;
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const enter = car => Object.assign(car, { a: null, b: pick(net.gates), x: null });
+  const traffic = () => {
+    net = { next: {}, gates: [] };
+    const link = (a, b, lane) => (net.next[a] ||= []).push([b, lane]);
+    for (const p of data.r) if (p[0] % 10 > 1) for (let i = 3; i < p.length; i += 2) {
+      const a = p[i - 2] + "," + p[i - 1], b = p[i] + "," + p[i + 1], one = p[0] > 10;
+      link(a, b, one ? 0 : 1); if (!one) link(b, a, 1);
+    }
+    net.gates = Object.keys(net.next).filter(n => Math.hypot(...n.split(",")) > 330);
+    const seen = data.r.filter(p => p[0] % 10 === 3).map(p => p[1] + "," + p[2]).filter(n => net.next[n]);
+    return Array.from({ length: 20 }, () => Object.assign(enter({ v: 13 + Math.random() * 7 }), { b: pick(seen) }));
+  };
+  const drive = (car, step, at, k) => {
+    let go = car.v * step;
+    for (let n = 0; n < 8; n++) {
+      if (!car.leg || car.d + go > car.leg.len) { // the next stretch of road: never straight back, and back to the edge at a dead end
+        if (car.leg) go -= car.leg.len - car.d;
+        const ways = (net.next[car.b] || []).filter(w => w[0] !== car.a), w = pick(ways);
+        if (!w) { car.leg = null; enter(car); return; }
+        const [x, y] = car.b.split(",").map(Number), [x2, y2] = w[0].split(",").map(Number), len = Math.hypot(x2 - x, y2 - y);
+        car.leg = { x, y, ux: (x2 - x) / len, uy: (y2 - y) / len, len, lane: w[1] * 2 }; car.a = car.b; car.b = w[0]; car.d = 0;
+      } else break;
+    }
+    const l = car.leg; car.d = Math.min(car.d + Math.max(go, 0), l.len);
+    const x = l.x + l.ux * car.d - l.uy * l.lane, y = l.y + l.uy * car.d + l.ux * l.lane;
+    if (car.x === null) Object.assign(car, { x, y, hx: l.ux, hy: l.uy });
+    const ease = 1 - Math.exp(-step * 9); car.x += (x - car.x) * ease; car.y += (y - car.y) * ease; car.hx += (l.ux - car.hx) * ease; car.hy += (l.uy - car.hy) * ease;
+    const dot = d => g.lineTo(...at(car.x + car.hx * d, car.y + car.hy * d));
+    const bar = (d, d2, color, w) => { g.strokeStyle = color; g.lineWidth = Math.max(w * k, w * 0.9); g.beginPath(); dot(d); dot(d2); g.stroke(); };
+    g.lineCap = "round"; bar(-3, 3, "#120a44", 3.6); bar(2.6, 3.2, "#fff6d8", 2.2); bar(-3.2, -2.6, "#ff3d5a", 2.2);
+  };
+  const draw = now => {
+    const W = map.clientWidth, dpr = Math.min(devicePixelRatio, 2), r = map.getBoundingClientRect();
+    if (cv.width !== Math.round(W * dpr)) cv.width = cv.height = Math.round(W * dpr);
+    if (!rise && r.top > innerHeight * 0.7) { last = now; return; }
+    const step = Math.min(now - last, 60) / 1000;
+    rise = clamp(rise + (now - last) / 2400 || rise); last = now;
+    const k = W / 500, ang = still ? -0.35 : -0.75 + 0.8 * clamp((innerHeight - r.top) / (innerHeight + r.height)), c = Math.cos(ang), s = Math.sin(ang);
+    const X = (x, y) => W / 2 + k * (x * c - y * s), Y = (x, y) => W * 0.52 - k * 0.6 * (x * s + y * c);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, W); g.lineCap = g.lineJoin = "round";
+    const road = p => { g.beginPath(); for (let i = 1; i < p.length; i += 2) g.lineTo(X(p[i], p[i + 1]), Y(p[i], p[i + 1])); g.stroke(); };
+    g.globalAlpha = clamp(rise * 3);
+    for (const p of data.r) { const w = p[0] % 10; g.strokeStyle = w > 1 ? "#5b49e0" : "#3a2da6"; g.lineWidth = k * w * 2.6; road(p); }
+    g.globalAlpha = clamp(rise * 3 - 1);
+    if (!still) for (const car of cars ??= traffic()) drive(car, step, (x, y) => [X(x, y), Y(x, y)], k);
+    g.globalAlpha = 1;
+    const fsktm = data.b.slice(0, 3), box = [W, W, 0, 0]; // the file lists the faculty's three blocks first
+    const depth = b => { let t = 0; for (let i = 1; i < b.length; i += 2) t += b[i] * s + b[i + 1] * c; return t / (b.length - 1); };
+    const rising = (x, y, wait) => 1 - (1 - clamp(rise * 2.2 - Math.hypot(x, y) / 430 - wait)) ** 4;
+    // A block with a flat top, from height z to z2 in pixels; returns its ground corners on screen.
+    const block = (p, z, z2, [side, dark, top, edge]) => {
+      const xs = [], ys = []; for (let i = 0; i < p.length; i += 2) { xs.push(X(p[i], p[i + 1])); ys.push(Y(p[i], p[i + 1])); }
+      g.lineWidth = 1;
+      xs.map((x, i) => [x, ys[i], xs[(i + 1) % xs.length], ys[(i + 1) % xs.length]]).filter(q => q[2] > q[0]).sort((a, z) => a[1] + a[3] - z[1] - z[3]).forEach(([x, y, x2, y2]) => {
+        g.fillStyle = y2 < y ? side : dark;
+        g.beginPath(); g.moveTo(x, y - z); g.lineTo(x2, y2 - z); g.lineTo(x2, y2 - z2); g.lineTo(x, y - z2); g.closePath(); g.fill();
+      });
+      g.beginPath(); xs.forEach((x, i) => g.lineTo(x, ys[i] - z2)); g.closePath();
+      if (top === "wit") { top = g.createLinearGradient(Math.min(...xs), 0, Math.max(...xs), 0); top.addColorStop(0, "#DD00FF"); top.addColorStop(0.55, "#ff4fae"); top.addColorStop(1, "#FFBE19"); }
+      g.fillStyle = top;
+      g.strokeStyle = edge; g.fill(); g.stroke();
+      return [xs, ys];
+    };
+    // Menara Putra, the clock tower across the road: a canopy, the tower and its wings, in the same blocks as the rest.
+    const [mx, my] = [-131, -13], menara = () => {
+      const u = k * rising(mx, my, 0.1), sq = r => [mx - r, my - r, mx + r, my - r, mx + r, my + r, mx - r, my + r], skin = ["#1f1780", "#150f5a", "#2b2093", "#6a58f0"];
+      if (u < 0.05) return;
+      // the stepped viewing deck behind it, highest at the back
+      for (let n = 3; n >= 0; n--) { const d = 18 + n * 4.5, w = 4 + n * 2.2, w2 = w + 2.2; block([mx - w, my + d, mx + w, my + d, mx + w2, my + d + 4.5, mx - w2, my + d + 4.5], 0, (n + 1) * 1.6 * u, skin); }
+      block(sq(10), 0, 4 * u, skin);
+      block(sq(4.4), 4 * u, 23 * u, skin);
+      // the clock, on the faces turned this way
+      for (const [nx, ny] of [[0, -1], [1, 0], [-1, 0]]) {
+        if (nx * s + ny * c > -0.2) continue;
+        g.save(); g.transform(-k * (ny * c + nx * s), -k * 0.6 * (nx * c - ny * s), 0, -u, X(mx + nx * 4.4, my + ny * 4.4), Y(mx + nx * 4.4, my + ny * 4.4) - 18.6 * u);
+        g.beginPath(); g.arc(0, 0, 2.4, 0, 7); g.restore(); g.fillStyle = "#8b7cf5"; g.fill();
+      }
+      // The crown, after the tree on the UPM crest: three slanted leaves a side, the east side taller. Real slabs, so they turn with the tower.
+      const leaves = []; for (const way of [-1, 1]) for (let n = 0; n < 3; n++) leaves.push([way, n]);
+      leaves.sort((a, z) => (z[0] * (z[1] + 1) - a[0] * (a[1] + 1)) * s).reverse(); // far ones first
+      for (const [way, n] of leaves) {
+        const top = way > 0 ? 36 : 33, low = 23 + (2 - n) * 2.8, out = 3.4 + n * 3.6;
+        const side = [[0, low], [out + 2.4, top - 1.8], [out, top], [0, low + 2]], at = ([x, z], y) => [X(mx + way * x, my + y), Y(mx + way * x, my + y) - z * u];
+        const faces = [[side.map(q => at(q, -1)), "#7f6ff5"], [side.map(q => at(q, 1)).reverse(), "#7f6ff5"], ...side.map((q, m) => { const r = side[(m + 1) % 4]; return [[at(r, -1), at(q, -1), at(q, 1), at(r, 1)], m === 2 ? "#4a3cc4" : skin[1]]; })];
+        for (const [face, tone] of faces) {
+          if (way * face.reduce((t, [x, y], m) => { const [x2, y2] = face[(m + 1) % 4]; return t + x * y2 - x2 * y; }, 0) >= 0) continue; // turned away
+          g.beginPath(); face.forEach(q => g.lineTo(...q)); g.closePath(); g.fillStyle = tone; g.fill();
+        }
+      }
+    };
+    // The two UPM signs. Letters stand upright along a direction (dx, dy), drawn a few times front to back so they look solid.
+    const sign = (x, y, dx, dy, face) => {
+      const up = k * rising(x, y, 0.1);
+      if (up > 0.05) for (let n = 5; n >= 0; n--) {
+        const px = x - dy * n * 0.22, py = y + dx * n * 0.22;
+        g.save(); g.transform(k * (dx * c - dy * s), -k * 0.6 * (dx * s + dy * c), 0, up, X(px, py), Y(px, py)); face(n); g.restore();
+      }
+    };
+    const letters = (text, x, size, color) => { g.font = `850 ${size}px "Google Sans Flex",sans-serif`; g.textAlign = "left"; g.fillStyle = color; g.fillText(text, x, 0); return x + g.measureText(text).width; };
+    const welove = () => sign(-129, 205, 1, 0, n => { const x = letters("#WeLove", -20, 7, n ? "#2b2093" : "#b4a7ea"); letters("UPM", x + 0.3, 7, n ? "#6b1148" : "#e8408f"); });
+    const crest = () => sign(-119, 80, Math.SQRT1_2, Math.SQRT1_2, n => {
+      g.scale(0.65, 0.65);
+      g.fillStyle = n ? "#2b2093" : "#b4a7ea"; g.fillRect(-17, -10.5, 9, 10.5); letters("UPM", -6.5, 13, g.fillStyle);
+      if (n) return;
+      g.fillStyle = "#1b1470"; g.fill(new Path2D("M-16 -9.6h7v4.2c0 2.4-1.6 4-3.5 4.8c-1.9-.8-3.5-2.4-3.5-4.8z"));
+      g.fillStyle = "#e8408f"; g.beginPath(); g.arc(-12.5, -5, 2.5, 0, 7); g.fill();
+    });
+    for (const [, b] of [...data.b.map(b => [depth(b), b]), ...[[mx, my, menara], [-129, 205, welove], [-119, 80, crest]].map(([x, y, f]) => [x * s + y * c, f])].sort((a, z) => z[0] - a[0])) {
+      if (b.call) { b(); continue; }
+      const ours = fsktm.includes(b), e = rising(b[1], b[2], ours ? 0 : 0.15), h = b[0] * e * k;
+      if (e <= 0) continue;
+      const [xs, ys] = block(b.slice(1), 0, h, ours ? ["#b3007f", "#8a00a6", "wit", "#ffd9f3"] : ["#1b1470", "#130d52", "#2b2093", "#6a58f0"]);
+      if (ours) { box[0] = Math.min(box[0], ...xs); box[1] = Math.min(box[1], Math.min(...ys) - h); box[2] = Math.max(box[2], ...xs); box[3] = Math.max(box[3], ...ys); }
+    }
+    if (box[2]) Object.assign(spot.style, { left: box[0] - 8 + "px", top: box[1] - 8 + "px", width: box[2] - box[0] + 16 + "px", height: box[3] - box[1] + 16 + "px" });
+    if (rise > 0.45) map.classList.add("up");
+  };
+  const loop = now => { if (!live) return; draw(now); if (!still) requestAnimationFrame(loop); };
+  const start = () => { if (data && live) { last = performance.now(); requestAnimationFrame(loop); } };
+  new IntersectionObserver(async ([e]) => {
+    live = e.isIntersecting;
+    if (live && !data) { data = {}; try { data = await (await fetch("../assets/campus.json")).json(); } catch { return; } }
+    if (data?.b) start();
+  }, { rootMargin: "300px" }).observe(map);
+  if (still) addEventListener("resize", start);
+}
 const spy = new IntersectionObserver(es => es.forEach(e => spies.forEach(a => { if (a.hash === "#" + e.target.id) e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); })), { rootMargin: "-45% 0px -54%" });
 new Set(spies.map(a => a.hash)).forEach(h => spy.observe(document.querySelector(h)));
 
@@ -738,7 +945,7 @@ async function boot() {
   await initMotion();
   // The 3D scene starts only once the hero is on its way, so building it never holds up the first screen; the pills fly in when it is ready.
   // On touch screens it waits for the first touch or scroll, so a phone spends nothing on WebGL until the visitor moves.
-  const startScene = () => initScene().then(sc => { root.classList.add("gl-on"); choreograph3D(sc); }).catch(err => console.warn("3D scene off:", err));
+  const startScene = () => initScene().then(sc => { root.classList.add("gl-on"); choreograph3D(sc); initRocket(sc).catch(err => console.warn("Rocket off:", err)); }).catch(err => console.warn("3D scene off:", err));
   if (touch) {
     const go = () => { ["touchstart", "scroll", "pointerdown", "keydown"].forEach(e => removeEventListener(e, go)); startScene(); };
     ["touchstart", "scroll", "pointerdown", "keydown"].forEach(e => addEventListener(e, go, { passive: true }));
@@ -869,6 +1076,98 @@ async function initScene() {
   return { THREE, U, pills, state };
 }
 
+// ---------- The rocket in the footer: spins with its label in orbit, and flies off when Back to top is pressed ----------
+async function initRocket({ THREE }) {
+  const ship = document.querySelector(".ship"), link = ship.parentElement;
+  await new Promise(go => new IntersectionObserver((es, io) => es.some(e => e.isIntersecting) && (io.disconnect(), go()), { rootMargin: "1200px" }).observe(ship)); // built only once the footer is near
+  const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }), canvas = renderer.domElement;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene(), pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; pmrem.dispose();
+  const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(3, 4, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xdd00ff, 1.6); rim.position.set(-5, -1, -2); scene.add(rim);
+
+  // The model is 1 unit tall, its fins standing on 0. Same glossy finish as the pills.
+  const gloss = o => new THREE.MeshPhysicalMaterial({ roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.55, side: THREE.DoubleSide, ...o });
+  const paint = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const wit = (g, x, x2, stops) => { const l = g.createLinearGradient(x, 0, x2, 0); stops.forEach((s, i) => l.addColorStop(i / (stops.length - 1), s)); return l; };
+  const inner = new THREE.Group(), outer = new THREE.Group(); outer.add(inner); scene.add(outer);
+  const add = (geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); inner.add(m); return m; };
+  const hull = new THREE.SplineCurve([[0.13, 0.1], [0.178, 0.25], [0.194, 0.42], [0.182, 0.58], [0.146, 0.74], [0.085, 0.89], [0.001, 1]].map(p => new THREE.Vector2(...p))).getPoints(60);
+  const cut = hull.findIndex(p => p.y > 0.7);
+  add(new THREE.LatheGeometry(hull.slice(0, cut + 1), 64), gloss({ map: paint(1024, 530, g => {
+    g.fillStyle = "#f7f3ff"; g.fillRect(0, 0, 1024, 530);
+    ["#ea4335", "#4285f4", "#fbbc04", "#34a853"].forEach((c, i) => { g.fillStyle = c; g.fillRect(i * 256, 462, 256, 30); });
+  }) }));
+  add(new THREE.LatheGeometry(hull.slice(cut), 64), gloss({ map: paint(512, 8, g => { g.fillStyle = wit(g, 0, 512, ["#dd00ff", "#ff4fae", "#ffa600", "#ff4fae", "#dd00ff"]); g.fillRect(0, 0, 512, 8); }) }));
+  add(new THREE.TorusGeometry(hull[cut].x, 0.011, 12, 64), gloss({ color: "#4a3cc4" }), 0, hull[cut].y).rotation.x = Math.PI / 2;
+  add(new THREE.CylinderGeometry(0.1, 0.13, 0.08, 40, 1, true), gloss({ color: "#3a2da6", metalness: 0.5 }), 0, 0.07);
+  add(new THREE.TorusGeometry(0.074, 0.021, 16, 40), gloss({ color: "#5b49e0" }), 0, 0.52, 0.18);
+  add(new THREE.SphereGeometry(0.072, 32, 16), gloss({ color: "#0b1a6b", emissive: "#2f6bff", emissiveIntensity: 0.35, roughness: 0.05 }), 0, 0.52, 0.172).scale.z = 0.45;
+  const fin = new THREE.Shape(); fin.moveTo(0.14, 0.36); fin.quadraticCurveTo(0.33, 0.25, 0.35, 0); fin.quadraticCurveTo(0.26, 0.1, 0.12, 0.12);
+  const finGeo = new THREE.ExtrudeGeometry(fin, { depth: 0.03, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 4, curveSegments: 20 }).translate(0, 0, -0.015);
+  ["#c400e0", "#ff2f95", "#ff8a00"].forEach((color, i) => { add(finGeo, gloss({ color })).rotation.y = -Math.PI / 6 - i * Math.PI * 2 / 3; });
+  const flames = [[0.1, 0.46, "#ff7a2b", 1], [0.06, 0.3, "#fff1b8", 1]].map(([r, h, color, opacity]) => add(new THREE.ConeGeometry(r, h, 28).rotateX(Math.PI).translate(0, -h / 2, 0), new THREE.MeshBasicMaterial({ color, transparent: true, opacity, toneMapped: false }), 0, 0.06));
+
+  // The label, on a ribbon that circles it; the ribbon's inside is plain and darker.
+  const ring = new THREE.Group(), map = paint(2048, 96, g => { g.fillStyle = "#5b49e0"; g.fillRect(0, 0, 2048, 96); g.font = '700 64px "Google Sans Flex",sans-serif'; g.textAlign = "center"; g.fillStyle = "#fff"; for (let i = 0; i < 4; i++) g.fillText("Back to top ↑", 256 + i * 512, 70); });
+  map.anisotropy = 16; scene.add(ring);
+  const words = [{ map, side: THREE.FrontSide }, { color: "#2b2093", side: THREE.BackSide }].map(o => { const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, Math.PI * 96 / 1024, 96, 1, true), new THREE.MeshBasicMaterial({ ...o, transparent: true, toneMapped: false })); ring.add(m); return m; });
+
+  // Its exhaust: a shower of little GDG pills.
+  const N = 90, puffs = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.45, 1, 6, 14), gloss({}), N), bits = [], dummy = new THREE.Object3D();
+  puffs.frustumCulled = false; puffs.visible = false; scene.add(puffs);
+  for (let i = 0; i < N; i++) { bits.push({ life: 0 }); puffs.setColorAt(i, new THREE.Color(["#fd2b25", "#1f86fb", "#ffa600", "#00aa47"][i % 4])); }
+
+  // One unit is one pixel, from the canvas's bottom left, so the rocket stays put when the small canvas becomes the whole screen.
+  const cam = new THREE.OrthographicCamera(0, 1, 1, 0, 0, 2000); cam.position.z = 1000;
+  const rest = { lift: 0, burn: 0.35, rate: 0, shake: 0, p: 0, ring: 1 }, s = { ...rest };
+  let flying = null, seen = false, next = 0;
+  const fit = () => { const w = flying ? innerWidth : ship.offsetWidth, h = flying ? innerHeight : ship.offsetHeight; renderer.setSize(w, h); cam.right = w; cam.top = h; cam.updateProjectionMatrix(); };
+  const path = p => { const t = p * p * (3 - 2 * p); return [flying.x + (innerWidth * 0.5 - flying.x) * t + Math.sin(p * 6.3) * p * innerWidth * 0.1, flying.y + (innerHeight + 250 - flying.y) * p]; };
+  const frame = (time, ms) => {
+    if (!flying && !seen) return;
+    const dt = Math.min(ms, 50) / 1000, size = ship.offsetWidth, tall = size * 0.7;
+    let x = size / 2, y = size * 0.23 + Math.sin(time * 1.8) * 3, bank = 0;
+    ring.position.set((flying ? flying.x - x : 0) + size / 2, (flying ? flying.y0 : 0) + size * 0.47, 0);
+    if (flying) { [x, y] = path(s.p); const [x2, y2] = path(s.p + 0.01); bank = Math.atan2(x - x2, y2 - y); }
+    ring.rotation.set(0.3, 0, -0.13); ring.scale.setScalar(size * 0.43 * (2 - s.ring)); ring.visible = s.ring > 0;
+    words.forEach(w => { w.rotation.y -= dt * (0.45 + s.rate * 0.25); w.material.opacity = s.ring; });
+    outer.position.set(x + (Math.random() - 0.5) * s.shake, y + s.lift, 0);
+    outer.rotation.set(0.16, 0, bank); outer.scale.setScalar(tall * (1 + s.p * 0.9));
+    inner.rotation.y += dt * s.rate;
+    if (s.rate < 0.5) inner.rotation.y += (Math.ceil(inner.rotation.y / 6.2832 - 0.5) * 6.2832 - 0.3 - inner.rotation.y) * Math.min(1, dt * 3); // at rest it stands still, window to the front
+    flames.forEach((f, i) => { f.visible = s.burn > 0.02; f.scale.set(1, Math.max(0.01, s.burn * (0.9 + 0.2 * Math.sin(time * 47 + i * 2))), 1); });
+    if (flying) {
+      if (s.p > 0 && s.p < 1) for (let i = 0; i < 2; i++) Object.assign(bits[next++ % N], { life: 1, x, y, vx: (Math.random() - 0.5) * 240, vy: -120 - Math.random() * 260, r: 3 + Math.random() * 5, a: Math.random() * 6 });
+      bits.forEach((b, i) => { b.life = Math.max(0, b.life - dt / 1.3); b.vy -= 700 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += dt * 6; dummy.position.set(b.x || 0, b.y || 0, 0); dummy.rotation.set(b.a, 0, b.a * 0.7); dummy.scale.setScalar(b.r * Math.min(1, b.life * 2) || 0.0001); dummy.updateMatrix(); puffs.setMatrixAt(i, dummy.matrix); });
+      puffs.instanceMatrix.needsUpdate = true;
+    }
+    renderer.render(scene, cam);
+  };
+  await renderer.compileAsync(scene, cam);
+  ship.append(canvas); ship.classList.add("live"); fit();
+  addEventListener("resize", fit);
+  new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; }).observe(ship);
+  gsap.ticker.add(frame);
+
+  const idle = on => flying || gsap.to(s, { lift: on ? 6 : 0, burn: on ? 0.75 : rest.burn, rate: on ? 4 : 0, duration: 0.5, overwrite: true });
+  ["pointerenter", "focus"].forEach(e => link.addEventListener(e, () => idle(true)));
+  ["pointerleave", "blur"].forEach(e => link.addEventListener(e, () => idle(false)));
+  link.addEventListener("click", () => {
+    if (flying) return;
+    const r = ship.getBoundingClientRect();
+    const y0 = innerHeight - r.bottom; flying = { x: r.left + r.width / 2, y0, y: y0 + r.width * 0.23 };
+    canvas.classList.add("fly"); document.body.append(canvas); puffs.visible = true; fit();
+    gsap.timeline({ overwrite: true, onComplete: () => {
+      flying = null; puffs.visible = false; Object.assign(s, rest); bits.forEach(b => { b.life = 0; });
+      canvas.classList.remove("fly"); ship.append(canvas); fit();
+    } }).to(s, { lift: 0, burn: 1, rate: 7, shake: 5, duration: 0.45 }).to(s, { p: 1, duration: 2, ease: "power1.in" }).to(s, { shake: 0, ring: 0, duration: 0.5 }, "<").to({}, { duration: 1 });
+  });
+}
+
 // ---------- Scroll choreography ----------
 async function initMotion() {
   // Set up in a few slices with a pause between, so no single task blocks a phone for long; the hero goes first.
@@ -885,7 +1184,8 @@ async function initMotion() {
     const id = a.getAttribute("href");
     if (id.length < 2 || a.classList.contains("js-register-final")) return;
     e.preventDefault();
-    lenis.scrollTo(id === "#top" ? 0 : id, { duration: 1.6 });
+    const up = a.classList.contains("totop");
+    lenis.scrollTo(id === "#top" ? 0 : id, up ? { duration: 2.6, easing: t => t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2 } : { duration: 1.6 });
     const to = document.querySelector(id); to.tabIndex = -1; to.focus({ preventScroll: true }); // so Tab carries on from there
   }));
   gsap.to(".progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
@@ -908,10 +1208,12 @@ async function initMotion() {
     .from(t, { xPercent: -8, autoAlpha: 0, duration: 0.9 }, 0.25)
     .call(() => t.classList.add("flick"), null, 0.55).call(() => t.classList.remove("flick"), null, 0.62)
     .call(() => t.classList.add("flick"), null, 0.68).call(() => t.classList.remove("flick"), null, 0.74)
-    .from(".by", { y: 30, autoAlpha: 0, duration: 0.8 }, 0.4)
+    .from(".by", { autoAlpha: 0, duration: 0.8 }, 0.5)
     .from(".dateframe", { clipPath: "inset(0 100% 0 0)", duration: 0.8 }, 0.45)
     .from(".tagline span", { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.5)
     .from(".cue", { yPercent: 40, clipPath: "inset(0 0 100% 0)", duration: 0.8 }, 0.8);
+  // The box around WOMEN is dragged open by its corner; on wide screens the GDGoC cursor below is the one dragging.
+  const drag = gsap.from(".sel", { "--r": "3.9em", duration: 1.2, delay: 0.15, ease: "power3.inOut" });
   await slice();
   // Leaving the hero: the wordmark sinks back and blurs as the page moves on.
   gsap.to(".mark", { yPercent: 18, scale: 0.92, filter: "blur(6px)", autoAlpha: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
@@ -940,6 +1242,8 @@ async function initMotion() {
 
   await slice();
   // Running text wipes up from behind a clip, keeping the browser's own line breaks.
+  // Opening an answer changes the page height, so the scroll triggers below it are measured again.
+  document.querySelectorAll(".faq details").forEach(d => d.addEventListener("toggle", () => d.open && setTimeout(() => ScrollTrigger.refresh(), 550)));
   gsap.utils.toArray(".js-wipe").forEach(el => gsap.from(el, { yPercent: 30, clipPath: "inset(0 0 100% 0)", autoAlpha: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
   gsap.utils.toArray(".js-rise").forEach(el => gsap.from(el, { y: 48, autoAlpha: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
   await slice();
@@ -1042,9 +1346,9 @@ async function initMotion() {
     const brx = gsap.quickTo(barrow, "rotationX", { duration: 0.6, ease: "power3" }), bry = gsap.quickTo(barrow, "rotationY", { duration: 0.6, ease: "power3" });
     const q = sel => document.querySelector(sel);
     const stops = [
-      [".hero", q(".dateframe")], [".intro", q(".intro .btn")], [".build", q(".steps")], [".about", q(".about .org svg")],
+      [".hero", q(".sel i:nth-child(2)")], [".intro", q(".intro .btn")], [".build", q(".steps")], [".about", q(".about .org svg")],
       ...gsap.utils.toArray(".card").map(c => [c, c.querySelector(".when")]),
-      [".speakers", q(".speakers p")], ["#faq", q(".know h3")], [".close", q(".close .btn")], [".foot", q(".foot-brand .brand")]
+      [".speakers", q(".speakers p")], ["#faq", q(".spot i:nth-child(2)")], [".close", q(".close .btn")], [".foot", q(".foot-brand .brand")]
     ];
     const flipper = bot.querySelector(".flipper"), btag = bot.querySelector(".tag");
     // The cursor's footprint around its tip, unflipped and flipped, measured once at rest.
@@ -1075,6 +1379,7 @@ async function initMotion() {
       }
       return out;
     };
+    const corner = stops[0][1], held = el => el.matches(".sel i,.spot i"); // the corners it holds rather than points at
     // Pick where to stand so the cursor and its label cover no text: left of the target first (it keeps to the left), then below it, then to its right.
     const place = (el, keep) => {
       if (!foot || foot[0].r - foot[0].l < 40) foot = [measure(false), measure(true)];
@@ -1111,14 +1416,14 @@ async function initMotion() {
       // Things around the target keep moving (stacking cards, text easing in), so look again a few times a second.
       const now = performance.now();
       if ((!spot || now - spot.at > 600) && r.top < innerHeight && r.bottom > 0) {
-        spot = place(target, spot); spot.at = now;
+        spot = held(target) ? { dx: r.width / 2, dy: r.height / 2, flip: false } : place(target, spot); spot.at = now;
       }
       if (!spot) { bot.classList.remove("on"); return; }
       const tx = r.left + spot.dx, ty = r.top + spot.dy;
       // Nowhere clear to stand: step away rather than sit on the words.
       bot.classList.toggle("on", !spot.blocked && ty > 40 && ty < innerHeight - 20);
       bot.classList.toggle("flip", spot.flip);
-      const dx = (tx - pos.x) * 0.1, dy = (ty - pos.y) * 0.1;
+      const k = target === corner && drag.isActive() ? 1 : 0.1, dx = (tx - pos.x) * k, dy = (ty - pos.y) * k;
       pos.x += dx; pos.y += dy;
       gsap.set(bot, { x: pos.x, y: pos.y });
       const clamp = gsap.utils.clamp(-40, 40);
@@ -1150,8 +1455,10 @@ async function initMotion() {
     addEventListener("pointerup", () => cur.classList.remove("down"));
     // The tag says what a click will do.
     const say = text => { if (tag.textContent === text) return; tag.textContent = text; gsap.fromTo(tag, { scale: 0.7 }, { scale: 1, duration: 0.5, ease: "back.out(2.5)" }); };
-    document.querySelectorAll("a, button").forEach(el => {
-      el.addEventListener("pointerenter", () => say(el.classList.contains("js-register") ? "Register" : el.classList.contains("totop") ? "Up we go" : "Open"));
+    document.querySelectorAll("a, button, summary").forEach(el => {
+      const hint = () => say(el.classList.contains("js-register") ? "Register" : el.classList.contains("totop") ? "Up we go" : el.parentElement.open ? "Close" : "Open");
+      el.addEventListener("pointerenter", hint);
+      if (el.matches("summary")) el.parentElement.addEventListener("toggle", () => el.matches(":hover") && hint());
       el.addEventListener("pointerleave", () => say("you"));
     });
     document.querySelectorAll(".mag").forEach(b => {
@@ -1169,7 +1476,7 @@ function choreograph3D({ THREE, U, pills, state }) {
   const T = Math.tan(17.5 * Math.PI / 180), asp = () => innerWidth / innerHeight;
   const ps = () => narrow() ? 0.6 : 1; // pill size off the mark
   const at = (fx, fy, z, rx, ry, rz) => { const r = 0.85 * ps() + 0.2, hh = T * (9 - z), hw = hh * asp(); return [fx * (hw - r), fy * (hh - r), z, rx, ry, rz]; };
-  const scatter = i => [narrow() || asp() < 1 ? at(-0.95, 0.85, -1.8, 0.6, 0.4, 1.2) : at(0.6, 0.02, -2.4, 0.6, 0.4, 1.2), at(0.96, 0.8, -1.2, -0.5, 0.8, -0.6), at(-0.97, -1, -3, 1.1, -0.3, 0.4), at(0.97, -1, -2.6, -0.8, 0.2, -1.4)][i];
+  const scatter = i => [narrow() || asp() < 1 ? at(-0.95, 0.85, -1.8, 0.6, 0.4, 1.2) : at(0.74, -0.12, -2.4, 0.6, 0.4, 1.2), at(0.96, 0.8, -1.2, -0.5, 0.8, -0.6), at(-0.97, -1, -3, 1.1, -0.3, 0.4), at(0.97, -1, -2.6, -0.8, 0.2, -1.4)][i];
   const edge = i => [at(-1, 0.85, -2, 0.8, 0.2, 0.9), at(1, -0.75, -2, -0.4, 0.7, -0.5), at(-1, -0.9, -2.5, 1.2, -0.4, 0.3), at(1, 0.9, -2.5, -0.7, 0.3, -1.2)][i];
   const ring = i => [at(-0.95, 0.9, -2.2, 0.4, 0.2, 2.1), at(0.95, 0.88, -2.6, -0.3, 0.6, 0.7), at(-0.97, -0.95, -2.4, 0.9, -0.2, -0.5), at(0.95, -0.95, -2, -0.6, 0.4, 1.4)][i];
   // Half the visible width at z=0 (camera z 9, fov 35), so the mark always fits the right half of the screen.
@@ -1188,12 +1495,12 @@ function choreograph3D({ THREE, U, pills, state }) {
   follow("build", { trigger: ".build", start: "top 80%", end: "+=160%" }); // assemble into the mark
   follow("about", { trigger: ".about", start: "top 60%", end: "top top" }); // release to the edges
   follow("close", { trigger: ".close", start: "top bottom", end: "top top" }); // orbit the final call to action
-  // The committee has the screen to themselves: the pills shrink away, then return for the call to action.
-  follow("gone", { trigger: ".crew", start: "top 70%", end: "top 10%" });
+  // Info and the committee have the screen to themselves: the pills shrink away, then return for the call to action.
+  follow("gone", { trigger: ".know", start: "top 85%", end: "top 35%" });
   follow("back", { trigger: ".close", start: "top 90%", end: "top 30%" });
   // Landing mid-page (a reload, a link) runs the pills' entrance late and would bring them back, so they are switched off outright here.
   const hide = self => pills.forEach(p => { p.holder.visible = !self.isActive; });
-  ScrollTrigger.create({ trigger: ".crew", start: "top -40%", endTrigger: ".close", end: "top 90%", onToggle: hide, onRefresh: hide });
+  ScrollTrigger.create({ trigger: ".know", start: "top 20%", endTrigger: ".close", end: "top 90%", onToggle: hide, onRefresh: hide });
 
   const p3 = gsap.parseEase("power3.inOut"), p2 = gsap.parseEase("power2.inOut"), { interpolate: mix, clamp } = gsap.utils;
   const part = (v, i, gap) => clamp(0, 1, (v * (0.5 + 3 * gap) - i * gap) / 0.5); // the four pills set off one after another
@@ -1217,6 +1524,7 @@ function choreograph3D({ THREE, U, pills, state }) {
   wash(".about", "#160840", "#3a1170", "#c02bd0");
   wash(".day", "#120842", "#22106c", "#6a2be0");
   wash(".speakers", "#170838", "#3b0f5c", "#dd00ff");
+  wash(".know", "#0c0a3a", "#17257e", "#3f8dff");
   wash(".crew", "#120842", "#22106c", "#3f8dff");
   wash(".close", "#1a0a3c", "#4a1460", "#ff4fae");
 }
