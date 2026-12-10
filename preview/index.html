@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/favicon-wit.svg">
+<title>Women in Tech 2027 | GDGoC UPM</title>
+<meta name="description" content="Women in Tech 2027, Beyond Boundaries: Women Who Build. A build day at the Faculty of Computer Science and Information Technology, UPM, where women of any background build an app prototype in teams. Sunday, 10 January 2027. No coding experience needed.">
+<meta name="theme-color" content="#120842">
+<script>
+  // Motion build only when the visitor allows motion; a safety timer clears the loader if the libraries never arrive.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fx");
+  setTimeout(() => document.documentElement.classList.add("loaded"), 6000);
+</script>
+<style>
+@font-face{font-family:"WIT Outline";font-weight:850;font-display:swap;src:url("../assets/fonts/google-sans-flex-850-outline.woff2") format("woff2")} /* Google Sans Flex at 850, overlaps merged: an outline traces every contour, so the variable font's overlapping strokes would show inside the letters */
+@font-face{font-family:"Google Sans Flex";font-weight:100 1000;font-display:swap;src:url("../assets/fonts/google-sans-flex-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Google Sans Flex";font-weight:100 1000;font-display:swap;src:url("../assets/fonts/google-sans-flex-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Pixelify Sans";font-weight:700;font-display:swap;src:url("../assets/fonts/pixelify-sans-700-latin.woff2") format("woff2")}
+@font-face{font-family:"Michroma";font-weight:400;font-display:swap;src:url("../assets/fonts/michroma-400-latin.woff2") format("woff2")}
+
+:root{
+  --ink:#120842; --ink-2:#1b0e5e; --line:#ffffff24;
+  --mag:#DD00FF; --amb:#FFBE19; --cy:#45FCFF; --sil:#D9D9D9;
+  --g-red:#fd2b25; --g-blue:#1f86fb; --g-yellow:#ffa600; --g-green:#00aa47; /* the GDG mark's own colours */
+  --text:#f3efff; --text-2:#cbc0f4; --text-3:#b4a7ea;
+  --sans:"Google Sans Flex",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,80px); --bar:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:var(--ink);scrollbar-color:#5a3fd0 var(--ink)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--text);line-height:1.55;font-size:17px;
+  background:radial-gradient(120% 60% at 55% 110%,#8f2be0 0%,#5418b8 30%,transparent 62%) fixed,linear-gradient(180deg,#160b52,var(--ink)) fixed}
+::selection{background:var(--mag);color:#fff}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:80;background:var(--cy);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* the live background and 3D scene */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none;opacity:0;transition:opacity 1.2s}
+html.gl-on #gl{opacity:1}
+html.gl-on body{background:none}
+
+/* preloader */
+.loader{display:none}
+html.fx .loader{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--ink);transition:clip-path .8s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
+html.fx.loaded .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
+.loader .count{font-weight:850;font-size:clamp(96px,22vw,300px);line-height:.8;letter-spacing:-.05em;background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.loader p{position:absolute;left:var(--pad);bottom:36px;font-size:14px;color:var(--text-3);letter-spacing:.02em}
+.loader .bar-line{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--g-blue),var(--g-red),var(--g-yellow),var(--g-green));transform-origin:0 50%;transform:scaleX(var(--p,0))}
+
+/* cursors: the poster's "you" pointer, extruded so it tilts in 3D as it moves, and a blue "GDGoC UPM" cursor that points things out as you scroll */
+.cursor,.bot{display:none}
+.arrow{position:relative;width:36px;height:36px;margin:-3px 0 0 -4.5px;transform-style:preserve-3d;transform-origin:4px 3px;transition:scale .18s cubic-bezier(.16,1,.3,1)}
+.arrow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arrow .lay:nth-child(1){transform:translateZ(-6px);fill:#3d0650}.arrow .lay:nth-child(2){transform:translateZ(-4.5px);fill:#550870}
+.arrow .lay:nth-child(3){transform:translateZ(-3px);fill:#6a0b82}.arrow .lay:nth-child(4){transform:translateZ(-1.5px);fill:#8a1196}
+.arrow .top{fill:url(#ptrg);stroke:#fff;stroke-width:1.3;stroke-linejoin:round;filter:drop-shadow(0 8px 10px #0009)}
+.tag{position:absolute;left:24px;top:27px;display:block;background:linear-gradient(90deg,#b800dc,#c4166a);color:#fff;font:600 13px var(--sans);padding:4px 10px;border-radius:7px;white-space:nowrap;box-shadow:0 6px 16px #0006,inset 0 1px 0 #ffffff40;transform-origin:0 0}
+.cursor.flip .tag,.bot.flip .tag{left:auto;right:14px;transform-origin:100% 0}
+.down .arrow{scale:.82}
+@media (pointer:fine){
+  html.cur,html.cur a,html.cur button{cursor:none}
+  html.cur .cursor{display:block;position:fixed;left:0;top:0;z-index:85;pointer-events:none;perspective:260px}
+  .cursor.out{opacity:0}
+}
+html.fx .bot{display:block;position:fixed;left:0;top:0;z-index:84;pointer-events:none;perspective:260px;opacity:0;transition:opacity .5s}
+html.fx .bot.on{opacity:1}
+@media (max-width:767px){html.fx .bot{display:none}} /* phones have no free margin to stand in without covering words */
+.bot .flipper{transition:transform .45s cubic-bezier(.16,1,.3,1);transform-origin:0 0}
+.bot.flip .flipper{transform:scaleX(-1)}
+.bot .arrow .lay:nth-child(1){fill:#0b2a6b}.bot .arrow .lay:nth-child(2){fill:#11388a}.bot .arrow .lay:nth-child(3){fill:#1747a8}.bot .arrow .lay:nth-child(4){fill:#2a5fd0}
+.bot .arrow .top{fill:url(#ptrb)}
+.bot .tag{background:linear-gradient(90deg,#1650c8,#0a66a6)}
+
+/* progress */
+.progress{position:fixed;inset:0 0 auto;height:2px;z-index:60;background:linear-gradient(90deg,var(--mag),#ff4fae,var(--amb));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:transform .6s cubic-bezier(.16,1,.3,1),background .4s}
+.bar.is-solid{background:#120842e6;border-bottom:1px solid var(--line)}
+.bar.is-hidden{transform:translateY(-100%)}
+
+/* buttons: crisp white slab; hover sweeps in a flat magenta and raises the poster's selection handles */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--sans);color:var(--ink);white-space:nowrap;padding:13px 22px;border-radius:3px;background:#fff;transition:color .35s,transform .2s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#a900cc;transform:scaleX(0);transform-origin:100% 50%;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.btn::after{content:"";position:absolute;inset:-11px;border:1.5px solid #ffffffa0;pointer-events:none;opacity:0;transition:inset .45s cubic-bezier(.16,1,.3,1),opacity .3s;
+  background:linear-gradient(#fff,#fff) 0 0/8px 8px no-repeat,linear-gradient(#fff,#fff) 100% 0/8px 8px no-repeat,linear-gradient(#fff,#fff) 0 100%/8px 8px no-repeat,linear-gradient(#fff,#fff) 100% 100%/8px 8px no-repeat;background-origin:border-box;margin:0}
+.btn:hover{color:#fff}
+.btn:hover::before{transform:scaleX(1);transform-origin:0 50%}
+.btn:hover::after{inset:-6px;opacity:1}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;transition:translate .35s cubic-bezier(.16,1,.3,1)}
+.btn:hover svg{translate:4px 0}
+.btn-lg{font-size:19px;padding:20px 30px}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;display:grid;place-items:center;padding:var(--bar) var(--pad) 40px;overflow:clip;container-type:inline-size}
+.mark{position:relative;width:min(100%,1100px)}
+.word{font-weight:850;line-height:.86;letter-spacing:-.035em;font-size:clamp(64px,17cqi,200px)}
+.word .w{display:block;width:max-content;padding-bottom:.04em;overflow:hidden;background:linear-gradient(90deg,var(--mag) 0%,#ff4fae 55%,var(--amb) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.word .w.split{background:none}
+.word .w .ch{display:inline-block;background-image:linear-gradient(90deg,var(--mag) 0%,#ff4fae 55%,var(--amb) 100%);background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+.word .t{display:block;margin-left:.7em;white-space:nowrap;background:linear-gradient(180deg,#fff 0%,var(--sil) 55%,#8e8aa6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.px{font-family:"Pixelify Sans",var(--sans);font-weight:700;letter-spacing:-.01em}
+.word .t.flick .px{font-family:var(--sans);font-weight:850}
+.meta{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:clamp(36px,5vw,64px)}
+.dateframe{position:relative;display:inline-block;padding:12px 22px;font:600 clamp(18px,2.2vw,28px) var(--sans);letter-spacing:.04em;background:#3a2bb055;border:1.5px solid #ffffffd0;white-space:nowrap}
+.dateframe i{position:absolute;width:9px;height:9px;background:#fff}
+.dateframe i:nth-child(1){top:-5px;left:-5px}.dateframe i:nth-child(2){top:-5px;right:-5px}.dateframe i:nth-child(3){bottom:-5px;left:-5px}.dateframe i:nth-child(4){bottom:-5px;right:-5px}
+.tagline{font-family:Michroma,var(--sans);font-size:clamp(14px,1.9vw,24px);letter-spacing:.14em;text-transform:uppercase;line-height:1.35;color:#e4dcff;text-align:right}
+.tagline span{display:block;white-space:nowrap}
+.cue{position:absolute;left:50%;bottom:24px;translate:-50% 0;font:500 13px var(--sans);letter-spacing:.02em;color:var(--text-3);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue i{width:1.5px;height:34px;background:linear-gradient(var(--text-3),transparent)}
+
+/* intro: the one home for logistics */
+.intro{padding-block:clamp(40px,6vw,80px) clamp(100px,12vw,180px)}
+.intro-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+.lead{font-size:clamp(22px,2.4vw,32px);line-height:1.35;max-width:26ch;color:#fff;font-weight:500;letter-spacing:-.01em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:40px}
+.cta p{font-size:14.5px;color:var(--text-3)}
+.facts{list-style:none;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.facts li{display:flex;flex-direction:column;gap:2px;padding-block:16px;border-bottom:1px solid var(--line);font-size:17px}
+.facts li:nth-child(odd){padding-right:20px}
+.facts span{color:var(--text-3);font-size:13px}
+.facts b{font-weight:600}
+.facts .live b{color:var(--cy)}
+
+/* marquee */
+.marquee{overflow:clip;padding-block:clamp(36px,5vw,80px);border-block:1px solid var(--line)}
+.mq-row{display:flex;width:max-content;will-change:transform}
+.mq-row span{display:flex;align-items:center;gap:.45em;padding-right:.45em;font-family:Michroma,var(--sans);font-size:clamp(40px,7vw,110px);line-height:1.15;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.mq-row svg{width:.55em;height:.55em;flex-shrink:0}
+.mq-row.in span{color:#e4dcff}
+.mq-row.out span{color:transparent;-webkit-text-stroke:1.5px #ffffff70}
+
+/* the build: pills assemble while outcomes play */
+.build{position:relative;height:100svh;display:grid;align-items:center}
+.build .wrap{width:100%}
+.build h2{font-weight:850;font-size:clamp(44px,6.4vw,96px);line-height:.98;letter-spacing:-.035em;max-width:9ch}
+.outcomes{position:relative;margin-top:clamp(28px,4vw,48px);max-width:30ch;min-height:5.2em;font-size:clamp(20px,2.2vw,30px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.outcomes li{list-style:none}
+html.fx .outcomes li{position:absolute;inset:0 auto auto 0}
+.outcomes li + li{margin-top:16px}
+html.fx .outcomes li + li{margin-top:0}
+.outcomes small{display:block;margin-top:10px;font-size:15px;font-weight:500;color:var(--text-3);letter-spacing:0}
+.steps{display:flex;gap:8px;margin-top:28px}
+.steps i{width:28px;height:4px;border-radius:4px;background:#ffffff30}
+.steps i.on{background:#fff}
+
+/* about */
+.about{padding-block:clamp(100px,12vw,180px)}
+/* Keywords in the big headings carry the hero's magenta-to-amber sweep; split words each take it, so the scroll fade still dims them. */
+.hl,.hl .wd{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em;margin-bottom:-.12em;padding-right:.04em;margin-right:-.04em}
+.hl .rc{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb)) no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:.1em;margin-inline:-.1em} /* tight tracking pushes glyphs past their boxes; the padding gives the gradient room to paint them whole */
+.hl:has(.wd),.hl .wd:has(.rc){background:none}
+.big{font-weight:850;font-size:clamp(42px,6.4vw,96px);line-height:1.1;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
+.about .body{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(32px,6vw,96px);margin-top:clamp(48px,7vw,96px)}
+.about p{color:var(--text-2);max-width:44ch;font-size:18px}
+.about strong{color:#fff;font-weight:600}
+.who{list-style:none;border-top:1px solid var(--line)}
+.who li{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:20px;padding-block:24px;border-bottom:1px solid var(--line)}
+.who b{font-size:clamp(21px,2vw,27px);font-weight:700;line-height:1.2}
+.who span{color:var(--text-2)}
+.org{display:flex;gap:16px;align-items:flex-start;margin-top:36px;font-size:15.5px;color:var(--text-2)}
+.org svg{width:50px;height:28px;flex-shrink:0;margin-top:3px}
+
+/* the day: stacked cards */
+.day{padding-block:clamp(80px,10vw,140px) 0}
+.day-head{margin-bottom:clamp(40px,5vw,72px)}
+.day-head p{color:var(--text-2);max-width:48ch;margin-top:20px;font-size:18px}
+.cards{display:grid;gap:clamp(24px,3vw,40px);padding-bottom:clamp(80px,10vw,140px)}
+.card{position:sticky;top:calc(var(--bar) + 16px);min-height:min(64svh,600px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,80px);padding:clamp(28px,4vw,56px);border-radius:28px;
+  background:linear-gradient(160deg,#241272,#170a52 60%);border:1px solid #ffffff1f;transform-origin:50% 0;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:#0b0430;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
+.card{--tc:color-mix(in oklab,var(--c) 62%,#fff);grid-template-columns:1.1fr 1fr;grid-template-rows:auto 1fr;row-gap:clamp(28px,4vw,56px);background:radial-gradient(90% 70% at 100% 0%,color-mix(in oklab,var(--c) 26%,transparent),transparent 65%),linear-gradient(160deg,#241272,#170a52 60%)}
+.card .lead{align-self:start}
+.card .when{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:clamp(17px,1.5vw,21px);font-weight:600;color:var(--text-3)}
+.card .when time{color:var(--tc)}
+.card h3{font-size:clamp(34px,3.8vw,60px);font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:clamp(12px,1.4vw,18px)}
+.card .desc{color:var(--text-2);margin-top:16px;max-width:38ch;font-size:clamp(16px,1.25vw,18px)}
+.tools{margin-top:12px;font-size:15.5px;color:var(--text-3);max-width:40ch}
+/* the block's slots on one rail in the block's colour */
+.card .slots{list-style:none;align-self:start;display:grid;gap:clamp(18px,2vw,26px);padding-left:clamp(18px,2vw,28px);border-left:2px solid var(--c);margin-top:6px}
+.slots li{display:grid;grid-template-columns:5.6em 1fr;column-gap:16px}
+.slots time{color:var(--tc);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.slots b{display:block;font-weight:600;color:#fff}
+.slots span{color:var(--text-3);font-size:15px}
+.slots li.break b{color:var(--text-2)}
+/* where this block sits in the day, 8 to 6, drawn as one of the GDG mark's outlined pills */
+.ruler{grid-column:1/-1;align-self:end;position:relative;height:40px;display:flex;justify-content:space-between;align-items:flex-end;font-size:12.5px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.ruler::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;border-radius:2px;background:#ffffff1f}
+.ruler i{position:absolute;top:2px;height:16px;left:calc(var(--a) * 1%);width:calc((var(--b) - var(--a)) * 1%);min-width:16px;border-radius:999px;background:var(--c);border:2.5px solid #1e1e1e;box-shadow:0 6px 14px #0006;transform-origin:0 50%}
+.note{font-size:14px;color:var(--text-3);margin-top:16px}
+
+/* speakers: a pinned reel, one speaker at a time */
+.spk-head{text-align:center}
+.reel{position:relative;height:100svh;display:grid;place-items:center;padding:calc(var(--bar) + 24px) var(--pad) 40px}
+.reel-in{position:relative;width:min(1100px,100%);height:min(560px,100%)}
+.spk{position:absolute;inset:0;display:grid;text-align:left;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(28px,5vw,80px)}
+.spk .pic{position:relative;justify-self:center;height:min(520px,100%);aspect-ratio:5/8;border-radius:999px;overflow:hidden;border:3px solid #1e1e1e;box-shadow:0 30px 60px #0008;
+  background:radial-gradient(80% 60% at 30% 20%,color-mix(in oklab,var(--c) 80%,#fff),transparent 70%),linear-gradient(160deg,var(--c),color-mix(in oklab,var(--c) 40%,#170a52))}
+.spk .pic img{width:100%;height:100%;object-fit:cover}
+.spk .pic b{position:absolute;inset:0;display:grid;place-items:center;font-weight:850;font-size:clamp(64px,8vw,120px);letter-spacing:-.04em;color:#ffffffd9} /* initials until the photo arrives */
+.spk .name{display:block;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(44px,7.4vw,112px);line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #ffffff73;position:relative;width:max-content;max-width:100%}
+.spk .name .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(-30% -10% -30% -10%)}
+.spk .role{margin-top:18px;font-size:clamp(18px,1.7vw,22px);color:var(--text-2)}
+.spk .role b{color:#fff;font-weight:600}
+.spk .bio{margin-top:14px;max-width:40ch;color:var(--text-3);font-size:16px}
+.spk .session{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:10px 16px;border-radius:999px;background:color-mix(in oklab,var(--c) 22%,transparent);border:1px solid color-mix(in oklab,var(--c) 55%,transparent);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .3s}
+.spk .session:hover{background:color-mix(in oklab,var(--c) 38%,transparent)}
+.spk .session time{color:color-mix(in oklab,var(--c) 55%,#fff);font-variant-numeric:tabular-nums}
+.reel .steps{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);margin:0}
+html:not(.fx) .reel{height:auto;display:block}
+html:not(.fx) .reel-in{height:auto;display:grid;gap:80px}
+html:not(.fx) .spk{position:relative}
+html:not(.fx) .reel .steps{display:none}
+/* the committee */
+.crew{padding-block:clamp(80px,10vw,140px) 0}
+.crew-head p{color:var(--text-2);max-width:48ch;margin-top:20px;font-size:18px}
+.units{display:grid;gap:clamp(40px,5vw,64px);margin-top:clamp(40px,5vw,72px)}
+.unit h3{font-family:"Google Sans Code",ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.unit ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:28px 20px}
+.unit li{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:14px}
+.unit .av{width:56px;height:56px;border-radius:999px;overflow:hidden;border:2px solid #1e1e1e;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(160deg,var(--c),color-mix(in oklab,var(--c) 45%,#170a52));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.unit .av img{width:100%;height:100%;object-fit:cover}
+.unit li:hover .av{transform:scale(1.06) rotate(-4deg)}
+.unit b{display:block;font-weight:600;color:#fff;font-size:16px;line-height:1.3}
+.unit span{display:block;color:var(--text-3);font-size:14px}
+/* speakers */
+.speakers{padding-block:clamp(80px,10vw,160px);text-align:center}
+.spk-head p{color:var(--text-2);max-width:46ch;margin:28px auto 0;font-size:18px}
+.outline{position:relative;display:inline-block;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(52px,12vw,180px);line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #ffffff66}
+.outline .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(-30% -10% -30% -10%)} /* ink spills past the line box (the p's tail, the last s), so the clip reaches past it */
+
+/* good to know */
+.know{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(40px,6vw,80px) clamp(80px,10vw,140px);border-top:1px solid var(--line)}
+.know h3{font-size:clamp(20px,1.8vw,24px);font-weight:700;margin-bottom:10px}
+.know p{color:var(--text-2)}
+
+/* close */
+.close{position:relative;min-height:100svh;display:grid;align-content:center;padding-block:clamp(100px,12vw,180px);text-align:center}
+.regtitle{font-weight:850;font-size:clamp(64px,13vw,210px);line-height:.88;letter-spacing:-.04em;color:#fff}
+.close p{font-size:clamp(18px,1.6vw,21px);color:var(--text-2);max-width:40ch;margin:36px auto 0}
+.close .cta{justify-content:center}
+.soon{font-size:14.5px;color:var(--text-2);margin-top:16px}
+/* footer: a sign-off, not an afterthought */
+.foot{position:relative;margin-top:clamp(40px,6vw,80px);background:linear-gradient(180deg,#0d0633e6,#08031f);overflow:clip;container-type:inline-size}
+.foot::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--g-red) 0 25%,var(--g-blue) 0 50%,var(--g-yellow) 0 75%,var(--g-green) 0)}
+.foot-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr) auto;gap:clamp(28px,4vw,56px);padding-top:clamp(56px,7vw,96px)}
+.foot-brand p{margin-top:18px;color:var(--text-2);font-size:15.5px;max-width:30ch}
+.foot-event{display:flex;flex-direction:column;gap:4px;max-width:none}
+.foot-event b{color:var(--text);font-size:18px;font-weight:700;letter-spacing:-.01em}
+.foot-event span{font-size:14.5px;color:var(--text-3)}
+.foot-event b+span{margin-top:2px}
+.foot-event span+span{margin-top:-4px}
+.foot h3{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:8px;font-size:16px}
+.foot ul a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .4s cubic-bezier(.16,1,.3,1)}
+.foot ul a:hover{background-size:100% 1.5px}
+.foot ul span{color:var(--text-2)}
+.totop{display:grid;place-items:center;width:clamp(88px,9vw,120px);aspect-ratio:1;border-radius:50%;border:1.5px solid #ffffff60;text-decoration:none;font:600 14px var(--sans);text-align:center;line-height:1.2;transition:background .3s,color .3s,border-color .3s}
+.totop:hover{background:#fff;color:var(--ink);border-color:#fff}
+.totop svg{width:20px;height:20px;rotate:-90deg;margin:0 auto 4px;display:block}
+.foot-word{display:block;margin-block:clamp(48px,7vw,96px) 0;font-weight:850;font-size:9.5cqi;line-height:.8;letter-spacing:-.045em;white-space:nowrap;text-align:center;
+  background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.foot-word.split{background:none}
+.foot-word .ch{display:inline-block;background-image:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* gradient text paints only inside its box; tight letter-spacing lets glyphs overhang, so pad the box out and pull the layout back in */
+.word .w,.word .t{padding-right:.12em}
+.word .t{padding-left:.1em;padding-top:.15em;margin-top:-.15em} /* the gradient only paints inside the box: room for the i's dot above the tight line height */
+.word .w{padding-top:.08em;margin-top:-.08em;padding-left:.12em;margin-left:-.12em}
+.regtitle .rl-mask{padding:.22em .1em;margin:-.22em -.1em}
+.word .w .ch{padding-inline:.1em;margin-inline:-.1em}
+.loader .count{padding-inline:.1em}
+.foot-word .ch{padding-inline:.1em;margin-inline:-.1em}
+
+/* the chapter's official horizontal logo for dark backgrounds, used as supplied; negative margins trim its transparent canvas (visible area 1684x206 of 1920x390) */
+.brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0;--lh:30px}
+.brand .logo{display:block;height:calc(var(--lh) * 390 / 206);width:auto;margin:calc(var(--lh) * -94 / 206) calc(var(--lh) * -126 / 206) calc(var(--lh) * -90 / 206) calc(var(--lh) * -110 / 206)}
+@media (max-width:420px){.brand{--lh:25px}}
+
+/* responsive */
+@media (max-width:860px){
+  :root{--bar:64px}
+  .intro-grid,.about .body,.card{grid-template-columns:1fr}
+  .who li{grid-template-columns:1fr;gap:6px}
+  .know{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:1/-1}
+  .card{min-height:auto;border-radius:22px}
+  .card .slots{align-self:start}
+}
+@media (max-width:767px){
+  .spk{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:22px;align-content:center;text-align:center}
+  .spk .pic{height:100%;max-height:300px}
+  .spk .name{margin-inline:auto;font-size:clamp(40px,12vw,64px)}
+  .spk .role{margin-top:12px;font-size:17px}
+  .spk .bio{margin-inline:auto;font-size:15px}
+  .spk .session{margin-top:16px}
+  .reel-in{height:100%}
+  .reel{padding-bottom:64px}
+  .reel .steps{bottom:22px}
+  .hero{height:auto;min-height:100svh;padding-top:calc(var(--bar) + 56px)}
+  .word{font-size:clamp(60px,24cqi,140px)}
+  .word .t{margin-left:.35em}
+  .meta{flex-direction:column;align-items:flex-start}
+  .tagline{text-align:left}
+  .dateframe{font-size:clamp(14px,4.2vw,20px);padding:10px 14px}
+  .build{height:auto;min-height:100svh;padding-block:80px}
+  .slots li{grid-template-columns:1fr;row-gap:2px}
+  /* Phones: a tighter card, so a whole one fits on screen */
+  .cards{gap:40px}
+  .card{padding:24px 22px 20px;row-gap:22px}
+  .card .when{font-size:15.5px}
+  .card h3{font-size:30px;margin-top:8px}
+  .card .desc{font-size:15.5px;margin-top:10px;line-height:1.45}
+  .card .slots{gap:14px;padding-left:16px;margin-top:0}
+  .slots li{line-height:1.35}
+  .slots span{font-size:14px}
+}
+@media (max-width:420px){
+  .bar .btn{padding:10px 16px;font-size:14px}
+  .btn-lg{width:100%;justify-content:center;white-space:normal;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><linearGradient id="ptrb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fe9ff"/><stop offset=".55" stop-color="#4285f4"/><stop offset="1" stop-color="#2a5fd0"/></linearGradient><linearGradient id="ptrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ad0"/><stop offset=".55" stop-color="#e81fb0"/><stop offset="1" stop-color="#ffbe19"/></linearGradient></defs>
+  <symbol id="ptr" viewBox="0 0 24 24"><path d="M3 2l18 8-8 2.6L10 21z"/></symbol>
+  <symbol id="arr" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ast" viewBox="0 0 100 100"><g fill="currentColor"><rect x="40" y="5" width="20" height="90" rx="10"/><rect x="40" y="5" width="20" height="90" rx="10" transform="rotate(60 50 50)"/><rect x="40" y="5" width="20" height="90" rx="10" transform="rotate(120 50 50)"/></g></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBE19"/><stop offset="1" stop-color="#DD00FF"/></linearGradient></defs><path d="M12 0c.9 6.5 4.6 10.6 12 12-7.4 1.4-11.1 5.5-12 12-.9-6.5-4.6-10.6-12-12C7.4 10.6 11.1 6.5 12 0z" fill="url(#sg)"/></symbol>
+<symbol id="gdg" viewBox="183 161.5 234 129.5"><rect fill="#fd2b25" x="179" y="182.6" width="114.4" height="49.4" rx="24.7" ry="24.7" transform="translate(-76.6 176.8) rotate(-35.7)"/><path fill="#1e1e1e" d="M209.9,252.9c-1.4,0-2.9-.1-4.3-.4-7-1.1-13.1-5-17.3-10.7-4.1-5.8-5.8-12.8-4.6-19.8,1.1-7,5-13.1,10.7-17.3l52.8-37.9c5.8-4.1,12.8-5.8,19.8-4.6,7,1.1,13.1,5,17.3,10.7h0c4.1,5.8,5.8,12.8,4.6,19.8-1.1,7-5,13.1-10.7,17.3l-52.8,37.9c-4.6,3.3-9.9,5-15.4,5ZM262.6,165.5c-4.7,0-9.4,1.5-13.3,4.3l-52.8,37.9c-5,3.6-8.2,8.8-9.2,14.9-1,6,.4,12.1,4,17,3.6,5,8.8,8.2,14.9,9.2,6,1,12.1-.4,17-4l52.8-37.9c5-3.6,8.2-8.8,9.2-14.9,1-6-.4-12.1-4-17h0c-3.6-5-8.8-8.2-14.9-9.2-1.2-.2-2.5-.3-3.7-.3Z"/><rect fill="#1f86fb" x="211.5" y="188.1" width="49.4" height="114.4" rx="24.7" ry="24.7" transform="translate(-100.8 294) rotate(-54.3)"/><path fill="#1e1e1e" d="M262.6,290.8c-5.5,0-10.9-1.7-15.4-5l-52.8-37.9c-11.9-8.5-14.6-25.2-6.1-37.1h0c4.1-5.8,10.3-9.6,17.3-10.7,7-1.1,14,.5,19.8,4.6l52.8,37.9c11.9,8.5,14.6,25.2,6.1,37.1-4.1,5.8-10.3,9.6-17.3,10.7-1.5.2-2.9.4-4.3.4ZM209.9,203.5c-1.2,0-2.5.1-3.7.3-6,1-11.3,4.3-14.9,9.2h0c-3.6,5-5,11-4,17,1,6,4.3,11.3,9.2,14.9l52.8,37.9c5,3.6,11,5,17,4,6-1,11.3-4.3,14.9-9.2,3.6-5,5-11,4-17-1-6-4.3-11.3-9.2-14.9l-52.8-37.9c-3.9-2.8-8.5-4.3-13.3-4.3Z"/><rect fill="#ffa600" x="306.6" y="220.6" width="114.4" height="49.4" rx="24.7" ry="24.7" transform="translate(-74.8 258.4) rotate(-35.7)"/><path fill="#1e1e1e" d="M337.4,290.8c-8.3,0-16.4-3.8-21.6-11-8.5-11.9-5.8-28.5,6.1-37.1l52.8-37.9c5.8-4.1,12.8-5.8,19.8-4.6,7,1.1,13.1,5,17.3,10.7,8.5,11.9,5.8,28.5-6.1,37.1l-52.8,37.9c-4.7,3.4-10.1,5-15.5,5ZM390.1,203.5c-4.7,0-9.4,1.5-13.3,4.3l-52.8,37.9c-10.2,7.4-12.6,21.7-5.2,31.9,7.4,10.2,21.7,12.6,31.9,5.2l52.8-37.9c10.2-7.4,12.6-21.7,5.2-31.9-3.6-5-8.8-8.2-14.9-9.2-1.2-.2-2.5-.3-3.7-.3Z"/><rect fill="#00aa47" x="339.1" y="150.1" width="49.4" height="114.4" rx="24.7" ry="24.7" transform="translate(-16.9 381.7) rotate(-54.3)"/><path fill="#1e1e1e" d="M390.1,252.9c-5.5,0-10.9-1.7-15.4-5l-52.8-37.9c-11.9-8.5-14.6-25.2-6.1-37.1h0c8.5-11.9,25.2-14.6,37.1-6.1l52.8,37.9c11.9,8.5,14.6,25.2,6.1,37.1-4.1,5.8-10.3,9.6-17.3,10.7-1.5.2-2.9.4-4.3.4ZM318.8,175c-3.6,5-5,11-4,17,1,6,4.3,11.3,9.2,14.9l52.8,37.9c5,3.6,11,5,17,4,6-1,11.3-4.3,14.9-9.2,3.6-5,5-11,4-17-1-6-4.3-11.3-9.2-14.9l-52.8-37.9c-10.2-7.4-24.5-5-31.9,5.2h0Z"/></symbol>
+</svg>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="loader" aria-hidden="true"><span class="count">00</span><p>Women in Tech 2027 by GDGoC UPM</p><i class="bar-line"></i></div>
+<div class="cursor" aria-hidden="true"><div class="arrow"><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="top"><use href="#ptr"/></svg></div><span class="tag">you</span></div>
+<div class="bot" aria-hidden="true"><div class="flipper"><div class="arrow"><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="top"><use href="#ptr"/></svg></div></div><span class="tag">GDGoC UPM</span></div>
+<i class="progress" aria-hidden="true"></i>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Google Developer Group, Universiti Putra Malaysia, back to top">
+    <img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390">
+  </a>
+  <a class="btn js-register" href="#register">Register</a>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="mark">
+      <h1 class="word" id="hero-title" aria-label="Women in Tech"><span class="w">WOMEN</span><span class="t">in <span class="px">Tech</span></span></h1>
+      <div class="meta">
+        <p class="dateframe"><i></i><i></i><i></i><i></i><time datetime="2027-01-10">SUNDAY, 10 JANUARY 2027</time></p>
+        <p class="tagline"><span>Beyond boundaries:</span><span>women who build</span></p>
+      </div>
+    </div>
+    <p class="cue" aria-hidden="true">Scroll<i></i></p>
+  </section>
+
+  <section class="intro wrap" aria-label="Event details">
+    <div class="intro-grid">
+      <div>
+        <p class="lead js-wipe">A build day at UPM. Your team designs an app with AI tools, gives it a Firebase backend, and presents it by 6:00 PM.</p>
+        <div class="cta js-rise"><a class="btn btn-lg js-register mag" href="#register">Register to build <svg aria-hidden="true"><use href="#arr"/></svg></a><p>RM15 to register. Open to women of any background.</p></div>
+      </div>
+      <ul class="facts js-rise">
+        <li><span>Date</span><b>Sun, 10 Jan 2027</b></li>
+        <li><span>Time</span><b>8:00 AM to 6:00 PM</b></li>
+        <li><span>Venue</span><b>Faculty of Computer Science and Information Technology, UPM</b></li>
+        <li><span>Format</span><b>16 teams of 5</b></li>
+        <li><span>Level</span><b>Beginner-friendly</b></li>
+        <li class="live"><span>Starts in</span><b class="js-countdown">10 Jan 2027</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-row in"><span>Beyond boundaries <svg><use href="#spark"/></svg> Women who build <svg><use href="#spark"/></svg></span><span>Beyond boundaries <svg><use href="#spark"/></svg> Women who build <svg><use href="#spark"/></svg></span></div>
+    <div class="mq-row out"><span>Design <svg><use href="#spark"/></svg> Build <svg><use href="#spark"/></svg> Ship <svg><use href="#spark"/></svg></span><span>Design <svg><use href="#spark"/></svg> Build <svg><use href="#spark"/></svg> Ship <svg><use href="#spark"/></svg></span><span>Design <svg><use href="#spark"/></svg> Build <svg><use href="#spark"/></svg> Ship <svg><use href="#spark"/></svg></span></div>
+  </div>
+
+  <section class="build" id="build" aria-labelledby="build-title">
+    <div class="wrap">
+      <h2 id="build-title">By <span class="hl">6:00 PM</span> you leave with</h2>
+      <ol class="outcomes">
+        <li>A working app prototype<small>Designed with AI tools and built by your team of 5.</small></li>
+        <li>Building skills<small>UI/UX basics, building with AI tools, connecting a database and cloud services, and teamwork.</small></li>
+        <li>New contacts<small>Teammates, industry mentors and the GDGoC UPM community.</small></li>
+        <li>Something to take home<small>A tote bag, a sticker pack and an e-certificate.</small></li>
+      </ol>
+      <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="about wrap" id="about" aria-labelledby="about-title">
+    <h2 class="big js-fill" id="about-title">For women who have an idea and want to <span class="hl">build it.</span></h2>
+    <div class="body">
+      <div>
+        <p class="js-wipe">Many people have an idea for an app but not the skills or support to build it. At <strong>Women in Tech 2027</strong> you learn by building one, with women who work in tech beside you.</p>
+        <div class="org js-rise"><svg aria-hidden="true"><use href="#gdg"/></svg>
+          <p>Organised by <strong>Google Developer Group on Campus Universiti Putra Malaysia</strong>, the student tech community at UPM. Held with Kesatuan Mahasiswa and the Student Affairs Division (BHEP), UPM.</p></div>
+      </div>
+      <ul class="who">
+        <li class="js-wipe"><b>Any background</b><span>Women of any age or field of study who are curious about tech.</span></li>
+        <li class="js-wipe"><b>No coding needed</b><span>A workshop comes before each build session. If you already code, take your prototype further.</span></li>
+        <li class="js-wipe"><b>Help all day</b><span>Industry experts consult through both build sessions, and Stitch and Antigravity facilitators help every team.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="day" id="agenda" aria-labelledby="day-title">
+    <div class="wrap">
+      <div class="day-head">
+        <h2 class="big js-fill" id="day-title">From idea to <span class="hl">prototype</span> in one day.</h2>
+        <p class="js-wipe">Sunday, 10 January 2027 at the Faculty of Computer Science and Information Technology, UPM. Times may change.</p>
+      </div>
+      <div class="cards">
+        <article class="card" style="--c:var(--g-red);--a:0.00;--b:19.17">
+          <div class="lead"><p class="when"><time>8:00 AM</time> to <time>9:55 AM</time></p><h3>Meet your team</h3><p class="desc">Hear how women build careers in tech, then join one of 16 teams of 5. You don't need to bring a team.</p></div>
+          <ol class="slots">
+            <li><time>8:00 AM</time><div><b>Registration</b><span>Check in and get settled.</span></div></li>
+            <li><time>8:30 AM</time><div><b>Opening and briefing</b><span>What today is for and how it runs.</span></div></li>
+            <li><time>8:45 AM</time><div><b>Panel session and Q&amp;A</b><span>Industry experts and a woman entrepreneur.</span></div></li>
+            <li><time>9:45 AM</time><div><b>Team formation</b><span>16 teams of 5.</span></div></li>
+          </ol>
+          <div class="ruler" aria-hidden="true"><i></i><span>8:00 AM</span><span>6:00 PM</span></div>
+        </article>
+        <article class="card" style="--c:var(--g-blue);--a:19.17;--b:52.50">
+          <div class="lead"><p class="when"><time>9:55 AM</time> to <time>1:15 PM</time></p><h3>Design it with AI</h3><p class="desc">A hands-on workshop on AI design tools, then your team picks a problem and starts the prototype.</p><p class="tools">You'll use Google Stitch, AI Studio and Antigravity.</p></div>
+          <ol class="slots">
+            <li><time>9:55 AM</time><div><b>Prototype development workshop</b><span>Interfaces and a first working build.</span></div></li>
+            <li><time>10:45 AM</time><div><b>Problem exploration and building</b><span>Pick from our list or bring your own.</span></div></li>
+            <li class="break"><time>12:15 PM</time><div><b>Lunch and midday prayer</b><span>Lunch is provided, with an hour to eat and pray.</span></div></li>
+          </ol>
+          <div class="ruler" aria-hidden="true"><i></i><span>8:00 AM</span><span>6:00 PM</span></div>
+        </article>
+        <article class="card" style="--c:var(--g-yellow);--a:52.50;--b:90.00">
+          <div class="lead"><p class="when"><time>1:15 PM</time> to <time>5:00 PM</time></p><h3>Give it a backend</h3><p class="desc">Learn Firebase, then spend the afternoon connecting your app to a real database.</p><p class="tools">You'll use Firestore, Firebase Auth and Hosting.</p></div>
+          <ol class="slots">
+            <li><time>1:15 PM</time><div><b>Firebase workshop</b><span>Add a backend to your prototype.</span></div></li>
+            <li><time>1:55 PM</time><div><b>Building and Firebase integration</b><span>Two hours of building. Stuck? A sample project already on Firebase shows the way.</span></div></li>
+            <li><time>3:55 PM</time><div><b>Testing and final touches</b><span>Fix bugs and get ready to share.</span></div></li>
+          </ol>
+          <div class="ruler" aria-hidden="true"><i></i><span>8:00 AM</span><span>6:00 PM</span></div>
+        </article>
+        <article class="card" style="--c:var(--g-green);--a:90.00;--b:100.00">
+          <div class="lead"><p class="when"><time>5:00 PM</time> to <time>6:00 PM</time></p><h3>Share what you made</h3><p class="desc">Teams pair up to show their prototype as a demo, photos, a video or a link, and every team submits its project. With your OK, it joins our online showcase wall.</p></div>
+          <ol class="slots">
+            <li><time>5:00 PM</time><div><b>Project sharing and submission</b><span>Team A shows Team B, and the other way round.</span></div></li>
+            <li><time>5:30 PM</time><div><b>Closing and group photo</b><span>The day ends at 6:00 PM.</span></div></li>
+          </ol>
+          <div class="ruler" aria-hidden="true"><i></i><span>8:00 AM</span><span>6:00 PM</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="speakers" id="speakers" aria-labelledby="speakers-title">
+    <div class="spk-head wrap">
+      <h2 id="speakers-title"><span class="outline js-outline">Speakers<span class="fill" aria-hidden="true">Speakers</span></span></h2>
+      <p class="js-wipe">Women who build in industry, on the panel and leading the workshops.</p>
+    </div>
+    <div class="reel">
+      <div class="reel-in">
+        <article class="spk" style="--c:var(--g-red)">
+          <div class="pic"><b aria-hidden="true">SO</b></div>
+          <div class="txt"><h3 class="name">Speaker One<span class="fill" aria-hidden="true">Speaker One</span></h3><p class="role"><b>Panellist</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><a class="session" href="#agenda"><time>8:45 AM</time>Panel session</a></div>
+        </article>
+        <article class="spk" style="--c:var(--g-red)">
+          <div class="pic"><b aria-hidden="true">ST</b></div>
+          <div class="txt"><h3 class="name">Speaker Two<span class="fill" aria-hidden="true">Speaker Two</span></h3><p class="role"><b>Panellist</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><a class="session" href="#agenda"><time>8:45 AM</time>Panel session</a></div>
+        </article>
+        <article class="spk" style="--c:var(--g-blue)">
+          <div class="pic"><b aria-hidden="true">SR</b></div>
+          <div class="txt"><h3 class="name">Speaker Three<span class="fill" aria-hidden="true">Speaker Three</span></h3><p class="role"><b>Workshop lead</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><a class="session" href="#agenda"><time>9:55 AM</time>Prototype workshop</a></div>
+        </article>
+        <article class="spk" style="--c:var(--g-yellow)">
+          <div class="pic"><b aria-hidden="true">SF</b></div>
+          <div class="txt"><h3 class="name">Speaker Four<span class="fill" aria-hidden="true">Speaker Four</span></h3><p class="role"><b>Workshop lead</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><a class="session" href="#agenda"><time>1:15 PM</time>Firebase workshop</a></div>
+        </article>
+      </div>
+      <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="faq" aria-labelledby="know-title">
+    <h2 class="sr" id="know-title">Good to know</h2>
+    <div class="know">
+      <div class="js-rise"><h3>What to bring</h3><p>Your laptop, its charger and an open mind. We bring the rest, lunch included.</p></div>
+      <div class="js-rise"><h3>Getting there</h3><p>Faculty of Computer Science and Information Technology, UPM. <a href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">Get directions</a></p></div>
+      <div class="js-rise"><h3>Questions</h3><p><a href="#contact" data-m="moc.liamg@mpucogdg">Email us</a> or message <a href="https://www.instagram.com/gdg.upm/">@gdg.upm</a> on Instagram.</p></div>
+    </div>
+  </section>
+
+  <section class="crew wrap" id="team" aria-labelledby="crew-title">
+    <div class="crew-head">
+      <h2 class="big js-fill" id="crew-title">The team behind <span class="hl">the day.</span></h2>
+      <p class="js-wipe">Students of GDGoC UPM, planning every hour of it.</p>
+    </div>
+    <div class="units">
+      <div class="unit js-rise" style="--c:var(--g-blue)"><h3>Leads</h3><ul>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Project director</span></div></li>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Deputy director</span></div></li>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Secretary</span></div></li>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Treasurer</span></div></li>
+      </ul></div>
+      <div class="unit js-rise" style="--c:var(--g-red)"><h3>Programme</h3><ul>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Programme lead</span></div></li>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Workshop coordinator</span></div></li>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Speaker liaison</span></div></li>
+      </ul></div>
+      <div class="unit js-rise" style="--c:var(--g-green)"><h3>Technical</h3><ul>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Tech lead</span></div></li>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Facilitator</span></div></li>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Facilitator</span></div></li>
+      </ul></div>
+      <div class="unit js-rise" style="--c:var(--mag)"><h3>Creative and media</h3><ul>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Design lead</span></div></li>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Designer</span></div></li>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Photographer</span></div></li>
+      </ul></div>
+      <div class="unit js-rise" style="--c:var(--g-yellow)"><h3>Logistics and PR</h3><ul>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Logistics lead</span></div></li>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Public relations</span></div></li>
+        <li><span class="av" aria-hidden="true">CM</span><div><b>Committee Member</b><span>Sponsorship</span></div></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="close wrap" id="register" aria-labelledby="reg-title">
+    <h2 class="regtitle" id="reg-title">Come <span class="hl">build</span><br>with us.</h2>
+    <p>80 places. Registration closes when they fill. Starts in <b class="js-countdown" style="color:var(--cy);font-weight:600">10 Jan 2027</b>.</p>
+    <div class="cta">
+      <a class="btn btn-lg js-register js-register-final mag" href="#register">Register for Women in Tech 2027 <svg aria-hidden="true"><use href="#arr"/></svg></a>
+    </div>
+    <p class="soon js-soon" hidden>The registration link opens soon. Follow @gdg.upm for the announcement.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="#top" aria-label="Google Developer Group, Universiti Putra Malaysia, back to top"><img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390"></a>
+      <p class="foot-event"><b>Women in Tech 2027</b><span>Beyond Boundaries:</span><span>Women Who Build</span></p>
+    </div>
+    <div>
+      <h3>The day</h3>
+      <ul><li><span>Sun, 10 Jan 2027</span></li><li><span>8:00 AM to 6:00 PM</span></li><li><a href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">Faculty of Computer Science and Information Technology, UPM</a></li></ul>
+    </div>
+    <div>
+      <h3>On this page</h3>
+      <ul><li><a href="#build">What you leave with</a></li><li><a href="#agenda">Schedule</a></li><li><a href="#faq">Good to know</a></li><li><a href="#register">Register</a></li></ul>
+    </div>
+    <div>
+      <h3>Follow</h3>
+      <ul><li><a href="https://www.instagram.com/gdg.upm/">Instagram</a></li><li><a href="https://www.linkedin.com/company/gdgoc-upm/">LinkedIn</a></li><li><a href="#contact" data-m="moc.liamg@mpucogdg">Email</a></li></ul>
+    </div>
+    <a class="totop mag" href="#top"><span><svg aria-hidden="true"><use href="#arr"/></svg>Back<br>to top</span></a>
+  </div>
+  <p class="foot-word" aria-hidden="true">WOMEN WHO BUILD</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+// Swap in the real form URL here when registration opens; until then the final button shows a note.
+const REGISTER_URL = "";
+
+if (REGISTER_URL) {
+  document.querySelectorAll(".js-register").forEach(a => { a.href = REGISTER_URL; a.target = "_blank"; a.rel = "noopener"; });
+} else {
+  document.querySelector(".js-register-final").addEventListener("click", e => { e.preventDefault(); document.querySelector(".js-soon").hidden = false; });
+}
+
+// Countdown to 8:00 AM Malaysia time on the day.
+const start = new Date("2027-01-10T08:00:00+08:00");
+const days = Math.ceil((start - Date.now()) / 864e5);
+const label = days > 1 ? days + " days" : days === 1 ? "Tomorrow" : Date.now() < start.getTime() + 10 * 36e5 ? "Today" : "Thanks for building";
+document.querySelectorAll(".js-countdown").forEach(el => el.textContent = label);
+
+const bar = document.querySelector(".bar");
+const solid = () => bar.classList.toggle("is-solid", scrollY > innerHeight * 0.6);
+addEventListener("scroll", solid, { passive: true }); solid();
+
+const root = document.documentElement;
+const motion = root.classList.contains("fx") && window.gsap && window.ScrollTrigger && window.Lenis;
+if (!motion) root.classList.add("loaded");
+else boot();
+
+async function boot() {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  const loader = document.querySelector(".loader"), count = loader.querySelector(".count");
+  const shown = { p: 0 };
+  const tick = gsap.to(shown, { p: 90, duration: 0.55, ease: "power2.out", onUpdate: paint });
+  function paint() { count.textContent = String(Math.round(shown.p)).padStart(2, "0"); loader.style.setProperty("--p", shown.p / 100); }
+
+  await document.fonts.ready;
+  // Timers, not tween completion, gate the reveal: a backgrounded tab throttles animation frames and must not stall the page.
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  await Promise.race([tick, sleep(600)]);
+  gsap.to(shown, { p: 100, duration: 0.25, ease: "power1.in", onUpdate: paint });
+  await sleep(280);
+  root.classList.add("loaded");
+  await initMotion();
+  // The 3D scene starts only once the hero is on its way, so building it never holds up the first screen; the pills fly in when it is ready.
+  // On touch screens it waits for the first touch or scroll, so a phone spends nothing on WebGL until the visitor moves.
+  const startScene = () => initScene().then(sc => { root.classList.add("gl-on"); choreograph3D(sc); }).catch(err => console.warn("3D scene off:", err));
+  if (matchMedia("(pointer: coarse)").matches) {
+    const go = () => { ["touchstart", "scroll", "pointerdown", "keydown"].forEach(e => removeEventListener(e, go)); startScene(); };
+    ["touchstart", "scroll", "pointerdown", "keydown"].forEach(e => addEventListener(e, go, { passive: true }));
+  } else startScene();
+}
+
+// ---------- WebGL: a live poster-glow background plus the four GDG pills in 3D ----------
+async function initScene() {
+  // Built in small steps with a pause between each, so a phone never stalls on one long task.
+  const slice = () => new Promise(r => setTimeout(r, 0));
+  const THREE = await import("three");
+  await slice();
+  const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+  const canvas = document.getElementById("gl");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+  // No GPU (software WebGL such as SwiftShader or llvmpipe): every frame would be drawn on the main thread, so keep the CSS background instead.
+  const gl = renderer.getContext(), dbg = gl.getExtension("WEBGL_debug_renderer_info");
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "")) { renderer.dispose(); renderer.forceContextLoss(); throw new Error("software WebGL"); }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 768 ? 1.25 : 1.5));
+  renderer.autoClear = false;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  // Background: a slow liquid gradient with the poster's under-glow, a cursor light and fine grain.
+  const bgScene = new THREE.Scene(), bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const U = {
+    uTime: { value: 0 }, uRes: { value: new THREE.Vector2() }, uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+    uA: { value: new THREE.Color("#120842") }, uB: { value: new THREE.Color("#2a1280") }, uC: { value: new THREE.Color("#8f2be0") }, uGlow: { value: 1 }
+  };
+  bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: U, depthWrite: false, depthTest: false,
+    vertexShader: "void main(){gl_Position=vec4(position.xy,0.,1.);}",
+    fragmentShader: `
+      precision highp float;
+      uniform float uTime,uGlow; uniform vec2 uRes,uMouse; uniform vec3 uA,uB,uC;
+      vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;} vec2 mod289(vec2 x){return x-floor(x*(1./289.))*289.;}
+      vec3 permute(vec3 x){return mod289(((x*34.)+1.)*x);}
+      float snoise(vec2 v){const vec4 C=vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);
+        vec2 i=floor(v+dot(v,C.yy)); vec2 x0=v-i+dot(i,C.xx); vec2 i1=(x0.x>x0.y)?vec2(1.,0.):vec2(0.,1.);
+        vec4 x12=x0.xyxy+C.xxzz; x12.xy-=i1; i=mod289(i);
+        vec3 p=permute(permute(i.y+vec3(0.,i1.y,1.))+i.x+vec3(0.,i1.x,1.));
+        vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.); m=m*m; m=m*m;
+        vec3 x=2.*fract(p*C.www)-1.; vec3 h=abs(x)-.5; vec3 ox=floor(x+.5); vec3 a0=x-ox;
+        m*=1.79284291400159-.85373472095314*(a0*a0+h*h);
+        vec3 g; g.x=a0.x*x0.x+h.x*x0.y; g.yz=a0.yz*x12.xz+h.yz*x12.yw; return 130.*dot(m,g);}
+      float fbm(vec2 p){float f=0.,a=.5; for(int i=0;i<4;i++){f+=a*snoise(p); p*=2.02; a*=.5;} return f;}
+      void main(){
+        vec2 uv=gl_FragCoord.xy/uRes; float asp=uRes.x/uRes.y; vec2 p=vec2(uv.x*asp,uv.y);
+        float t=uTime*.04;
+        vec2 q=vec2(fbm(p*1.2+t),fbm(p*1.2-t+3.1));
+        float n=fbm(p*1.5+q*1.6+vec2(t*.6,-t));
+        vec3 col=mix(uA,uB,smoothstep(-.35,.65,n));
+        float g=smoothstep(1.05,0.,length((uv-vec2(.56,-.12))*vec2(1.1,1.7)));
+        col=mix(col,uC,g*.85*uGlow);
+        col+=uC*smoothstep(.55,0.,distance(p,vec2(uMouse.x*asp,uMouse.y)))*.22;
+        gl_FragColor=vec4(col,1.);
+      }`
+  })));
+
+  // The glow is soft, so it renders at quarter size and is stretched up with fine grain added at full size.
+  const bgTarget = new THREE.WebGLRenderTarget(1, 1);
+  const blitScene = new THREE.Scene();
+  blitScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: { tMap: { value: bgTarget.texture }, uTime: U.uTime }, depthWrite: false, depthTest: false,
+    vertexShader: "varying vec2 vUv; void main(){vUv=uv; gl_Position=vec4(position.xy,0.,1.);}",
+    fragmentShader: "uniform sampler2D tMap; uniform float uTime; varying vec2 vUv; void main(){vec3 c=texture2D(tMap,vUv).rgb; c+=(fract(sin(dot(gl_FragCoord.xy+uTime,vec2(12.9898,78.233)))*43758.5453)-.5)*.035; gl_FragColor=vec4(c,1.);}"
+  })));
+
+  await slice();
+  // Pills: the GDG mark's four capsules, glossy, in Google's colours.
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+  await slice();
+  const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100); cam.position.z = 9;
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xdd00ff, 1.2); rim.position.set(-5, -2, -3); scene.add(rim);
+
+  const group = new THREE.Group(); scene.add(group);
+  const geo = new THREE.CapsuleGeometry(0.33, 0.96, 12, 32);
+  const A = 35.7 * Math.PI / 180;
+  // Assembled positions measured from the official mark (units: mark width / 3.46).
+  const specs = [
+    { color: "#fd2b25", mark: [-0.944, 0.284, 0.0], angle: A },
+    { color: "#1f86fb", mark: [-0.944, -0.284, 0.06], angle: -A },
+    { color: "#ffa600", mark: [0.944, -0.284, 0.0], angle: A },
+    { color: "#00aa47", mark: [0.944, 0.284, 0.06], angle: -A },
+  ];
+  const pills = specs.map((s, i) => {
+    const holder = new THREE.Group(), mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: s.color, roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12 }));
+    holder.add(mesh); group.add(holder);
+    return { holder, mesh, s, seed: i * 1.7 + 0.4 };
+  });
+
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener("pointermove", e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; U.uMouse.value.set(e.clientX / innerWidth, 1 - e.clientY / innerHeight); }, { passive: true });
+
+  const state = { float: 1, spin: 0 };
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    const bw = Math.ceil(w / 4), bh = Math.ceil(h / 4);
+    bgTarget.setSize(bw, bh); U.uRes.value.set(bw, bh);
+  }
+  addEventListener("resize", resize); resize();
+
+  // Compile every shader off the main thread where the browser allows it, rather than stalling the first frame.
+  await renderer.compileAsync(scene, cam); await slice();
+  await renderer.compileAsync(bgScene, bgCam); await renderer.compileAsync(blitScene, bgCam); await slice();
+  const clock = new THREE.Clock();
+  let running = true;
+  document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) loop(); });
+  function loop() {
+    if (!running) return;
+    requestAnimationFrame(loop);
+    const t = clock.getElapsedTime();
+    U.uTime.value = t;
+    mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
+    group.rotation.y = mouse.x * 0.12 + state.spin; group.rotation.x = mouse.y * 0.08; // small, so corner pills never swing off screen
+    pills.forEach(p => {
+      p.mesh.position.y = Math.sin(t * 0.9 + p.seed) * 0.18 * state.float;
+      p.mesh.rotation.x = Math.sin(t * 0.5 + p.seed) * 0.5 * state.float;
+      p.mesh.rotation.y = t * 0.4 * state.float + p.seed * state.float;
+    });
+    renderer.setRenderTarget(bgTarget); renderer.render(bgScene, bgCam);
+    renderer.setRenderTarget(null); renderer.clear(); renderer.render(blitScene, bgCam); renderer.clearDepth(); renderer.render(scene, cam);
+  }
+  loop();
+  return { THREE, U, pills, group, state, cam };
+}
+
+// ---------- Scroll choreography ----------
+async function initMotion() {
+  // Set up in a few slices with a pause between, so no single task blocks a phone for long; the hero goes first.
+  const slice = () => new Promise(r => setTimeout(r, 0));
+  const ease = "expo.out";
+  // Smoothing for wheels and trackpads only: touch keeps the phone's own flick physics, which Lenis's touch inertia overshoots.
+  const lenis = new Lenis({ lerp: 0.08 });
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.on("scroll", ({ scroll, direction }) => bar.classList.toggle("is-hidden", direction === 1 && scroll > innerHeight));
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    const id = a.getAttribute("href");
+    if (id.length < 2 || a.classList.contains("js-register-final")) return;
+    e.preventDefault();
+    lenis.scrollTo(id === "#top" ? 0 : id, { duration: 1.6 });
+  }));
+  gsap.to(".progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
+
+  // Hero entrance after the loader wipes away.
+  const word = document.querySelector(".word"), w = word.querySelector(".w"), t = word.querySelector(".t");
+  const chars = SplitText.create(w, { type: "chars", charsClass: "ch", aria: "hidden" }).chars;
+  const ww = w.offsetWidth; w.classList.add("split");
+  chars.forEach(c => { c.style.backgroundSize = ww + "px 100%"; c.style.backgroundPosition = -c.offsetLeft + "px 0"; });
+  gsap.timeline({ defaults: { ease }, delay: 0.3 })
+    .from(chars, { yPercent: 115, rotate: 10, duration: 1, stagger: 0.05, clearProps: "transform" })
+    .from(t, { xPercent: -8, autoAlpha: 0, duration: 0.9 }, 0.25)
+    .call(() => t.classList.add("flick"), null, 0.55).call(() => t.classList.remove("flick"), null, 0.62)
+    .call(() => t.classList.add("flick"), null, 0.68).call(() => t.classList.remove("flick"), null, 0.74)
+    .from(".dateframe", { clipPath: "inset(0 100% 0 0)", duration: 0.8 }, 0.45)
+    .from(".tagline span", { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.5)
+    .from(".cue", { yPercent: 40, clipPath: "inset(0 0 100% 0)", duration: 0.8 }, 0.8);
+  await slice();
+  // Leaving the hero: the wordmark sinks back and blurs as the page moves on.
+  gsap.to(".mark", { yPercent: 18, scale: 0.92, filter: "blur(6px)", autoAlpha: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
+  // Marquee: always drifting, sped up and skewed by scroll speed, following scroll direction.
+  const rows = gsap.utils.toArray(".mq-row");
+  const loops = rows.map((r, i) => gsap.fromTo(r, { xPercent: i ? -50 : 0 }, { xPercent: i ? 0 : -50, duration: 30, ease: "none", repeat: -1 }));
+  const skew = gsap.quickTo(rows, "skewX", { duration: 0.5, ease: "power3" });
+  ScrollTrigger.create({ trigger: ".marquee", start: "top bottom", end: "bottom top", onUpdate: self => {
+    const v = self.getVelocity(), dir = self.direction;
+    loops.forEach(l => gsap.fromTo(l, { timeScale: dir * (1 + Math.min(Math.abs(v) / 250, 8)) }, { timeScale: dir, duration: 1.2, ease: "power2.out", overwrite: true }));
+    skew(gsap.utils.clamp(-14, 14, v / -180));
+  } });
+
+  await slice();
+  // The build: pinned while the outcomes play in turn and the pills click together into the GDG mark.
+  const outs = gsap.utils.toArray(".outcomes li"), dots = gsap.utils.toArray(".steps i");
+  gsap.set(outs.slice(1), { autoAlpha: 0, y: 40 });
+  const buildTl = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top top", end: "+=290%", pin: true, scrub: 1,
+    onUpdate: self => { const i = Math.min(outs.length - 1, Math.floor(self.progress * outs.length)); dots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
+  outs.forEach((o, i) => {
+    if (i === 0) return;
+    buildTl.to(outs[i - 1], { autoAlpha: 0, y: -40, duration: 0.4 }, i - 0.2).to(o, { autoAlpha: 1, y: 0, duration: 0.4 }, i);
+  });
+  buildTl.to({}, { duration: 0.6 });
+
+  await slice();
+  // Running text wipes up from behind a clip, keeping the browser's own line breaks.
+  gsap.utils.toArray(".js-wipe").forEach(el => gsap.from(el, { yPercent: 30, clipPath: "inset(0 0 100% 0)", autoAlpha: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
+  gsap.utils.toArray(".js-rise").forEach(el => gsap.from(el, { y: 48, autoAlpha: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
+  await slice();
+  // Big headings fill in word by word.
+  gsap.utils.toArray(".js-fill").forEach(h => {
+    const words = SplitText.create(h, { type: "words", wordsClass: "wd" }).words;
+    // A keyword of several words shares one sweep: each word shows its slice of it.
+    h.querySelectorAll(".hl").forEach(hl => {
+      const box = hl.getBoundingClientRect();
+      hl.querySelectorAll(".wd").forEach(w => { w.style.backgroundSize = box.width + "px 100%"; w.style.backgroundPosition = (box.left - w.getBoundingClientRect().left) + "px 0"; w.style.backgroundRepeat = "no-repeat"; });
+    });
+    // immediateRender off: headings stay full strength until they scroll in, and the dim start state begins at the screen's bottom edge, where nobody reads yet.
+    gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: "none", immediateRender: false, scrollTrigger: { trigger: h, start: "top bottom", end: "bottom 45%", scrub: true } });
+  });
+
+  await slice();
+  // The day: each card stacks over the last, which sinks back and dims.
+  const cards = gsap.utils.toArray(".card");
+  // Each card pins at the CSS top (under the nav), or higher if it is too tall to show whole there, so its bottom edge always comes into view
+  // before the next card covers it. A sticky card lets go when the deck's end reaches the bottom of its margin box, so each card's bottom
+  // margin evens those out (the next card is pulled up by the same amount, keeping the spacing as designed): every card lets go at the same
+  // moment, right as the last one lands, and the stack leaves as one.
+  const fitDeck = () => {
+    cards.forEach(c => { c.style.top = c.style.marginTop = c.style.marginBottom = ""; });
+    const pin = parseFloat(getComputedStyle(cards[0]).top);
+    // Safari's toolbar collapses while you scroll down through the deck, so fit cards to that taller screen (100lvh), not innerHeight.
+    const probe = document.body.appendChild(Object.assign(document.createElement("div"), { style: "position:fixed;top:0;height:100lvh;visibility:hidden;pointer-events:none" }));
+    const screenH = probe.offsetHeight || innerHeight; probe.remove();
+    const tops = cards.map(c => Math.min(pin, screenH - c.offsetHeight - 16));
+    const release = Math.max(...cards.map((c, i) => tops[i] + c.offsetHeight));
+    cards.forEach((c, i) => {
+      c.style.top = tops[i] + "px";
+      const extra = release - tops[i] - c.offsetHeight;
+      c.style.marginBottom = extra + "px";
+      if (cards[i + 1]) cards[i + 1].style.marginTop = -extra + "px";
+    });
+  };
+  fitDeck(); ScrollTrigger.addEventListener("refreshInit", fitDeck);
+  // Every card that lands sends each card beneath it one step back: smaller, dimmer and a little higher, so the pile reads as a deck.
+  // depth = how many cards now sit on top, counting the one arriving as a fraction; leaving adds one more step to the whole pile as it
+  // scrolls away. Any part of a card that would show below a card in front of it is trimmed off.
+  const STEP_SCALE = 0.06, STEP_RISE = 10;
+  const stack = () => {
+    const vh = innerHeight, n = cards.length;
+    const pinOf = c => parseFloat(c.style.top) || 0, layoutTop = c => c.getBoundingClientRect().top - gsap.getProperty(c, "y");
+    const arrived = cards.map(c => gsap.utils.clamp(0, 1, (vh - layoutTop(c)) / (vh - pinOf(c))));
+    const leaving = gsap.utils.clamp(0, 1, (pinOf(cards[n - 1]) - layoutTop(cards[n - 1])) / (vh * 0.6));
+    let floor = Infinity; // the highest visible bottom among the cards in front so far
+    for (let i = n - 1; i >= 0; i--) {
+      const c = cards[i], h = c.offsetHeight;
+      const depth = arrived.slice(i + 1).reduce((a, b) => a + b, 0) + leaving, scale = 1 - STEP_SCALE * depth, rise = STEP_RISE * depth;
+      const top = layoutTop(c) - rise, cut = Math.max(0, (top + scale * h - (floor - 2)) / scale);
+      gsap.set(c, { scale, y: -rise, "--dim": Math.min(0.7, 0.45 * depth), clipPath: `inset(0px 0px ${Math.min(h, cut)}px 0px round ${getComputedStyle(c).borderTopLeftRadius})` });
+      floor = Math.min(floor, top + scale * (h - cut));
+    }
+  };
+  ScrollTrigger.create({ trigger: ".cards", start: "top bottom", end: "bottom top", onUpdate: stack, onRefresh: stack });
+  cards.forEach((c, i) => {
+    gsap.from(c.querySelectorAll(".slots li"), { x: 40, autoAlpha: 0, duration: 1, stagger: 0.07, ease, scrollTrigger: { trigger: c, start: "top 70%" } });
+    gsap.from(c.querySelector(".ruler i"), { scaleX: 0, duration: 1.3, ease: "power3.inOut", scrollTrigger: { trigger: c, start: "top 75%" } });
+    gsap.from(c.querySelector(".when"), { yPercent: 60, autoAlpha: 0, duration: 1.2, ease, scrollTrigger: { trigger: c, start: "top 75%" } });
+  });
+
+  await slice();
+  // "Speakers soon": the words slide together and fill white.
+  gsap.utils.toArray(".js-outline").forEach((o, i) => {
+    gsap.fromTo(o, { x: () => (i ? 1 : -1) * innerWidth * 0.18 }, { x: 0, ease: "none", scrollTrigger: { trigger: o, start: "top bottom", end: "top 35%", scrub: 1, invalidateOnRefresh: true } });
+    gsap.fromTo(o.querySelector(".fill"), { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: o, start: "top 75%", end: "top 30%", scrub: true } });
+  });
+
+  await slice();
+  // Speaker reel: pinned, one speaker at a time; the portrait opens like a pill and the name fills in.
+  const spks = gsap.utils.toArray(".spk"), sdots = gsap.utils.toArray(".reel .steps i");
+  gsap.set(spks.slice(1), { autoAlpha: 0 });
+  const reelTl = gsap.timeline({ scrollTrigger: { trigger: ".reel", start: "top top", end: () => "+=" + spks.length * 90 + "%", pin: true, scrub: 1, invalidateOnRefresh: true,
+    onUpdate: self => { const i = Math.min(spks.length - 1, Math.floor(self.progress * spks.length)); sdots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
+  spks.forEach((s, i) => {
+    const pic = s.querySelector(".pic"), fill = s.querySelector(".name .fill"), rest = s.querySelectorAll(".role,.bio,.session");
+    if (i) reelTl.to(spks[i - 1], { autoAlpha: 0, y: -50, duration: 0.3 }, i - 0.35).set(s, { autoAlpha: 1 }, i - 0.05);
+    reelTl.fromTo(pic, { clipPath: "inset(100% 0% 0% 0% round 999px)", scale: 1.08 }, { clipPath: "inset(0% 0% 0% 0% round 999px)", scale: 1, duration: 0.45, ease: "power2.out" }, i ? i - 0.05 : 0)
+      .fromTo(fill, { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", duration: 0.4, ease: "none" }, (i ? i : 0) + 0.1)
+      .from(rest, { y: 24, autoAlpha: 0, stagger: 0.06, duration: 0.3 }, (i ? i : 0) + 0.15);
+  });
+  reelTl.to({}, { duration: 0.5 });
+  // Committee: members rise in, unit by unit.
+  gsap.utils.toArray(".unit").forEach(u => gsap.from(u.querySelectorAll("li"), { y: 30, autoAlpha: 0, stagger: 0.05, duration: 0.9, ease, scrollTrigger: { trigger: u, start: "top 85%" } }));
+
+  await slice();
+  // The close: letters rise with the scroll.
+  const rt = SplitText.create(".regtitle", { type: "words,chars,lines", mask: "lines", linesClass: "rl", charsClass: "rc" });
+  // Each rising letter of a keyword carries its own slice of the one sweep, so the word still reads as one gradient.
+  document.querySelectorAll(".regtitle .hl").forEach(hl => {
+    const box = hl.getBoundingClientRect();
+    hl.querySelectorAll(".rc").forEach(c => { c.style.backgroundSize = box.width + "px 100%"; c.style.backgroundPosition = (box.left - c.getBoundingClientRect().left) + "px 0"; });
+  });
+  gsap.from(rt.chars, { yPercent: 115, rotate: 10, stagger: 0.03, ease: "none", scrollTrigger: { trigger: ".regtitle", start: "top 92%", end: "top 40%", scrub: 1 } });
+
+  await slice();
+  // Footer: the sign-off letters rise one by one and the columns follow.
+  const fwEl = document.querySelector(".foot-word"), fw = SplitText.create(fwEl, { type: "chars", charsClass: "ch" }).chars;
+  // Each letter carries its slice of the one gradient, so the word still reads as one sweep.
+  const fwW = fwEl.scrollWidth; fwEl.classList.add("split");
+  fw.forEach(c => { c.style.backgroundSize = fwW + "px 100%"; c.style.backgroundPosition = -c.offsetLeft + "px 0"; });
+  gsap.from(fw, { yPercent: 100, autoAlpha: 0, stagger: 0.035, ease: "none", scrollTrigger: { trigger: ".foot-word", start: "top bottom", end: "bottom bottom", scrub: 1 } });
+  gsap.from(".foot-top > *", { y: 40, autoAlpha: 0, duration: 1.2, stagger: 0.08, ease, scrollTrigger: { trigger: ".foot", start: "top 85%" } });
+
+  await slice();
+  // The GDGoC UPM cursor: as each section arrives it glides over and points at one thing there. It keeps to the left side of the screen, pointing rightwards at each target from its left.
+  {
+    const bot = document.querySelector(".bot"), barrow = bot.querySelector(".arrow");
+    const brx = gsap.quickTo(barrow, "rotationX", { duration: 0.6, ease: "power3" }), bry = gsap.quickTo(barrow, "rotationY", { duration: 0.6, ease: "power3" });
+    const q = sel => document.querySelector(sel);
+    const stops = [
+      [".hero", q(".dateframe")], [".intro", q(".intro .btn")], [".build", q(".steps")], [".about", q(".about .org svg")],
+      ...gsap.utils.toArray(".card").map(c => [c, c.querySelector(".when")]),
+      [".speakers", q(".spk-head p")], ["#faq", q(".know h3")], [".close", q(".close .btn")], [".foot", q(".foot-brand .brand")]
+    ];
+    const flipper = bot.querySelector(".flipper"), btag = bot.querySelector(".tag");
+    // The cursor's footprint around its tip, unflipped and flipped, measured once at rest.
+    const measure = flip => {
+      bot.classList.toggle("flip", flip); flipper.style.transition = "none"; gsap.set(bot, { x: 0, y: 0 });
+      const rs = [barrow.getBoundingClientRect(), btag.getBoundingClientRect()];
+      flipper.style.transition = "";
+      return { l: Math.min(...rs.map(r => r.left)) - 6, t: Math.min(...rs.map(r => r.top)) - 6, r: Math.max(...rs.map(r => r.right)) + 6, b: Math.max(...rs.map(r => r.bottom)) + 6 };
+    };
+    let foot = null; // measured on first use: the cursor is not laid out on a phone-width load
+    // Every line of visible text near the target, in page coordinates.
+    const textNear = (r, pad, root) => {
+      const out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+        n.data.trim() && !n.parentElement.closest(".bot,.cursor,.loader,[hidden]") ? 1 : 2 });
+      const range = document.createRange();
+      for (let n; (n = w.nextNode());) {
+        const pr = n.parentElement.getBoundingClientRect();
+        if (pr.bottom < r.top - pad || pr.top > r.bottom + pad || pr.right < r.left - pad || pr.left > r.right + pad) continue;
+        if (getComputedStyle(n.parentElement).visibility === "hidden") continue;
+        range.selectNodeContents(n);
+        for (const q of range.getClientRects()) {
+          if (!q.width || !q.height) continue;
+          // Words on a day card buried under the next one in the stack can't be covered.
+          const top = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2), card = top && top.closest(".card");
+          if (card && !card.contains(n)) continue;
+          out.push(q);
+        }
+      }
+      return out;
+    };
+    // Pick where to stand so the cursor and its label cover no text: left of the target first (it keeps to the left), then below it, then to its right.
+    const place = (el, keep) => {
+      if (!foot || foot[0].r - foot[0].l < 40) foot = [measure(false), measure(true)];
+      // Point at the words themselves, not the box around them (a heading's box runs the full column).
+      const box = el.getBoundingClientRect(), range = document.createRange(); range.selectNodeContents(el);
+      const tr = [...range.getClientRects()].filter(q => q.width && q.height);
+      const r = tr.length && !el.matches(".btn") ? { left: Math.min(...tr.map(q => q.left)), right: Math.max(...tr.map(q => q.right)), top: box.top, bottom: box.bottom } : box;
+      const y = r.top + Math.min((r.bottom - r.top) / 2, 30), texts = textNear(r, 220, el.closest(".card,section,footer") || document.body);
+      const cands = [
+        { x: r.left - 8, y, flip: true }, { x: r.left - 8, y: r.top + 6, flip: true },
+        { x: r.left + 16, y: r.bottom + 6, flip: false }, { x: Math.min(r.right, r.left + 140) - 16, y: r.bottom + 6, flip: true },
+        { x: r.right + 8, y, flip: false }, { x: r.right + 8, y: r.top + 6, flip: false }
+      ];
+      // The current spot goes first, so it stays put while it is still clear.
+      if (keep) cands.unshift({ x: box.left + keep.dx, y: box.top + keep.dy, flip: keep.flip });
+      let best = null;
+      cands.forEach((c, i) => {
+        const f = foot[+c.flip], fb = { l: c.x + f.l, t: c.y + f.t, r: c.x + f.r, b: c.y + f.b };
+        let hit = fb.l < 4 || fb.r > innerWidth - 4 ? 1e6 : 0;
+        for (const q of texts) hit += Math.max(0, Math.min(fb.r, q.right) - Math.max(fb.l, q.left)) * Math.max(0, Math.min(fb.b, q.bottom) - Math.max(fb.t, q.top));
+        const cost = hit + (keep ? Math.max(0, i - 1) : i) * 0.5;
+        if (!best || cost < best.cost) best = { cost, blocked: hit > 0, dx: c.x - box.left, dy: c.y - box.top, flip: c.flip };
+      });
+      return best;
+    };
+    let target = null, spot = null, arrived = false;
+    const pos = { x: innerWidth * 0.75, y: innerHeight * 0.4 };
+    stops.forEach(([trigger, el]) => el && ScrollTrigger.create({ trigger, start: "top 55%", end: "bottom 55%",
+      onToggle: self => { if (self.isActive) { target = el; spot = null; arrived = false; } } }));
+    ScrollTrigger.addEventListener("refresh", () => { spot = null; });
+    gsap.ticker.add(() => {
+      if (!target || innerWidth < 768) return;
+      const r = target.getBoundingClientRect();
+      // Things around the target keep moving (stacking cards, text easing in), so look again a few times a second.
+      const now = performance.now();
+      if ((!spot || now - spot.at > 600) && r.top < innerHeight && r.bottom > 0) {
+        spot = place(target, spot); spot.at = now;
+      }
+      if (!spot) { bot.classList.remove("on"); return; }
+      const tx = r.left + spot.dx, ty = r.top + spot.dy;
+      // Nowhere clear to stand: step away rather than sit on the words.
+      bot.classList.toggle("on", !spot.blocked && ty > 40 && ty < innerHeight - 20);
+      bot.classList.toggle("flip", spot.flip);
+      const dx = (tx - pos.x) * 0.1, dy = (ty - pos.y) * 0.1;
+      pos.x += dx; pos.y += dy;
+      gsap.set(bot, { x: pos.x, y: pos.y });
+      const clamp = gsap.utils.clamp(-40, 40);
+      bry(clamp((spot.flip ? -dx : dx) * 1.6)); brx(clamp(-dy * 1.6));
+      // A tap on arrival, like someone clicking what they point at.
+      if (!arrived && Math.hypot(tx - pos.x, ty - pos.y) < 3) { arrived = true; bot.classList.add("down"); setTimeout(() => bot.classList.remove("down"), 180); }
+    });
+  }
+
+  // Desktop pointer: the poster's "you" cursor. The arrow sits exactly on the pointer; speed tilts it in 3D and the tag trails behind.
+  if (matchMedia("(pointer: fine)").matches) {
+    root.classList.add("cur"); // the native cursor hides only once this one is running
+    document.querySelector(".cursor").classList.add("out"); // hidden until the pointer first moves, so it never parks at the top-left corner
+    const cur = document.querySelector(".cursor"), arrow = cur.querySelector(".arrow"), tag = cur.querySelector(".tag");
+    const rx = gsap.quickTo(arrow, "rotationX", { duration: 0.5, ease: "power3" }), ry = gsap.quickTo(arrow, "rotationY", { duration: 0.5, ease: "power3" });
+    const tx = gsap.quickTo(tag, "x", { duration: 0.45, ease: "power3" }), ty = gsap.quickTo(tag, "y", { duration: 0.45, ease: "power3" });
+    const clamp = gsap.utils.clamp(-40, 40);
+    let lx = 0, ly = 0, rest;
+    addEventListener("pointermove", e => {
+      const vx = e.clientX - lx, vy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+      gsap.set(cur, { x: lx, y: ly });
+      cur.classList.remove("out");
+      cur.classList.toggle("flip", lx > innerWidth - 150); // keep the tag on screen near the right edge
+      ry(clamp(vx * 2.2)); rx(clamp(-vy * 2.2)); tx(clamp(-vx * 1.5)); ty(clamp(-vy * 1.5));
+      clearTimeout(rest); rest = setTimeout(() => { rx(0); ry(0); tx(0); ty(0); }, 60);
+    });
+    document.documentElement.addEventListener("pointerleave", () => cur.classList.add("out"));
+    addEventListener("pointerdown", () => cur.classList.add("down"));
+    addEventListener("pointerup", () => cur.classList.remove("down"));
+    // The tag says what a click will do.
+    const say = text => { if (tag.textContent === text) return; tag.textContent = text; gsap.fromTo(tag, { scale: 0.7 }, { scale: 1, duration: 0.5, ease: "back.out(2.5)" }); };
+    document.querySelectorAll("a, button").forEach(el => {
+      el.addEventListener("pointerenter", () => say(el.classList.contains("js-register") ? "Register" : el.classList.contains("totop") ? "Up we go" : "Open"));
+      el.addEventListener("pointerleave", () => say("you"));
+    });
+    document.querySelectorAll(".mag").forEach(b => {
+      const x = gsap.quickTo(b, "x", { duration: 0.5, ease: "power3" }), y = gsap.quickTo(b, "y", { duration: 0.5, ease: "power3" });
+      b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.3); y((e.clientY - r.top - r.height / 2) * 0.4); });
+      b.addEventListener("pointerleave", () => { x(0); y(0); });
+    });
+  }
+}
+
+// The pills' journey: scattered round the wordmark, assembled into the GDG mark, parked at the edges, then orbiting the call to action.
+function choreograph3D({ THREE, U, pills, group, state }) {
+  const narrow = () => innerWidth < 768;
+  // Poses are screen-relative: fx, fy in -1..1 run to the visible edge at that depth, less a pill's reach, so pills sit whole in the corners.
+  const T = Math.tan(17.5 * Math.PI / 180), asp = () => innerWidth / innerHeight;
+  const ps = () => narrow() ? 0.6 : 1; // pill size off the mark
+  const at = (fx, fy, z, rx, ry, rz) => { const r = 0.85 * ps() + 0.2, hh = T * (9 - z), hw = hh * asp(); return [fx * (hw - r), fy * (hh - r), z, rx, ry, rz]; };
+  const scatter = i => [at(-0.95, 0.85, -1.8, 0.6, 0.4, 1.2), at(0.96, 0.8, -1.2, -0.5, 0.8, -0.6), at(-0.97, -1, -3, 1.1, -0.3, 0.4), at(0.97, -1, -2.6, -0.8, 0.2, -1.4)][i];
+  const edge = i => [at(-1, 0.85, -2, 0.8, 0.2, 0.9), at(1, -0.75, -2, -0.4, 0.7, -0.5), at(-1, -0.9, -2.5, 1.2, -0.4, 0.3), at(1, 0.9, -2.5, -0.7, 0.3, -1.2)][i];
+  const ring = i => [at(-0.95, 0.9, -2.2, 0.4, 0.2, 2.1), at(0.95, 0.88, -2.6, -0.3, 0.6, 0.7), at(-0.97, -0.95, -2.4, 0.9, -0.2, -0.5), at(0.95, -0.95, -2, -0.6, 0.4, 1.4)][i];
+  // Half the visible width at z=0 (camera z 9, fov 35), so the mark always fits the right half of the screen.
+  const halfW = () => T * 9 * asp();
+  const sx = () => 1;
+  const markS = () => Math.min(1.25, (narrow() ? 1.7 : 0.85) * halfW() / 3.33), markX = () => narrow() ? 0 : halfW() * 0.5, markY = () => narrow() ? -1.3 : -0.1;
+  const setPose = (p, pose) => { p.holder.position.set(pose[0] * sx(), pose[1], pose[2]); p.holder.rotation.set(pose[3], pose[4], pose[5]); };
+  pills.forEach((p, i) => { setPose(p, scatter(i)); p.holder.scale.setScalar(ps()); });
+  // Pills fly in with the loader's exit.
+  gsap.from(pills.map(p => p.holder.scale), { x: 0.001, y: 0.001, z: 0.001, duration: 1.6, stagger: 0.12, ease: "back.out(1.6)", delay: 0.4 });
+
+  const to = (pose, i, extra = {}) => [
+    { x: () => (typeof pose === "function" ? pose(i) : pose[i])[0] * sx(), y: () => (typeof pose === "function" ? pose(i) : pose[i])[1], z: () => (typeof pose === "function" ? pose(i) : pose[i])[2], ...extra },
+    { x: () => (typeof pose === "function" ? pose(i) : pose[i])[3], y: () => (typeof pose === "function" ? pose(i) : pose[i])[4], z: () => (typeof pose === "function" ? pose(i) : pose[i])[5], ...extra }
+  ];
+  const markPose = i => { const m = pills[i].s.mark; return [(m[0] * markS() + markX()) / sx(), m[1] * markS() + markY(), m[2], 0, 0, pills[i].s.angle - Math.PI / 2]; };
+
+  // 1. Assemble during the pinned build section.
+  const tl1 = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top 80%", end: "+=160%", scrub: 1.2, invalidateOnRefresh: true } });
+  pills.forEach((p, i) => { const [pos, rot] = to(markPose, i); tl1.to(p.holder.position, { ...pos, ease: "power3.inOut" }, i * 0.08).to(p.holder.scale, { x: markS, y: markS, z: markS, ease: "power3.inOut" }, i * 0.08).to(p.holder.rotation, { ...rot, ease: "power3.inOut" }, i * 0.08); });
+  tl1.to(state, { float: 0.05, spin: 0, ease: "power2.inOut" }, 0);
+
+  // 2. Release to the edges while reading the about and the day.
+  const tl2 = gsap.timeline({ scrollTrigger: { trigger: ".about", start: "top 60%", end: "top top", scrub: 1.2, invalidateOnRefresh: true } });
+  pills.forEach((p, i) => { const [pos, rot] = to(edge, i); tl2.to(p.holder.position, { ...pos, ease: "power2.inOut" }, i * 0.05).to(p.holder.scale, { x: ps, y: ps, z: ps, ease: "power2.inOut" }, i * 0.05).to(p.holder.rotation, { ...rot, ease: "power2.inOut" }, i * 0.05); });
+  tl2.to(state, { float: 0.7 }, 0);
+
+  // 3. Gather into an orbit around the final call to action.
+  const tl3 = gsap.timeline({ scrollTrigger: { trigger: ".close", start: "top bottom", end: "top top", scrub: 1.2, invalidateOnRefresh: true } });
+  pills.forEach((p, i) => { const [pos, rot] = to(ring, i); tl3.to(p.holder.position, { ...pos, ease: "power2.inOut" }, i * 0.05).to(p.holder.rotation, { ...rot, ease: "power2.inOut" }, i * 0.05); });
+  tl3.to(state, { float: 1, ease: "none" }, 0);
+
+  // Colour wash per section: the background's glow shifts hue as you move through the page.
+  const wash = (trigger, a, b, c) => ScrollTrigger.create({ trigger, start: "top 55%", end: "bottom 55%",
+    onToggle: self => self.isActive && [[U.uA, a], [U.uB, b], [U.uC, c]].forEach(([u, hex]) => { const col = new THREE.Color(hex); gsap.to(u.value, { r: col.r, g: col.g, b: col.b, duration: 1.6, ease: "power2.inOut" }); }) });
+  wash(".hero", "#120842", "#2a1280", "#8f2be0");
+  wash(".intro", "#120842", "#2a1280", "#8f2be0");
+  wash(".build", "#0c0a3a", "#17257e", "#3f8dff");
+  wash(".about", "#160840", "#3a1170", "#c02bd0");
+  wash(".day", "#120842", "#22106c", "#6a2be0");
+  wash(".speakers", "#170838", "#3b0f5c", "#dd00ff");
+  wash(".crew", "#120842", "#22106c", "#3f8dff");
+  wash(".close", "#1a0a3c", "#4a1460", "#ff4fae");
+}
+</script>
+<script>
+// The address is never in the page source, so scrapers miss it; it is put together only when someone goes to use the link.
+document.querySelectorAll("a[data-m]").forEach(a => { const set = () => { a.href = "mailto:" + [...a.dataset.m].reverse().join(""); };
+  a.addEventListener("pointerdown", set); a.addEventListener("focus", set); a.addEventListener("click", set); });
+</script>
+</body>
+</html>
