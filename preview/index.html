@@ -21,7 +21,7 @@
 @font-face{font-family:"Michroma";font-weight:400;font-display:swap;src:url("../assets/fonts/michroma-400-latin.woff2") format("woff2")}
 
 :root{
-  --ink:#120842; --ink-2:#1b0e5e; --line:#ffffff24;
+  --ink:#120842; --line:#ffffff24;
   --mag:#DD00FF; --amb:#FFBE19; --cy:#45FCFF; --sil:#D9D9D9;
   --g-red:#fd2b25; --g-blue:#1f86fb; --g-yellow:#ffa600; --g-green:#00aa47; /* the GDG mark's own colours */
   --text:#f3efff; --text-2:#cbc0f4; --text-3:#b4a7ea;
@@ -85,7 +85,7 @@ html.fx .bot.on{opacity:1}
 /* top bar */
 .bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:transform .6s cubic-bezier(.16,1,.3,1),background .4s}
 .bar.is-solid{background:#120842e6;border-bottom:1px solid var(--line)}
-.bar.is-hidden{transform:translateY(-100%)}
+.bar.is-hidden:not(:focus-within){transform:translateY(-100%)}
 
 /* buttons: crisp white slab; hover sweeps in a flat magenta and raises the poster's selection handles */
 .btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--sans);color:var(--ink);white-space:nowrap;padding:13px 22px;border-radius:3px;background:#fff;transition:color .35s,transform .2s}
@@ -131,6 +131,7 @@ html.fx .bot.on{opacity:1}
 .facts span{color:var(--text-3);font-size:13px}
 .facts b{font-weight:600}
 .facts .live b{color:var(--cy)}
+.facts .live b::first-letter{text-transform:uppercase}
 
 /* marquee */
 .marquee{overflow:clip;padding-block:clamp(36px,5vw,80px);border-block:1px solid var(--line)}
@@ -176,8 +177,7 @@ html.fx .outcomes li + li{margin-top:0}
 .day-head{margin-bottom:clamp(40px,5vw,72px)}
 .day-head p{color:var(--text-2);max-width:48ch;margin-top:20px;font-size:18px}
 .cards{display:grid;gap:clamp(24px,3vw,40px);padding-bottom:clamp(80px,10vw,140px)}
-.card{position:sticky;top:calc(var(--bar) + 16px);min-height:min(64svh,600px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,80px);padding:clamp(28px,4vw,56px);border-radius:28px;
-  background:linear-gradient(160deg,#241272,#170a52 60%);border:1px solid #ffffff1f;transform-origin:50% 0;overflow:hidden}
+.card{position:sticky;top:calc(var(--bar) + 16px);min-height:min(64svh,600px);display:grid;gap:clamp(28px,5vw,80px);padding:clamp(28px,4vw,56px);border-radius:28px;border:1px solid #ffffff1f;transform-origin:50% 0;overflow:hidden}
 .card::after{content:"";position:absolute;inset:0;background:#0b0430;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
 .card{--tc:color-mix(in oklab,var(--c) 62%,#fff);grid-template-columns:1.1fr 1fr;grid-template-rows:auto 1fr;row-gap:clamp(28px,4vw,56px);background:radial-gradient(90% 70% at 100% 0%,color-mix(in oklab,var(--c) 26%,transparent),transparent 65%),linear-gradient(160deg,#241272,#170a52 60%)}
 .card .lead{align-self:start}
@@ -197,7 +197,6 @@ html.fx .outcomes li + li{margin-top:0}
 .ruler{grid-column:1/-1;align-self:end;position:relative;height:40px;display:flex;justify-content:space-between;align-items:flex-end;font-size:12.5px;color:var(--text-3);font-variant-numeric:tabular-nums}
 .ruler::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;border-radius:2px;background:#ffffff1f}
 .ruler i{position:absolute;top:2px;height:16px;left:calc(var(--a) * 1%);width:calc((var(--b) - var(--a)) * 1%);min-width:16px;border-radius:999px;background:var(--c);border:2.5px solid #1e1e1e;box-shadow:0 6px 14px #0006;transform-origin:0 50%}
-.note{font-size:14px;color:var(--text-3);margin-top:16px}
 
 /* speakers: a pinned reel, one speaker at a time */
 .spk-head{text-align:center}
@@ -370,6 +369,13 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
   .slots li{line-height:1.35}
   .slots span{font-size:14px}
 }
+/* phones on their side */
+@media (max-height:560px){
+  .build{padding-top:var(--bar)}
+  .build h2{font-size:34px;max-width:none}
+  .outcomes{margin-top:20px}
+  .unit ul{--row:calc(100svh - var(--bar) - 130px);grid-template-rows:var(--row)} /* one row, so nobody is cut off */
+}
 @media (max-width:420px){
   .bar .btn{padding:10px 16px;font-size:14px}
   .btn-lg{width:100%;justify-content:center;white-space:normal;text-align:center}
@@ -387,8 +393,6 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
   <symbol id="person" viewBox="0 0 80 100" preserveAspectRatio="xMidYMax slice"><g fill="currentColor"><circle cx="40" cy="43" r="15"/><path d="M8 100c1-23 14-35 32-35s31 12 32 35z"/></g></symbol>
   <symbol id="ptr" viewBox="0 0 24 24"><path d="M3 2l18 8-8 2.6L10 21z"/></symbol>
   <symbol id="arr" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="ast" viewBox="0 0 100 100"><g fill="currentColor"><rect x="40" y="5" width="20" height="90" rx="10"/><rect x="40" y="5" width="20" height="90" rx="10" transform="rotate(60 50 50)"/><rect x="40" y="5" width="20" height="90" rx="10" transform="rotate(120 50 50)"/></g></symbol>
   <symbol id="spark" viewBox="0 0 24 24"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBE19"/><stop offset="1" stop-color="#DD00FF"/></linearGradient></defs><path d="M12 0c.9 6.5 4.6 10.6 12 12-7.4 1.4-11.1 5.5-12 12-.9-6.5-4.6-10.6-12-12C7.4 10.6 11.1 6.5 12 0z" fill="url(#sg)"/></symbol>
 <symbol id="gdg" viewBox="183 161.5 234 129.5"><rect fill="#fd2b25" x="179" y="182.6" width="114.4" height="49.4" rx="24.7" ry="24.7" transform="translate(-76.6 176.8) rotate(-35.7)"/><path fill="#1e1e1e" d="M209.9,252.9c-1.4,0-2.9-.1-4.3-.4-7-1.1-13.1-5-17.3-10.7-4.1-5.8-5.8-12.8-4.6-19.8,1.1-7,5-13.1,10.7-17.3l52.8-37.9c5.8-4.1,12.8-5.8,19.8-4.6,7,1.1,13.1,5,17.3,10.7h0c4.1,5.8,5.8,12.8,4.6,19.8-1.1,7-5,13.1-10.7,17.3l-52.8,37.9c-4.6,3.3-9.9,5-15.4,5ZM262.6,165.5c-4.7,0-9.4,1.5-13.3,4.3l-52.8,37.9c-5,3.6-8.2,8.8-9.2,14.9-1,6,.4,12.1,4,17,3.6,5,8.8,8.2,14.9,9.2,6,1,12.1-.4,17-4l52.8-37.9c5-3.6,8.2-8.8,9.2-14.9,1-6-.4-12.1-4-17h0c-3.6-5-8.8-8.2-14.9-9.2-1.2-.2-2.5-.3-3.7-.3Z"/><rect fill="#1f86fb" x="211.5" y="188.1" width="49.4" height="114.4" rx="24.7" ry="24.7" transform="translate(-100.8 294) rotate(-54.3)"/><path fill="#1e1e1e" d="M262.6,290.8c-5.5,0-10.9-1.7-15.4-5l-52.8-37.9c-11.9-8.5-14.6-25.2-6.1-37.1h0c4.1-5.8,10.3-9.6,17.3-10.7,7-1.1,14,.5,19.8,4.6l52.8,37.9c11.9,8.5,14.6,25.2,6.1,37.1-4.1,5.8-10.3,9.6-17.3,10.7-1.5.2-2.9.4-4.3.4ZM209.9,203.5c-1.2,0-2.5.1-3.7.3-6,1-11.3,4.3-14.9,9.2h0c-3.6,5-5,11-4,17,1,6,4.3,11.3,9.2,14.9l52.8,37.9c5,3.6,11,5,17,4,6-1,11.3-4.3,14.9-9.2,3.6-5,5-11,4-17-1-6-4.3-11.3-9.2-14.9l-52.8-37.9c-3.9-2.8-8.5-4.3-13.3-4.3Z"/><rect fill="#ffa600" x="306.6" y="220.6" width="114.4" height="49.4" rx="24.7" ry="24.7" transform="translate(-74.8 258.4) rotate(-35.7)"/><path fill="#1e1e1e" d="M337.4,290.8c-8.3,0-16.4-3.8-21.6-11-8.5-11.9-5.8-28.5,6.1-37.1l52.8-37.9c5.8-4.1,12.8-5.8,19.8-4.6,7,1.1,13.1,5,17.3,10.7,8.5,11.9,5.8,28.5-6.1,37.1l-52.8,37.9c-4.7,3.4-10.1,5-15.5,5ZM390.1,203.5c-4.7,0-9.4,1.5-13.3,4.3l-52.8,37.9c-10.2,7.4-12.6,21.7-5.2,31.9,7.4,10.2,21.7,12.6,31.9,5.2l52.8-37.9c10.2-7.4,12.6-21.7,5.2-31.9-3.6-5-8.8-8.2-14.9-9.2-1.2-.2-2.5-.3-3.7-.3Z"/><rect fill="#00aa47" x="339.1" y="150.1" width="49.4" height="114.4" rx="24.7" ry="24.7" transform="translate(-16.9 381.7) rotate(-54.3)"/><path fill="#1e1e1e" d="M390.1,252.9c-5.5,0-10.9-1.7-15.4-5l-52.8-37.9c-11.9-8.5-14.6-25.2-6.1-37.1h0c8.5-11.9,25.2-14.6,37.1-6.1l52.8,37.9c11.9,8.5,14.6,25.2,6.1,37.1-4.1,5.8-10.3,9.6-17.3,10.7-1.5.2-2.9.4-4.3.4ZM318.8,175c-3.6,5-5,11-4,17,1,6,4.3,11.3,9.2,14.9l52.8,37.9c5,3.6,11,5,17,4,6-1,11.3-4.3,14.9-9.2,3.6-5,5-11,4-17-1-6-4.3-11.3-9.2-14.9l-52.8-37.9c-10.2-7.4-24.5-5-31.9,5.2h0Z"/></symbol>
 </svg>
@@ -430,7 +434,7 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
         <li><span>Venue</span><b>Faculty of Computer Science and Information Technology, UPM</b></li>
         <li><span>Format</span><b>16 teams of 5</b></li>
         <li><span>Level</span><b>Beginner-friendly</b></li>
-        <li class="live"><span>Starts in</span><b class="js-countdown">10 Jan 2027</b></li>
+        <li class="live js-starts"><span>Starts</span><b class="js-countdown">10 Jan 2027</b></li>
       </ul>
     </div>
   </section>
@@ -622,11 +626,11 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
 
   <section class="close wrap" id="register" aria-labelledby="reg-title">
     <h2 class="regtitle" id="reg-title">Come <span class="hl">build</span><br>with us.</h2>
-    <p>80 places. Registration closes when they fill. Starts in <b class="js-countdown" style="color:var(--cy);font-weight:600">10 Jan 2027</b>.</p>
+    <p>80 places. Registration closes when they fill. <span class="js-starts">It starts <b class="js-countdown" style="color:var(--cy);font-weight:600">10 Jan 2027</b>.</span></p>
     <div class="cta">
       <a class="btn btn-lg js-register js-register-final mag" href="#register">Register for Women in Tech 2027 <svg aria-hidden="true"><use href="#arr"/></svg></a>
     </div>
-    <p class="soon js-soon" hidden>The registration link opens soon. Follow @gdg.upm for the announcement.</p>
+    <p class="soon js-soon" role="status" hidden>The registration link opens soon. Follow @gdg.upm for the announcement.</p>
   </section>
 </main>
 
@@ -668,19 +672,19 @@ if (REGISTER_URL) {
   document.querySelector(".js-register-final").addEventListener("click", e => { e.preventDefault(); document.querySelector(".js-soon").hidden = false; });
 }
 
-// Countdown to 8:00 AM Malaysia time on the day.
-const start = new Date("2027-01-10T08:00:00+08:00");
-const days = Math.ceil((start - Date.now()) / 864e5);
-const label = days > 1 ? days + " days" : days === 1 ? "Tomorrow" : Date.now() < start.getTime() + 10 * 36e5 ? "Today" : "Thanks for building";
-document.querySelectorAll(".js-countdown").forEach(el => el.textContent = label);
+// Countdown in Malaysian calendar days, so it says "tomorrow" all day on the 9th and "today" from midnight until the event ends.
+const startsIn = now => { const left = Date.UTC(2027, 0, 10) / 864e5 - Math.floor((now + 8 * 36e5) / 864e5);
+  return left > 1 ? `in ${left} days` : left === 1 ? "tomorrow" : now < Date.parse("2027-01-10T18:00+08:00") ? "today" : ""; };
+const starts = startsIn(Date.now());
+document.querySelectorAll(".js-countdown").forEach(el => { if (starts) el.textContent = starts; else el.closest(".js-starts").remove(); });
 
 const bar = document.querySelector(".bar");
 const solid = () => bar.classList.toggle("is-solid", scrollY > innerHeight * 0.6);
 addEventListener("scroll", solid, { passive: true }); solid();
 
 const root = document.documentElement;
-const motion = root.classList.contains("fx") && window.gsap && window.ScrollTrigger && window.Lenis;
-if (!motion) root.classList.add("loaded");
+const motion = root.classList.contains("fx") && window.gsap && window.ScrollTrigger && window.SplitText && window.Lenis;
+if (!motion) root.classList.remove("fx"); // without the libraries, the layouts that wait for motion would stay stacked
 else boot();
 
 async function boot() {
@@ -728,14 +732,14 @@ async function initScene() {
   const bgScene = new THREE.Scene(), bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const U = {
     uTime: { value: 0 }, uRes: { value: new THREE.Vector2() }, uMouse: { value: new THREE.Vector2(0.5, 0.5) },
-    uA: { value: new THREE.Color("#120842") }, uB: { value: new THREE.Color("#2a1280") }, uC: { value: new THREE.Color("#8f2be0") }, uGlow: { value: 1 }
+    uA: { value: new THREE.Color("#120842") }, uB: { value: new THREE.Color("#2a1280") }, uC: { value: new THREE.Color("#8f2be0") }
   };
   bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
     uniforms: U, depthWrite: false, depthTest: false,
     vertexShader: "void main(){gl_Position=vec4(position.xy,0.,1.);}",
     fragmentShader: `
       precision highp float;
-      uniform float uTime,uGlow; uniform vec2 uRes,uMouse; uniform vec3 uA,uB,uC;
+      uniform float uTime; uniform vec2 uRes,uMouse; uniform vec3 uA,uB,uC;
       vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;} vec2 mod289(vec2 x){return x-floor(x*(1./289.))*289.;}
       vec3 permute(vec3 x){return mod289(((x*34.)+1.)*x);}
       float snoise(vec2 v){const vec4 C=vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);
@@ -754,7 +758,7 @@ async function initScene() {
         float n=fbm(p*1.5+q*1.6+vec2(t*.6,-t));
         vec3 col=mix(uA,uB,smoothstep(-.35,.65,n));
         float g=smoothstep(1.05,0.,length((uv-vec2(.56,-.12))*vec2(1.1,1.7)));
-        col=mix(col,uC,g*.85*uGlow);
+        col=mix(col,uC,g*.85);
         col+=uC*smoothstep(.55,0.,distance(p,vec2(uMouse.x*asp,uMouse.y)))*.22;
         gl_FragColor=vec4(col,1.);
       }`
@@ -813,11 +817,8 @@ async function initScene() {
   await renderer.compileAsync(scene, cam); await slice();
   await renderer.compileAsync(bgScene, bgCam); await renderer.compileAsync(blitScene, bgCam); await slice();
   const clock = new THREE.Clock();
-  let running = true;
-  document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) loop(); });
-  function loop() {
-    if (!running) return;
-    requestAnimationFrame(loop);
+  // Pauses by itself while the tab is hidden.
+  renderer.setAnimationLoop(() => {
     const t = clock.getElapsedTime();
     U.uTime.value = t;
     mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
@@ -830,9 +831,8 @@ async function initScene() {
     });
     renderer.setRenderTarget(bgTarget); renderer.render(bgScene, bgCam);
     renderer.setRenderTarget(null); renderer.clear(); renderer.render(blitScene, bgCam); renderer.clearDepth(); renderer.render(scene, cam);
-  }
-  loop();
-  return { THREE, U, pills, group, state, cam };
+  });
+  return { THREE, U, pills, state };
 }
 
 // ---------- Scroll choreography ----------
@@ -847,7 +847,7 @@ async function initMotion() {
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
   lenis.on("scroll", ({ scroll, direction }) => bar.classList.toggle("is-hidden", direction === 1 && scroll > innerHeight));
-  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  document.querySelectorAll('a[href^="#"]:not([data-m],.skip)').forEach(a => a.addEventListener("click", e => {
     const id = a.getAttribute("href");
     if (id.length < 2 || a.classList.contains("js-register-final")) return;
     e.preventDefault();
@@ -855,11 +855,17 @@ async function initMotion() {
   }));
   gsap.to(".progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
 
+  // Split words keep one gradient: each part shows its slice of it, measured again whenever the layout changes (a rotated tablet).
+  const pageX = e => e ? e.offsetLeft + pageX(e.offsetParent) : 0;
+  const sweep = (box, parts) => {
+    const paint = () => parts.forEach(c => { c.style.backgroundSize = box.offsetWidth + "px 100%"; c.style.backgroundPosition = pageX(box) - pageX(c) + "px 0"; c.style.backgroundRepeat = "no-repeat"; });
+    paint(); ScrollTrigger.addEventListener("refresh", paint);
+  };
+
   // Hero entrance after the loader wipes away.
   const word = document.querySelector(".word"), w = word.querySelector(".w"), t = word.querySelector(".t");
   const chars = SplitText.create(w, { type: "chars", charsClass: "ch", aria: "hidden" }).chars;
-  const ww = w.offsetWidth; w.classList.add("split");
-  chars.forEach(c => { c.style.backgroundSize = ww + "px 100%"; c.style.backgroundPosition = -c.offsetLeft + "px 0"; });
+  w.classList.add("split"); sweep(w, chars);
   gsap.timeline({ defaults: { ease }, delay: 0.3 })
     .from(chars, { yPercent: 115, rotate: 10, duration: 1, stagger: 0.05, clearProps: "transform" })
     .from(t, { xPercent: -8, autoAlpha: 0, duration: 0.9 }, 0.25)
@@ -874,7 +880,7 @@ async function initMotion() {
 
   // Marquee: always drifting, sped up and skewed by scroll speed, following scroll direction.
   const rows = gsap.utils.toArray(".mq-row");
-  const loops = rows.map((r, i) => gsap.fromTo(r, { xPercent: i ? -50 : 0 }, { xPercent: i ? 0 : -50, duration: 30, ease: "none", repeat: -1 }));
+  const loops = rows.map((r, i) => gsap.fromTo(r, { xPercent: i ? -50 : 0 }, { xPercent: i ? 0 : -50, duration: 30, ease: "none", repeat: -1 }).totalTime(30000)); // a thousand turns in, so scrolling up can run it backwards without hitting its start
   const skew = gsap.quickTo(rows, "skewX", { duration: 0.5, ease: "power3" });
   ScrollTrigger.create({ trigger: ".marquee", start: "top bottom", end: "bottom top", onUpdate: self => {
     const v = self.getVelocity(), dir = self.direction;
@@ -884,13 +890,13 @@ async function initMotion() {
 
   await slice();
   // The build: pinned while the outcomes play in turn and the pills click together into the GDG mark.
-  const outs = gsap.utils.toArray(".outcomes li"), dots = gsap.utils.toArray(".steps i");
-  gsap.set(outs.slice(1), { autoAlpha: 0, y: 40 });
+  const outs = gsap.utils.toArray(".outcomes li"), dots = gsap.utils.toArray(".build .steps i");
+  gsap.set(outs.slice(1), { opacity: 0, y: 40 }); // opacity, not visibility: screen readers still read all four
   const buildTl = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top top", end: "+=290%", pin: true, refreshPriority: 3, scrub: 1,
     onUpdate: self => { const i = Math.min(outs.length - 1, Math.floor(self.progress * outs.length)); dots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
   outs.forEach((o, i) => {
     if (i === 0) return;
-    buildTl.to(outs[i - 1], { autoAlpha: 0, y: -40, duration: 0.4 }, i - 0.32).to(o, { autoAlpha: 1, y: 0, duration: 0.4 }, i);
+    buildTl.to(outs[i - 1], { opacity: 0, y: -40, duration: 0.4 }, i - 0.2).to(o, { opacity: 1, y: 0, duration: 0.4 }, i);
   });
   buildTl.to({}, { duration: 0.6 });
 
@@ -902,11 +908,7 @@ async function initMotion() {
   // Big headings fill in word by word.
   gsap.utils.toArray(".js-fill").forEach(h => {
     const words = SplitText.create(h, { type: "words", wordsClass: "wd" }).words;
-    // A keyword of several words shares one sweep: each word shows its slice of it.
-    h.querySelectorAll(".hl").forEach(hl => {
-      const box = hl.getBoundingClientRect();
-      hl.querySelectorAll(".wd").forEach(w => { w.style.backgroundSize = box.width + "px 100%"; w.style.backgroundPosition = (box.left - w.getBoundingClientRect().left) + "px 0"; w.style.backgroundRepeat = "no-repeat"; });
-    });
+    h.querySelectorAll(".hl").forEach(hl => sweep(hl, hl.querySelectorAll(".wd")));
     // immediateRender off: headings stay full strength until they scroll in, and the dim start state begins at the screen's bottom edge, where nobody reads yet.
     gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: "none", immediateRender: false, scrollTrigger: { trigger: h, start: "top bottom", end: "bottom 45%", scrub: true } });
   });
@@ -1018,19 +1020,13 @@ async function initMotion() {
   await slice();
   // The close: letters rise with the scroll.
   const rt = SplitText.create(".regtitle", { type: "words,chars,lines", mask: "lines", linesClass: "rl", charsClass: "rc" });
-  // Each rising letter of a keyword carries its own slice of the one sweep, so the word still reads as one gradient.
-  document.querySelectorAll(".regtitle .hl").forEach(hl => {
-    const box = hl.getBoundingClientRect();
-    hl.querySelectorAll(".rc").forEach(c => { c.style.backgroundSize = box.width + "px 100%"; c.style.backgroundPosition = (box.left - c.getBoundingClientRect().left) + "px 0"; });
-  });
+  document.querySelectorAll(".regtitle .hl").forEach(hl => sweep(hl, hl.querySelectorAll(".rc")));
   gsap.from(rt.chars, { yPercent: 115, rotate: 10, stagger: 0.03, ease: "none", scrollTrigger: { trigger: ".regtitle", start: "top 92%", end: "top 40%", scrub: 1 } });
 
   await slice();
   // Footer: the sign-off letters rise one by one and the columns follow.
   const fwEl = document.querySelector(".foot-word"), fw = SplitText.create(fwEl, { type: "chars", charsClass: "ch" }).chars;
-  // Each letter carries its slice of the one gradient, so the word still reads as one sweep.
-  const fwW = fwEl.scrollWidth; fwEl.classList.add("split");
-  fw.forEach(c => { c.style.backgroundSize = fwW + "px 100%"; c.style.backgroundPosition = -c.offsetLeft + "px 0"; });
+  fwEl.classList.add("split"); sweep(fwEl, fw);
   gsap.from(fw, { yPercent: 100, autoAlpha: 0, stagger: 0.035, ease: "none", scrollTrigger: { trigger: ".foot-word", start: "top bottom", end: "bottom bottom", scrub: 1 } });
   gsap.from(".foot-top > *", { y: 40, autoAlpha: 0, duration: 1.2, stagger: 0.08, ease, scrollTrigger: { trigger: ".foot", start: "top 85%" } });
 
@@ -1162,7 +1158,7 @@ async function initMotion() {
 }
 
 // The pills' journey: scattered round the wordmark, assembled into the GDG mark, parked at the edges, then orbiting the call to action.
-function choreograph3D({ THREE, U, pills, group, state }) {
+function choreograph3D({ THREE, U, pills, state }) {
   const narrow = () => innerWidth < 768;
   // Poses are screen-relative: fx, fy in -1..1 run to the visible edge at that depth, less a pill's reach, so pills sit whole in the corners.
   const T = Math.tan(17.5 * Math.PI / 180), asp = () => innerWidth / innerHeight;
