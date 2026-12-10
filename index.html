@@ -1347,8 +1347,10 @@ async function initMotion() {
   // The fill's edge has to stay on screen however wide the name is: it starts with the name's left edge at 70% across and ends as its
   // right edge crosses the middle (further left for short names). The first name starts in place and the last one never gets that far.
   gsap.utils.toArray(".uname", track).forEach((h, i, all) => {
-    const span = i === 0 ? { start: "left 5%", end: () => innerWidth < 768 ? "left -45%" : "left -20%" } : i === all.length - 1 ? { start: "left 60%", end: "right 97%" }
-      : { start: "left 70%", end: () => `right ${Math.min(60, h.offsetWidth / innerWidth * 100 + 20)}%` };
+    // never before the wall starts to move: on a wide screen some names already rest further left than that
+    const from = part => () => `left ${Math.min(innerWidth * part, h.getBoundingClientRect().left - gsap.getProperty(track, "x"))}px`;
+    const span = i === 0 ? { start: from(1), end: () => innerWidth < 768 ? "left -45%" : "left -20%" } : i === all.length - 1 ? { start: from(0.6), end: "right 97%" }
+      : { start: from(0.7), end: () => `right ${Math.min(60, h.offsetWidth / innerWidth * 100 + 20)}%` };
     gsap.fromTo(h.querySelector(".fill"), { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: h, containerAnimation: wallTween, ...span, scrub: true } });
   });
 
