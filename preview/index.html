@@ -201,23 +201,33 @@ html.fx .outcomes li + li{margin-top:0}
 
 /* speakers: a pinned reel, one speaker at a time */
 .spk-head{text-align:center}
-.reel{position:relative;height:100svh;display:grid;place-items:center;padding:calc(var(--bar) + 24px) var(--pad) 40px}
-.reel-in{position:relative;width:min(1100px,100%);height:min(560px,100%)}
-.spk{position:absolute;inset:0;display:grid;text-align:left;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(28px,5vw,80px)}
-.spk .pic{position:relative;justify-self:center;height:min(520px,100%);aspect-ratio:5/8;border-radius:999px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px #0008;background:var(--photo)}
-.spk .pic img{width:100%;height:100%;object-fit:cover}
-.spk .name{display:block;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(44px,7.4vw,112px);line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #ffffff73;position:relative;width:max-content;max-width:100%}
-.spk .name .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(-30% -10% -30% -10%)}
-.spk .role{margin-top:18px;font-size:clamp(18px,1.7vw,22px);color:var(--text-2)}
+.reel{position:relative;height:100svh;overflow:clip;padding:calc(var(--bar) + 16px) 0 64px}
+.reel-in{position:relative;height:100%}
+.spk{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(16px,2.4svh,28px)}
+.spk::before{content:"";position:absolute;inset:-20% 0;background:radial-gradient(50% 50% at 50% 45%,color-mix(in oklab,var(--c) 70%,transparent),transparent);pointer-events:none}
+.stage{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;min-height:0}
+.stage>*{grid-area:1/1}
+/* rings of light round the portrait, the poster's pill shape */
+.rings{position:relative;width:100%;height:100%}
+.ring{--h:calc(100% + var(--n)*9svh);position:absolute;top:50%;left:50%;translate:-50% -50%;height:var(--h);aspect-ratio:5/8;border-radius:999px;border:2px solid color-mix(in oklab,color-mix(in oklab,var(--c) 75%,#fff) calc(62% - var(--n)*15%),transparent)}
+.spk .pic{position:relative;z-index:2;height:100%;aspect-ratio:5/8;border-radius:999px;overflow:hidden;background:linear-gradient(180deg,var(--c),color-mix(in oklab,var(--c) 45%,#120842) 45%,#120842 95%);box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--c) 65%,#fff)}
+.spk .pic :is(img,.ph){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+/* the name runs behind the portrait in solid white; a copy in front carries only the outline across it */
+.spk .name{position:relative;z-index:1;align-self:end;width:min(880px,100% - var(--pad)*2);margin-bottom:3svh;font-family:"WIT Outline",var(--sans);font-weight:850;--max:min(13vw,17svh);font-size:var(--fs,var(--max));line-height:.9;letter-spacing:-.04em;color:#fff;text-align:left}
+.spk .name span{display:block;width:max-content;max-width:none}
+.spk .name span+span{margin-left:auto}
+.spk .front{z-index:3;color:transparent;-webkit-text-stroke:2px #fff;pointer-events:none}
+.info{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 40px;align-items:end;text-align:left;width:min(880px,100% - var(--pad)*2);margin-inline:auto}
+.spk .role{font-size:clamp(18px,1.7vw,22px);color:var(--text-2)}
 .spk .role b{color:#fff;font-weight:600}
-.spk .bio{margin-top:14px;max-width:40ch;color:var(--text-3);font-size:16px}
-.spk .session{margin-top:24px;font-size:17px;font-weight:600;color:#fff}
-.spk .session a{text-decoration-thickness:1px;text-underline-offset:.3em}
+.spk .bio{max-width:44ch;color:var(--text-2);font-size:16px}
+.spk .session{grid-column:2;grid-row:1/3;font-size:17px;font-weight:600}
+.spk .session a{display:inline-block;padding-block:10px;color:#fff;text-decoration-thickness:1px;text-underline-offset:.3em}
 .spk .session a:hover{text-decoration-thickness:2px}
-.reel .steps{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);margin:0}
+.reel .steps{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);margin:0}
 html:not(.fx) .reel{height:auto;display:block}
 html:not(.fx) .reel-in{height:auto;display:grid;gap:80px}
-html:not(.fx) .spk{position:relative}
+html:not(.fx) .spk{position:relative;height:min(760px,100svh)}
 html:not(.fx) .reel .steps{display:none}
 /* photo placeholder ground and figure */
 :root{--photo:linear-gradient(180deg,#2c3f9e,#111a5c)}
@@ -250,7 +260,7 @@ html:not(.fx) .unit{margin-bottom:56px}
 html:not(.fx) .unit ul{display:flex;flex-wrap:wrap}
 html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
 /* speakers */
-.speakers{padding-block:clamp(80px,10vw,160px);text-align:center}
+.speakers{padding-block:clamp(80px,10vw,160px) clamp(32px,4vw,64px);text-align:center}
 .outline{position:relative;display:inline-block;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(52px,12vw,180px);line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #ffffff66}
 .outline .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(-30% -10% -30% -10%)} /* ink spills past the line box (the p's tail, the last s), so the clip reaches past it */
 
@@ -314,13 +324,14 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
   .card .slots{align-self:start}
 }
 @media (max-width:767px){
-  .spk{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:22px;align-content:center;text-align:center}
-  .spk .pic{height:100%;max-height:300px}
-  .spk .name{margin-inline:auto;font-size:clamp(40px,12vw,64px)}
-  .spk .role{margin-top:12px;font-size:17px}
-  .spk .bio{margin-inline:auto;font-size:15px}
-  .spk .session{margin-top:16px}
-  .reel-in{height:100%}
+  .spk .pic{height:min(100%,104vw)}
+  .ring{height:calc(min(100%,104vw) + var(--n)*9vw)}
+  .spk .name{--max:min(19vw,12svh);align-self:center;top:min(22svh,36vw);margin:0}
+  .spk .front{-webkit-text-stroke-width:1.5px}
+  .info{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .spk .role{font-size:17px}
+  .spk .bio{font-size:15px}
+  .spk .session{grid-area:auto;font-size:16px}
   /* committee on phones: one tall portrait beside two square ones, then three rows to a screen */
   .crew{padding-top:64px}
   .board{margin-top:28px}
@@ -511,21 +522,21 @@ html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
     </div>
     <div class="reel">
       <div class="reel-in">
-        <article class="spk">
-          <div class="pic"><svg class="ph" aria-hidden="true"><use href="#person"/></svg></div>
-          <div class="txt"><h3 class="name">Speaker One<span class="fill" aria-hidden="true">Speaker One</span></h3><p class="role"><b>Panellist</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Panel session, 8:45 AM</a></p></div>
+        <article class="spk" style="--c:var(--g-red)">
+          <div class="stage"><div class="rings" aria-hidden="true"><i class="ring" style="--n:1"></i><i class="ring" style="--n:2"></i><i class="ring" style="--n:3"></i></div><h3 class="name"><span>Speaker</span> <span>One</span></h3><div class="pic"><svg class="ph" aria-hidden="true"><use href="#person"/></svg></div></div>
+          <div class="info"><p class="role"><b>Panellist</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Panel session, 8:45 AM</a></p></div>
         </article>
-        <article class="spk">
-          <div class="pic"><svg class="ph" aria-hidden="true"><use href="#person"/></svg></div>
-          <div class="txt"><h3 class="name">Speaker Two<span class="fill" aria-hidden="true">Speaker Two</span></h3><p class="role"><b>Panellist</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Panel session, 8:45 AM</a></p></div>
+        <article class="spk" style="--c:var(--g-blue)">
+          <div class="stage"><div class="rings" aria-hidden="true"><i class="ring" style="--n:1"></i><i class="ring" style="--n:2"></i><i class="ring" style="--n:3"></i></div><h3 class="name"><span>Speaker</span> <span>Two</span></h3><div class="pic"><svg class="ph" aria-hidden="true"><use href="#person"/></svg></div></div>
+          <div class="info"><p class="role"><b>Panellist</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Panel session, 8:45 AM</a></p></div>
         </article>
-        <article class="spk">
-          <div class="pic"><svg class="ph" aria-hidden="true"><use href="#person"/></svg></div>
-          <div class="txt"><h3 class="name">Speaker Three<span class="fill" aria-hidden="true">Speaker Three</span></h3><p class="role"><b>Workshop lead</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Prototype workshop, 9:55 AM</a></p></div>
+        <article class="spk" style="--c:var(--g-yellow)">
+          <div class="stage"><div class="rings" aria-hidden="true"><i class="ring" style="--n:1"></i><i class="ring" style="--n:2"></i><i class="ring" style="--n:3"></i></div><h3 class="name"><span>Speaker</span> <span>Three</span></h3><div class="pic"><svg class="ph" aria-hidden="true"><use href="#person"/></svg></div></div>
+          <div class="info"><p class="role"><b>Workshop lead</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Prototype workshop, 9:55 AM</a></p></div>
         </article>
-        <article class="spk">
-          <div class="pic"><svg class="ph" aria-hidden="true"><use href="#person"/></svg></div>
-          <div class="txt"><h3 class="name">Speaker Four<span class="fill" aria-hidden="true">Speaker Four</span></h3><p class="role"><b>Workshop lead</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Firebase workshop, 1:15 PM</a></p></div>
+        <article class="spk" style="--c:var(--g-green)">
+          <div class="stage"><div class="rings" aria-hidden="true"><i class="ring" style="--n:1"></i><i class="ring" style="--n:2"></i><i class="ring" style="--n:3"></i></div><h3 class="name"><span>Speaker</span> <span>Four</span></h3><div class="pic"><svg class="ph" aria-hidden="true"><use href="#person"/></svg></div></div>
+          <div class="info"><p class="role"><b>Workshop lead</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Firebase workshop, 1:15 PM</a></p></div>
         </article>
       </div>
       <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
@@ -878,7 +889,7 @@ async function initMotion() {
     onUpdate: self => { const i = Math.min(outs.length - 1, Math.floor(self.progress * outs.length)); dots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
   outs.forEach((o, i) => {
     if (i === 0) return;
-    buildTl.to(outs[i - 1], { autoAlpha: 0, y: -40, duration: 0.4 }, i - 0.2).to(o, { autoAlpha: 1, y: 0, duration: 0.4 }, i);
+    buildTl.to(outs[i - 1], { autoAlpha: 0, y: -40, duration: 0.4 }, i - 0.32).to(o, { autoAlpha: 1, y: 0, duration: 0.4 }, i);
   });
   buildTl.to({}, { duration: 0.6 });
 
@@ -955,19 +966,37 @@ async function initMotion() {
   });
 
   await slice();
-  // Speaker reel: pinned, one speaker at a time; the portrait opens like a pill and the name fills in.
+  // Speaker reel: pinned, one speaker at a time. A sliver of light opens into the portrait, the two halves of the name sweep in from
+  // either side, and the same moves run outward to hand over. The first speaker opens on the way in, so the stage is never empty.
   const spks = gsap.utils.toArray(".spk"), sdots = gsap.utils.toArray(".reel .steps i");
+  const SHUT = "inset(12% 47% 12% 47% round 999px)", OPEN = "inset(0% 0% 0% 0% round 999px)";
+  const side = odd => () => (odd ? 1 : -1) * innerWidth;
+  const open = (tl, s, at) => {
+    const q = gsap.utils.selector(s);
+    tl.fromTo(q(".pic"), { clipPath: SHUT }, { clipPath: OPEN, duration: 0.45, ease: "power2.inOut" }, at)
+      .fromTo(q(".rings"), { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "power2.out" }, at + 0.1)
+      .fromTo(q(".name span:first-child"), { x: side(0) }, { x: 0, duration: 0.45, ease: "power2.out" }, at + 0.05)
+      .fromTo(q(".name span:last-child"), { x: side(1) }, { x: 0, duration: 0.45, ease: "power2.out" }, at + 0.05)
+      .fromTo(q(".info > *"), { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.05, duration: 0.25 }, at + 0.3);
+  };
   gsap.set(spks.slice(1), { autoAlpha: 0 });
+  open(gsap.timeline({ scrollTrigger: { trigger: ".reel", start: "top 80%", end: "top top", refreshPriority: 2, scrub: 1, invalidateOnRefresh: true } }), spks[0], 0);
   const reelTl = gsap.timeline({ scrollTrigger: { trigger: ".reel", start: "top top", end: () => "+=" + spks.length * 90 + "%", pin: true, refreshPriority: 2, scrub: 1, invalidateOnRefresh: true,
-    onUpdate: self => { const i = Math.min(spks.length - 1, Math.floor(self.progress * spks.length)); sdots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
+    onUpdate: self => { const i = Math.min(spks.length - 1, Math.floor(self.progress * (spks.length - 0.2) + 0.2)); sdots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
   spks.forEach((s, i) => {
-    const pic = s.querySelector(".pic"), fill = s.querySelector(".name .fill"), rest = s.querySelectorAll(".role,.bio,.session");
-    if (i) reelTl.to(spks[i - 1], { autoAlpha: 0, y: -50, duration: 0.3 }, i - 0.35).set(s, { autoAlpha: 1 }, i - 0.05);
-    reelTl.fromTo(pic, { clipPath: "inset(100% 0% 0% 0% round 999px)", scale: 1.08 }, { clipPath: "inset(0% 0% 0% 0% round 999px)", scale: 1, duration: 0.45, ease: "power2.out" }, i ? i - 0.05 : 0)
-      .fromTo(fill, { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", duration: 0.4, ease: "none" }, (i ? i : 0) + 0.1)
-      .from(rest, { y: 24, autoAlpha: 0, stagger: 0.06, duration: 0.3 }, (i ? i : 0) + 0.15);
+    const q = gsap.utils.selector(s);
+    if (i) { reelTl.set(s, { autoAlpha: 1 }, i - 0.32); open(reelTl, s, i - 0.32); }
+    reelTl.fromTo(q(".pic > *"), { scale: 1.18 }, { scale: 1, ease: "none", duration: 1, immediateRender: !i }, Math.max(0, i - 0.32));
+    // Explicit start values: a jump can run these before the entrance has finished, and they must not remember a half-open state.
+    const out = (els, from, to, at) => reelTl.fromTo(els, from, { immediateRender: false, ...to }, i + at), ease = "power2.in";
+    if (i < spks.length - 1) {
+      out(q(".pic"), { yPercent: 0 }, { yPercent: -125, duration: 0.4, ease }, 0.5);
+      out(q(".rings"), { scale: 1, autoAlpha: 1 }, { scale: 1.5, autoAlpha: 0, duration: 0.3 }, 0.5);
+      out(q(".name span:first-child"), { x: 0 }, { x: side(1), duration: 0.4, ease }, 0.5);
+      out(q(".name span:last-child"), { x: 0 }, { x: side(0), duration: 0.4, ease }, 0.5);
+      out(s, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3 }, 0.6);
+    }
   });
-  reelTl.to({}, { duration: 0.5 });
 
   await slice();
   // Committee: the three big portraits open upward, then the wall pins and travels sideways; each unit's name fills as it arrives.
@@ -1193,6 +1222,14 @@ function choreograph3D({ THREE, U, pills, group, state }) {
 }
 </script>
 <script>
+// The outline that crosses each speaker's portrait is a copy of the name.
+document.querySelectorAll(".spk .name").forEach(n => { const f = document.createElement("div"); f.className = "name front"; f.ariaHidden = "true"; f.innerHTML = n.innerHTML; n.parentNode.append(f); });
+// A speaker's name shrinks until its longer half fits the stage.
+const fitNames = () => document.querySelectorAll(".spk").forEach(s => {
+  s.style.removeProperty("--fs"); const n = s.querySelector(".name"), w = Math.max(...[...n.children].map(c => c.offsetWidth)), k = n.offsetWidth / w;
+  if (k < 1) s.style.setProperty("--fs", `${parseFloat(getComputedStyle(n).fontSize) * k * .98}px`);
+});
+document.fonts.ready.then(fitNames); addEventListener("resize", fitNames);
 // The address is never in the page source, so scrapers miss it; it is put together only when someone goes to use the link.
 document.querySelectorAll("a[data-m]").forEach(a => { const set = () => { a.href = "mailto:" + [...a.dataset.m].reverse().join(""); };
   a.addEventListener("pointerdown", set); a.addEventListener("focus", set); a.addEventListener("click", set); });
