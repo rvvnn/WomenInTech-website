@@ -961,8 +961,12 @@ async function initMotion() {
   gsap.fromTo(".board .fill", { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: ".board", start: "top 85%", end: "top 45%", scrub: true } });
   const track = document.querySelector(".track"), run = () => track.scrollWidth - innerWidth;
   const wallTween = gsap.to(track, { x: () => -run(), ease: "none", scrollTrigger: { trigger: ".wall", start: "top top", end: () => "+=" + run(), pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 1 } });
-  gsap.utils.toArray(".unit").forEach(u => {
-    gsap.fromTo(u.querySelector(".fill"), { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: u, containerAnimation: wallTween, start: "left 95%", end: "left 60%", scrub: true } });
+  // The fill's edge has to stay on screen however wide the name is: it starts with the name's left edge at 70% across and ends as its
+  // right edge crosses the middle (further left for short names). The first name starts in place and the last one never gets that far.
+  gsap.utils.toArray(".uname", track).forEach((h, i, all) => {
+    const span = i === 0 ? { start: "left 5%", end: () => innerWidth < 768 ? "left -45%" : "left -20%" } : i === all.length - 1 ? { start: "left 60%", end: "right 97%" }
+      : { start: "left 70%", end: () => `right ${Math.min(60, h.offsetWidth / innerWidth * 100 + 20)}%` };
+    gsap.fromTo(h.querySelector(".fill"), { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: h, containerAnimation: wallTween, ...span, scrub: true } });
   });
 
   await slice();
@@ -1150,6 +1154,9 @@ function choreograph3D({ THREE, U, pills, group, state }) {
   const size = (a, b, scrollTrigger) => pills.forEach(p => gsap.fromTo(p.holder.scale, { x: a, y: a, z: a }, { x: b, y: b, z: b, ease: "none", immediateRender: false, scrollTrigger: { ...scrollTrigger, scrub: 1.8 /* slower than the other scenes, so it has the last word after a jump */, invalidateOnRefresh: true } }));
   size(ps, 0.001, { trigger: ".speakers", start: "top 70%", end: "top 10%" });
   size(0.001, ps, { trigger: ".close", start: "top 90%", end: "top 30%" });
+  // Landing mid-page (a reload, a link) runs the pills' entrance late and would bring them back, so they are switched off outright here.
+  const hide = self => pills.forEach(p => { p.holder.visible = !self.isActive; });
+  ScrollTrigger.create({ trigger: ".speakers", start: "top -40%", endTrigger: ".close", end: "top 90%", onToggle: hide, onRefresh: hide });
 
   // 3. Gather into an orbit around the final call to action.
   const tl3 = gsap.timeline({ scrollTrigger: { trigger: ".close", start: "top bottom", end: "top top", scrub: 1.2, invalidateOnRefresh: true } });
