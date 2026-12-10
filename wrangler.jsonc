@@ -1,0 +1,5 @@
+{
+  "name": "wit2027",
+  "compatibility_date": "2026-12-01",
+  "assets": { "not_found_handling": "404-page" } // wrong addresses get public/404.html
+}

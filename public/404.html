@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120842">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-wit.svg">
+<title>Page not found | Women in Tech 2027</title>
+<style>
+@font-face{font-family:"Google Sans Flex";font-weight:100 1000;font-display:swap;src:url("/assets/fonts/google-sans-flex-latin.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;display:grid;grid-template-rows:1fr auto;justify-items:center;text-align:center;overflow:hidden;touch-action:none;color:#f3efff;font:17px/1.5 "Google Sans Flex",system-ui,sans-serif;background:radial-gradient(120% 70% at 55% 112%,#8f2be0 0%,#5418b8 32%,transparent 66%),linear-gradient(180deg,#160b52,#120842)}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.num{align-self:center;font-weight:850;font-size:min(34vw,42svh);line-height:1;letter-spacing:-.05em}
+.gl .num{visibility:hidden}
+main{padding:0 20px max(7svh,28px)}
+h1{font-weight:850;font-size:clamp(34px,5.4vw,80px);line-height:1;letter-spacing:-.035em;text-wrap:balance;pointer-events:none}
+h1 span{background:linear-gradient(90deg,#DD00FF,#ff4fae 55%,#FFBE19);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em .12em;margin:0 -.06em}
+p{margin:16px 0 28px;font-size:18px;color:#cbc0f4;pointer-events:none}
+a{display:inline-block;padding:17px 30px;border-radius:3px;background:#fff;color:#120842;font-weight:700;font-size:18px;text-decoration:none;transition:background .3s,color .3s}
+a:hover{background:#a900cc;color:#fff}
+a:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #45FCFF;outline-offset:3px}
+@media (max-height:520px){h1{font-size:34px}p{margin:8px 0 14px}a{padding:12px 24px}main{padding-bottom:18px}}
+</style>
+</head>
+<body>
+<div class="num" aria-hidden="true">404</div>
+<main>
+  <h1>You went beyond <span>the boundaries.</span></h1>
+  <p>There's no page at this address.</p>
+  <a href="/">Back to Women in Tech</a>
+</main>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three-0.170.0.module.min.js","three/addons/environments/RoomEnvironment.js":"/assets/vendor/RoomEnvironment-0.170.0.js"}}</script>
+<script type="module">
+// 404 in glossy pills, with the GDG mark for its zero. They spring away from the pointer and burst on a tap. Without WebGL the plain number stays.
+const THREE = await import("three"), { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }), canvas = renderer.domElement;
+canvas.setAttribute("aria-hidden", "true");
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; pmrem.dispose();
+const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(3, 4, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0xdd00ff, 2.2); rim.position.set(-5, -3, 1); scene.add(rim);
+const group = new THREE.Group(); scene.add(group);
+
+// Each pill: centre, length, angle, thickness and colour. The zero's four keep the mark's own proportions.
+const specs = [], R = 0.4, line = (x, y, x2, y2, z, color) => specs.push({ x: (x + x2) / 2, y: (y + y2) / 2, z, len: Math.hypot(x2 - x, y2 - y), angle: Math.atan2(y2 - y, x2 - x), r: R, color });
+for (const cx of [-4.2, 4.2]) { line(cx + 0.3, 1.5, cx - 1.15, -0.5, 0, "#b9a6ff"); line(cx - 1.15, -0.5, cx + 1.2, -0.5, 0.02, "#d3c6ff"); line(cx + 0.5, 1.5, cx + 0.5, -1.5, 0.1, "#e8e1ff"); }
+const A = 35.7 * Math.PI / 180, K = 1.32;
+[[-1, 1, A, "#fd2b25", 0], [-1, -1, -A, "#1f86fb", 0.06], [1, -1, A, "#ffa600", 0], [1, 1, -A, "#00aa47", 0.06]].forEach(([sx, sy, angle, color, z]) => specs.push({ x: sx * 0.944 * K, y: sy * 0.284 * K, z, len: 0.96 * K, angle, r: 0.33 * K, color }));
+const pills = specs.map((s, i) => {
+  const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(s.r, s.len, 12, 32), new THREE.MeshPhysicalMaterial({ color: s.color, roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.4 }));
+  mesh.rotation.order = "ZXY"; group.add(mesh);
+  const home = new THREE.Vector3(s.x, s.y, s.z), a = Math.random() * 6.28, spread = still ? 0 : 1;
+  return { mesh, home, angle: s.angle - Math.PI / 2, pos: home.clone().add(new THREE.Vector3(Math.cos(a) * 13, Math.sin(a) * 9, -6).multiplyScalar(spread)), vel: new THREE.Vector3(), rot: new THREE.Vector3(4, 2, 5).multiplyScalar(spread), spin: new THREE.Vector3(), wait: i * 0.05, seed: i * 1.7 };
+});
+
+const T = Math.tan(17.5 * Math.PI / 180);
+const resize = () => {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
+  cam.position.z = Math.max(12.1 / cam.aspect, 8.6) / (2 * T); cam.updateProjectionMatrix();
+  // centred in the space above the words
+  const free = document.querySelector("main").offsetTop / h; group.position.y = cam.position.z * T * (1 - free);
+  if (still) place(0);
+};
+const pt = new THREE.Vector3(99, 99, 0), was = new THREE.Vector3(), push = new THREE.Vector3(); let speed = 0;
+const point = e => { const hh = cam.position.z * T; pt.set((e.clientX / innerWidth * 2 - 1) * hh * cam.aspect, (1 - e.clientY / innerHeight * 2) * hh - group.position.y, 0); };
+const kick = (p, reach, force) => {
+  push.subVectors(p.pos, pt).setZ(0); const d = push.length(); if (d > reach) return;
+  const f = force * (1 - d / reach); push.setLength(f); push.z = -f * 0.5;
+  p.vel.add(push); p.spin.x += push.y * 0.9; p.spin.y += push.x * 0.9; p.spin.z += (push.x - push.y) * 0.5;
+};
+function place(t) {
+  for (const p of pills) { p.mesh.position.copy(p.pos); p.mesh.rotation.set(p.rot.x, p.rot.y, p.angle + p.rot.z); if (!still) { p.mesh.position.y += Math.sin(t * 1.1 + p.seed) * 0.05; p.mesh.rotation.x += Math.sin(t * 0.8 + p.seed) * 0.07; } }
+  renderer.render(scene, cam);
+}
+let last = 0, t = 0;
+const frame = now => {
+  const dt = Math.min((now - last) / 1000, 1 / 30); last = now; t += dt;
+  speed += (pt.distanceTo(was) / Math.max(dt, 0.008) - speed) * 0.4; was.copy(pt);
+  for (const p of pills) {
+    if (t < p.wait) continue;
+    if (speed > 0.5) kick(p, 1.7, Math.min(speed, 24) * 4 * dt);
+    p.vel.addScaledVector(push.subVectors(p.home, p.pos), 34 * dt).multiplyScalar(Math.exp(-4.6 * dt)); p.pos.addScaledVector(p.vel, dt);
+    p.spin.addScaledVector(p.rot, -30 * dt).multiplyScalar(Math.exp(-4 * dt)); p.rot.addScaledVector(p.spin, dt);
+  }
+  group.rotation.set(pt.x > 90 ? 0 : -pt.y * 0.012, pt.x > 90 ? 0 : pt.x * 0.018, 0);
+  place(t);
+};
+resize(); addEventListener("resize", resize); document.fonts.ready.then(resize);
+document.body.prepend(canvas); document.documentElement.classList.add("gl");
+if (!still) {
+  addEventListener("pointermove", e => { const fresh = pt.x > 90; point(e); if (fresh) was.copy(pt); });
+  addEventListener("pointerdown", e => { if (e.target.closest("a")) return; point(e); was.copy(pt); pills.forEach(p => kick(p, 9, 26)); });
+  renderer.setAnimationLoop(now => { last ||= now; frame(now); });
+}
+</script>
+</body>
+</html>

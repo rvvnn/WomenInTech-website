@@ -11,8 +11,8 @@ Live at https://wit2027.bulba.workers.dev/
 | `index.html` | The site: HTML, CSS and JavaScript in one file |
 | `preview/index.html` | A copy with a draft speakers section, at `/preview/`. Hidden from search engines. |
 | `assets/` | Fonts, logos, committee photos, map data, calendar file, JavaScript libraries |
-| `public/` | Files served from the root: `robots.txt`, `sitemap.xml`, `llms.txt`, redirects, cache rules |
-| `deploy.sh` | Publishes to Cloudflare Workers |
+| `public/` | Files served from the root: `robots.txt`, `sitemap.xml`, `llms.txt`, redirects, cache rules, the 404 page |
+| `deploy.sh`, `wrangler.jsonc` | Publish to Cloudflare Workers |
 
 The two pages share no code, so a change to one usually needs making in the other.
 
@@ -33,13 +33,17 @@ Then open http://localhost:8417/.
 ./deploy.sh             # publish
 ```
 
-Needs Node and a Cloudflare login (`npx wrangler login`). Only the two pages, the assets they name and `public/` are uploaded. The script first checks both pages for JavaScript syntax errors and publishes nothing if it finds one.
+Needs Node and a Cloudflare login (`npx wrangler login`). Only the pages, the assets they name and `public/` are uploaded. The script first checks the pages for JavaScript syntax errors and publishes nothing if it finds one.
 
 Fonts and libraries are cached by browsers for a year. To change one, give the file a new name.
 
 ## Registration link
 
-Set `REGISTER_URL` in both pages. While it is empty, the final Register button says the link opens soon.
+Set `REGISTER_URL` in both pages:
+
+- Empty: the final Register button says the link opens soon.
+- The form's address: every Register button opens the form.
+- `"closed"`: the buttons go away and the page says registration has closed. This also happens by itself when the event ends.
 
 ## How it works
 

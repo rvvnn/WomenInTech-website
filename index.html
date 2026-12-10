@@ -752,19 +752,23 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
 <script src="assets/vendor/lenis-1.3.4.min.js" defer></script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three-0.170.0.module.min.js","three/addons/environments/RoomEnvironment.js":"./assets/vendor/RoomEnvironment-0.170.0.js"}}</script>
 <script type="module">
-// Swap in the real form URL here when registration opens; until then the final button shows a note.
+// Put the form's address here when registration opens, and "closed" once the places fill. It also closes by itself when the event ends.
 const REGISTER_URL = "";
-
-if (REGISTER_URL) {
-  document.querySelectorAll(".js-register").forEach(a => { a.href = REGISTER_URL; a.target = "_blank"; a.rel = "noopener"; });
-} else {
-  document.querySelector(".js-register-final").addEventListener("click", e => { e.preventDefault(); document.querySelector(".js-soon").hidden = false; });
-}
 
 // Countdown in Malaysian calendar days, so it says "tomorrow" all day on the 9th and "today" from midnight until the event ends.
 const startsIn = now => { const left = Date.UTC(2027, 0, 10) / 864e5 - Math.floor((now + 8 * 36e5) / 864e5);
   return left > 1 ? `in ${left} days` : left === 1 ? "tomorrow" : now < Date.parse("2027-01-10T18:00+08:00") ? "today" : ""; };
 const starts = startsIn(Date.now());
+
+if (REGISTER_URL === "closed" || !starts) {
+  document.querySelector(".close > p").textContent = "Registration has closed. Follow @gdg.upm for our next event.";
+  document.querySelectorAll(".intro .cta, .close .cta, .js-register").forEach(el => el.remove());
+} else if (REGISTER_URL) {
+  document.querySelectorAll(".js-register").forEach(a => { a.href = REGISTER_URL; a.target = "_blank"; a.rel = "noopener"; });
+} else {
+  document.querySelector(".js-register-final").addEventListener("click", e => { e.preventDefault(); document.querySelector(".js-soon").hidden = false; });
+}
+
 document.querySelectorAll(".js-countdown").forEach(el => { if (starts) el.textContent = starts; else el.closest(".js-starts").remove(); });
 
 const bar = document.querySelector(".bar");
@@ -1343,15 +1347,18 @@ async function initMotion() {
   ScrollTrigger.create({ trigger: ".crew", start: "top 250%", once: true, onEnter: () => document.querySelectorAll(".face img").forEach(m => { m.loading = "eager"; }) });
   const track = document.querySelector(".track"), run = () => track.scrollWidth - innerWidth;
   const wallTween = gsap.to(track, { x: () => -run(), ease: "none", scrollTrigger: { trigger: ".wall", start: "top top", end: () => "+=" + run() * 0.6 /* travels faster than the scroll, so the section stays short */, pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 1 } });
-  // The fill's edge has to stay on screen however wide the name is: it starts with the name's left edge at 70% across and ends as its
-  // right edge crosses the middle (further left for short names). The first name starts in place and the last one never gets that far.
-  gsap.utils.toArray(".uname", track).forEach((h, i, all) => {
-    // never before the wall starts to move: on a wide screen some names already rest further left than that
-    const from = part => () => `left ${Math.min(innerWidth * part, h.getBoundingClientRect().left - gsap.getProperty(track, "x"))}px`;
-    const span = i === 0 ? { start: from(1), end: () => innerWidth < 768 ? "left -45%" : "left -20%" } : i === all.length - 1 ? { start: from(0.6), end: "right 97%" }
-      : { start: from(0.7), end: () => `right ${Math.min(60, h.offsetWidth / innerWidth * 100 + 20)}%` };
-    gsap.fromTo(h.querySelector(".fill"), { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: h, containerAnimation: wallTween, ...span, scrub: true } });
-  });
+  // One fill runs through all the names in turn. Its edge starts at the first name, holds just past the middle of the screen while the wall
+  // goes by, and reaches the end of the last name as the wall stops, so it never starts early and is always in view.
+  const names = gsap.utils.toArray(".uname", track).map(h => ({ h, fill: h.querySelector(".fill") })), part = gsap.utils.clamp(0, 1);
+  const measure = () => names.forEach(n => { n.left = n.h.getBoundingClientRect().left - gsap.getProperty(track, "x"); n.width = n.h.offsetWidth; });
+  const fillNames = () => {
+    const moved = -gsap.getProperty(track, "x"), hold = innerWidth * 0.62, ramp = innerWidth * 0.5, last = names.at(-1);
+    const edge = moved + names[0].left + (hold - names[0].left) * part(moved / ramp) + (last.left + last.width - run() - hold) * part((moved - run() + ramp) / ramp);
+    names.forEach(n => { const k = part((edge - n.left) / n.width); n.fill.style.clipPath = `inset(-30% ${100 - 110 * k}% -30% ${-10 * k}%)`; });
+  };
+  wallTween.eventCallback("onUpdate", fillNames);
+  ScrollTrigger.addEventListener("refresh", () => { measure(); fillNames(); });
+  measure(); fillNames();
 
   await slice();
   // The close: letters rise with the scroll.
