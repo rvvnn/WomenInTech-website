@@ -827,8 +827,20 @@ const spies = [...document.querySelectorAll(".js-spy")];
   let data, live = false, rise = still ? 1 : 0, last = 0;
   // Traffic: the bigger roads joined into one network. Cars keep left, turn at junctions, and come back in at the map's faded edge.
   let cars, net;
+  const paints = [["#b5a9ea", "#8d80cf", "#f3efff"], ["#c4166a", "#8e1152", "#ff5fb0"], ["#b5a9ea", "#8d80cf", "#f3efff"], ["#d98400", "#a36000", "#ffbe4a"]]; // side, shaded side, top
   const pick = list => list[Math.floor(Math.random() * list.length)];
-  const enter = car => Object.assign(car, { a: null, b: pick(net.gates), x: null });
+  const far = (n, at) => { const [x, y] = n.split(",").map(Number); return at.every(([x2, y2]) => Math.hypot(x2 - x, y2 - y) > 45); };
+  const enter = car => { const at = cars.filter(o => o.x !== null).map(o => [o.x, o.y]), free = net.gates.filter(n => far(n, at)); Object.assign(car, { a: null, b: pick(free.length ? free : net.gates), x: null }); };
+  // How fast a car may go: it keeps its distance from the one ahead, and slows for one crossing.
+  const flow = car => {
+    let f = 1; if (car.x === null) return f;
+    for (const o of cars) if (o !== car && o.x !== null) {
+      const dx = o.x - car.x, dy = o.y - car.y, ahead = dx * car.hx + dy * car.hy, aside = Math.abs(dx * car.hy - dy * car.hx), same = car.hx * o.hx + car.hy * o.hy;
+      if (aside > 8 || ahead < (car.i > o.i ? -2 : 2)) continue;
+      if (same > 0.4) f = Math.min(f, clamp((ahead - 20) / 14)); else if (same > -0.4 && ahead < 24 && car.i > o.i) f = Math.min(f, 0.25);
+    }
+    return f;
+  };
   const traffic = () => {
     net = { next: {}, gates: [] };
     const link = (a, b, lane) => (net.next[a] ||= []).push([b, lane]);
@@ -837,15 +849,21 @@ const spies = [...document.querySelectorAll(".js-spy")];
       link(a, b, one ? 0 : 1); if (!one) link(b, a, 1);
     }
     net.gates = Object.keys(net.next).filter(n => Math.hypot(...n.split(",")) > 330);
-    const seen = data.r.filter(p => p[0] % 10 === 3).map(p => p[1] + "," + p[2]).filter(n => net.next[n]);
-    return Array.from({ length: 20 }, () => Object.assign(enter({ v: 13 + Math.random() * 7 }), { b: pick(seen) }));
+    // start them apart, along the main roads
+    const main = data.r.filter(p => p[0] % 10 === 3).flatMap(p => p.slice(1).flatMap((x, i, all) => i % 2 ? [] : [x + "," + all[i + 1]])).filter(n => net.next[n]).sort(() => Math.random() - 0.5), starts = [];
+    for (const n of main) if (starts.length < 16 && far(n, starts.map(s => s.split(",").map(Number)))) starts.push(n);
+    return starts.map((b, i) => ({ i, b, a: null, x: null, v: 15, paint: paints[i % paints.length] }));
   };
-  const drive = (car, step, at, k) => {
-    let go = car.v * step;
+  const drive = (car, step, block, k) => {
+    let go = car.v * step * flow(car);
     for (let n = 0; n < 8; n++) {
       if (!car.leg || car.d + go > car.leg.len) { // the next stretch of road: never straight back, and back to the edge at a dead end
         if (car.leg) go -= car.leg.len - car.d;
-        const ways = (net.next[car.b] || []).filter(w => w[0] !== car.a), w = pick(ways);
+        const from = car.leg, ways = (net.next[car.b] || []).filter(([to]) => { // no U-turns
+          if (!from) return true;
+          const [x, y] = car.b.split(",").map(Number), [x2, y2] = to.split(",").map(Number);
+          return ((x2 - x) * from.ux + (y2 - y) * from.uy) / Math.hypot(x2 - x, y2 - y) > -0.3;
+        }), w = pick(ways);
         if (!w) { car.leg = null; enter(car); return; }
         const [x, y] = car.b.split(",").map(Number), [x2, y2] = w[0].split(",").map(Number), len = Math.hypot(x2 - x, y2 - y);
         car.leg = { x, y, ux: (x2 - x) / len, uy: (y2 - y) / len, len, lane: w[1] * 2 }; car.a = car.b; car.b = w[0]; car.d = 0;
@@ -855,9 +873,12 @@ const spies = [...document.querySelectorAll(".js-spy")];
     const x = l.x + l.ux * car.d - l.uy * l.lane, y = l.y + l.uy * car.d + l.ux * l.lane;
     if (car.x === null) Object.assign(car, { x, y, hx: l.ux, hy: l.uy });
     const ease = 1 - Math.exp(-step * 9); car.x += (x - car.x) * ease; car.y += (y - car.y) * ease; car.hx += (l.ux - car.hx) * ease; car.hy += (l.uy - car.hy) * ease;
-    const dot = d => g.lineTo(...at(car.x + car.hx * d, car.y + car.hy * d));
-    const bar = (d, d2, color, w) => { g.strokeStyle = color; g.lineWidth = Math.max(w * k, w * 0.9); g.beginPath(); dot(d); dot(d2); g.stroke(); };
-    g.lineCap = "round"; bar(-3, 3, "#120a44", 3.6); bar(2.6, 3.2, "#fff6d8", 2.2); bar(-3.2, -2.6, "#ff3d5a", 2.2);
+    // a body and a cabin, pointing along the road; a little oversized where the map is small
+    const n = Math.hypot(car.hx, car.hy) || 1, q = Math.max(1, 1.15 / k), hx = car.hx / n * q, hy = car.hy / n * q, z = k * q;
+    const slab = (from, to, w) => [[from, -w], [to, -w], [to, w], [from, w]].flatMap(([a, b]) => [car.x + hx * a - hy * b, car.y + hy * a + hx * b]);
+    const [side, dark, top] = car.paint;
+    block(slab(-3.8, 3.8, 1.75), 0, 1.7 * z, [side, dark, top, top]);
+    block(slab(-2.9, 1.3, 1.45), 1.7 * z, 3 * z, ["#2b2093", "#1b1470", top, top]);
   };
   const draw = now => {
     const W = map.clientWidth, dpr = Math.min(devicePixelRatio, 2), r = map.getBoundingClientRect();
@@ -871,9 +892,6 @@ const spies = [...document.querySelectorAll(".js-spy")];
     const road = p => { g.beginPath(); for (let i = 1; i < p.length; i += 2) g.lineTo(X(p[i], p[i + 1]), Y(p[i], p[i + 1])); g.stroke(); };
     g.globalAlpha = clamp(rise * 3);
     for (const p of data.r) { const w = p[0] % 10; g.strokeStyle = w > 1 ? "#5b49e0" : "#3a2da6"; g.lineWidth = k * w * 2.6; road(p); }
-    g.globalAlpha = clamp(rise * 3 - 1);
-    if (!still) for (const car of cars ??= traffic()) drive(car, step, (x, y) => [X(x, y), Y(x, y)], k);
-    g.globalAlpha = 1;
     const fsktm = data.b.slice(0, 3), box = [W, W, 0, 0]; // the file lists the faculty's three blocks first
     const depth = b => { let t = 0; for (let i = 1; i < b.length; i += 2) t += b[i] * s + b[i + 1] * c; return t / (b.length - 1); };
     const rising = (x, y, wait) => 1 - (1 - clamp(rise * 2.2 - Math.hypot(x, y) / 430 - wait)) ** 4;
@@ -891,6 +909,9 @@ const spies = [...document.querySelectorAll(".js-spy")];
       g.strokeStyle = edge; g.fill(); g.stroke();
       return [xs, ys];
     };
+    g.globalAlpha = clamp(rise * 3 - 1);
+    if (!still) for (const car of cars = cars || traffic()) drive(car, step, block, k);
+    g.globalAlpha = 1;
     // Menara Putra, the clock tower across the road: a canopy, the tower and its wings, in the same blocks as the rest.
     const [mx, my] = [-131, -13], menara = () => {
       const u = k * rising(mx, my, 0.1), sq = r => [mx - r, my - r, mx + r, my - r, mx + r, my + r, mx - r, my + r], skin = ["#1f1780", "#150f5a", "#2b2093", "#6a58f0"];

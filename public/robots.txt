@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wit2027.bulba.workers.dev/sitemap.xml

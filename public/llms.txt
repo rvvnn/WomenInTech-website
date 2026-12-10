@@ -1,0 +1,21 @@
+# Women in Tech 2027
+
+> A one-day build event for women at Universiti Putra Malaysia (UPM), organised by Google Developer Group on Campus UPM. The theme is Beyond Boundaries: Women Who Build. Teams of 5 design an app with AI tools, give it a Firebase backend and present it the same day.
+
+- Date: Sunday, 10 January 2027, 8:00 AM to 6:00 PM (Malaysia time)
+- Venue: Faculty of Computer Science and Information Technology (FSKTM), UPM, Serdang, Selangor, Malaysia
+- Fee: RM15, including lunch, a tote bag, a sticker pack and an e-certificate
+- Places: 80, in 16 teams of 5
+- Who can join: women of any age or field of study. No coding experience needed.
+- Teams and ideas: no need to bring either. Teams are formed in the morning.
+- Bring: a laptop and its charger
+- Tools: Google Stitch, AI Studio, Antigravity and Firebase
+- Registration: not open yet. Follow @gdg.upm on Instagram.
+- Speakers: to be announced
+
+Times may change.
+
+## Links
+
+- [Event page](https://wit2027.bulba.workers.dev/): full schedule, common questions and registration
+- [Instagram](https://www.instagram.com/gdg.upm/): announcements
