@@ -175,10 +175,10 @@ html.cur .menu,html.cur .menu :is(a,button){cursor:auto}
 /* intro: the one home for logistics */
 .intro{padding-block:clamp(40px,6vw,80px) clamp(100px,12vw,180px)}
 .pitch{font-size:clamp(30px,4.5vw,60px);line-height:1.14;font-weight:700;letter-spacing:-.03em;color:#fff;text-wrap:balance}
-/* where a 3D pill lands; a flat one stands in until the 3D is running */
-.dock{display:block;width:var(--w);aspect-ratio:2.45;border-radius:99px;background:var(--c)}
-html.gl-on .dock{background:none}
-.dock.r{--c:var(--g-red)}.dock.b{--c:var(--g-blue)}.dock.y{--c:var(--g-yellow)}.dock.g{--c:var(--g-green)}
+/* where a 3D pill lands: a picture of it takes over there, so it scrolls as part of the page */
+.dock{display:block;width:var(--w);aspect-ratio:2.45;background:var(--p) center/100% 100%}
+html.gl-on .dock:not(.landed){visibility:hidden}
+.dock.r{--p:url("assets/pills/red.webp")}.dock.b{--p:url("assets/pills/blue.webp")}.dock.y{--p:url("assets/pills/yellow.webp")}.dock.g{--p:url("assets/pills/green.webp")}
 .lead{font-size:clamp(22px,2.4vw,32px);line-height:1.35;max-width:26ch;color:#fff;font-weight:500;letter-spacing:-.01em}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:40px}
 .cta p{font-size:14.5px;color:var(--text-3)}
@@ -971,7 +971,7 @@ async function boot() {
   await initMotion();
   // The 3D scene starts only once the hero is on its way, so building it never holds up the first screen; the pills fly in when it is ready.
   // On touch screens it waits for the first touch or scroll, so a phone spends nothing on WebGL until the visitor moves.
-  const startScene = () => initScene().then(sc => { root.classList.add("gl-on"); choreograph3D(sc); initRocket(sc).catch(err => console.warn("Rocket off:", err)); }).catch(err => console.warn("3D scene off:", err));
+  const startScene = () => initScene().then(sc => { root.classList.add("gl-on"); choreograph3D(sc); gsap.ticker.add(sc.draw); /* last in the frame, so it draws where this frame scrolled to */ initRocket(sc).catch(err => console.warn("Rocket off:", err)); }).catch(err => console.warn("3D scene off:", err));
   if (touch) {
     const go = () => { ["touchstart", "scroll", "pointerdown", "keydown"].forEach(e => removeEventListener(e, go)); startScene(); };
     ["touchstart", "scroll", "pointerdown", "keydown"].forEach(e => addEventListener(e, go, { passive: true }));
@@ -987,7 +987,7 @@ async function initScene() {
   const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
   const canvas = document.getElementById("gl");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
-  canvas.addEventListener("webglcontextlost", () => root.classList.remove("gl-on")); // the graphics chip gave up: show the plain background and flat pills
+  canvas.addEventListener("webglcontextlost", () => root.classList.remove("gl-on")); // the graphics chip gave up: show the plain background and the pictures of the pills
   // No GPU (software WebGL such as SwiftShader or llvmpipe): every frame would be drawn on the main thread, so keep the CSS background instead.
   const gl = renderer.getContext(), dbg = gl.getExtension("WEBGL_debug_renderer_info");
   if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "")) { renderer.dispose(); renderer.forceContextLoss(); throw new Error("software WebGL"); }
@@ -1085,8 +1085,7 @@ async function initScene() {
   await renderer.compileAsync(scene, cam); await slice();
   await renderer.compileAsync(bgScene, bgCam); await renderer.compileAsync(blitScene, bgCam); await slice();
   const clock = new THREE.Clock();
-  // Pauses by itself while the tab is hidden.
-  renderer.setAnimationLoop(() => {
+  const draw = () => {
     const t = clock.getElapsedTime();
     U.uTime.value = t;
     mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
@@ -1099,8 +1098,8 @@ async function initScene() {
     });
     renderer.setRenderTarget(bgTarget); renderer.render(bgScene, bgCam);
     renderer.setRenderTarget(null); renderer.clear(); renderer.render(blitScene, bgCam); renderer.clearDepth(); renderer.render(scene, cam);
-  });
-  return { THREE, U, pills, state };
+  };
+  return { THREE, U, pills, state, draw };
 }
 
 // ---------- The rocket in the footer: spins with its label in orbit, and flies off when Back to top is pressed ----------
@@ -1546,7 +1545,8 @@ function choreograph3D({ THREE, U, pills, state }) {
   follow("crew", { trigger: ".crew", start: "top bottom", end: "top 65%" });
   follow("back", { trigger: ".close", start: "top 90%", end: "top 30%" });
   // Landing mid-page (a reload, a link) runs the pills' entrance late and would bring them back, so they are switched off outright here.
-  const hide = () => pills.forEach(p => { p.holder.visible = !away.some(a => a.isActive); });
+  let hidden = false;
+  const hide = () => { hidden = away.some(a => a.isActive); };
   const away = [{ trigger: ".know", start: "top 20%", endTrigger: ".close", end: "top 90%" }, { trigger: ".crew", start: "top 20%", endTrigger: "html", end: "bottom top" }].map(a => ScrollTrigger.create({ ...a, onToggle: hide }));
   hide(); ScrollTrigger.addEventListener("refresh", hide);
 
@@ -1559,6 +1559,10 @@ function choreograph3D({ THREE, U, pills, state }) {
       const n = dockPose(facts[i]), w = dockPose(who[i]), m = markPose(i), e = edge(i), r = ring(i);
       setPose(p, scatter(i).map((v, k) => through(v, [n[k], f], [w[k], b], [m[k], a], [e[k], d], [r[k], c])));
       p.holder.scale.setScalar(through(ps(), [dockS(facts[i]), f], [dockS(who[i]), b], [markS(), a], [ps(), d]));
+      // Landed: the picture in the page takes over, as the canvas can trail the scroll.
+      const atFacts = f > 0.999 && b < 0.001, atWho = b > 0.999 && a < 0.001;
+      facts[i].classList.toggle("landed", atFacts); who[i].classList.toggle("landed", atWho);
+      p.holder.visible = !hidden && !atFacts && !atWho;
     });
     state.float = mix(mix(mix(1, 0.05, leg.facts), 0.7, leg.day), 1, leg.close);
     state.size = mix(mix(mix(1, 0.001, leg.gone), 1, leg.back), 0.001, leg.crew);
