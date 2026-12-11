@@ -377,6 +377,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
 .word .w,.word .t{padding-right:.12em}
 .word .t{padding-left:.1em;padding-top:.15em;margin-top:-.15em} /* the gradient only paints inside the box: room for the i's dot above the tight line height */
 .word .w{padding-top:.08em;margin-top:-.08em;padding-left:.12em;margin-left:-.12em}
+.regtitle .rl-mask{padding:.22em .1em;margin:-.22em -.1em} /* SplitText makes this class, so the letters' tails are not cut */
 .word .w .ch{padding-inline:.1em;margin-inline:-.1em}
 .loader .count{padding-inline:.1em}
 .foot-word .ch{padding-inline:.1em;margin-inline:-.1em}
@@ -1028,6 +1029,7 @@ async function initScene() {
   const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
   const canvas = document.getElementById("gl");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+  canvas.addEventListener("webglcontextlost", () => root.classList.remove("gl-on")); // the graphics chip gave up: show the plain background and flat pills
   // No GPU (software WebGL such as SwiftShader or llvmpipe): every frame would be drawn on the main thread, so keep the CSS background instead.
   const gl = renderer.getContext(), dbg = gl.getExtension("WEBGL_debug_renderer_info");
   if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "")) { renderer.dispose(); renderer.forceContextLoss(); throw new Error("software WebGL"); }
@@ -1309,8 +1311,8 @@ async function initMotion() {
 
   await slice();
   // Running text wipes up from behind a clip, keeping the browser's own line breaks. It fades with opacity, not visibility: screen readers and the Tab key still reach it.
-  // Opening an answer changes the page height, so the scroll triggers below it are measured again.
-  document.querySelectorAll(".faq details").forEach(d => d.addEventListener("toggle", () => d.open && setTimeout(() => ScrollTrigger.refresh(), 550)));
+  // Opening or closing an answer changes the page height, so the scroll triggers below it are measured again.
+  document.querySelectorAll(".faq details").forEach(d => d.addEventListener("toggle", () => setTimeout(() => ScrollTrigger.refresh(), 550)));
   gsap.utils.toArray(".js-wipe").forEach(el => gsap.from(el, { yPercent: 30, clipPath: "inset(0 0 100% 0)", opacity: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
   gsap.utils.toArray(".js-rise").forEach(el => gsap.from(el, { y: 48, opacity: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
   await slice();
@@ -1564,9 +1566,10 @@ async function initMotion() {
     });
   }
 
+  ScrollTrigger.refresh(); // splitting the headings above moved things below them
   // A link straight to a section: the pinned sections have just made the page longer, so go there again. A refresh keeps its own place.
   const section = document.getElementById(location.hash.slice(1));
-  if (section && performance.getEntriesByType("navigation")[0]?.type === "navigate") { ScrollTrigger.refresh(); section.scrollIntoView(); }
+  if (section && performance.getEntriesByType("navigation")[0]?.type === "navigate") section.scrollIntoView();
 }
 
 // The pills' journey: scattered round the wordmark, resting beside each fact and reason, assembled into the GDG mark, parked at the edges, then orbiting the call to action.
