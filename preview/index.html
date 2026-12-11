@@ -236,7 +236,7 @@ html.fx .outcomes li + li{margin-top:0}
 .slots span{color:var(--text-3);font-size:15px}
 .slots li.break b{color:var(--text-2)}
 /* where this block sits in the day, 8 to 6, drawn as one of the GDG mark's outlined pills */
-.ruler{grid-column:1/-1;align-self:end;position:relative;height:40px;display:flex;justify-content:space-between;align-items:flex-end;font-size:12.5px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.ruler{grid-column:1/-1;align-self:end;position:relative;height:20px}
 .ruler::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;border-radius:2px;background:#ffffff1f}
 .ruler i{position:absolute;top:2px;height:16px;left:calc(var(--a) * 1%);width:calc((var(--b) - var(--a)) * 1%);min-width:16px;border-radius:999px;background:var(--c);border:2.5px solid #1e1e1e;box-shadow:0 6px 14px #0006;transform-origin:0 50%}
 
@@ -550,7 +550,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
   </section>
 
   <section class="intro wrap" aria-label="Event details">
-    <h2 class="pitch js-fill">A build day at UPM. Your team designs an app with AI tools, gives it a Firebase backend, and presents it by 6:00 PM.</h2>
+    <h2 class="pitch js-fill">A build day at UPM. Your team designs an app with AI tools, gives it a Firebase backend, and presents it the same day.</h2>
     <div class="cta js-rise"><a class="btn btn-lg js-register mag" href="#register">Register to build <svg aria-hidden="true"><use href="#arr"/></svg></a><p>Open to women of any background. No coding needed.</p></div>
     <ul class="facts js-rise">
       <li><i class="dock r"></i><b>Sunday, 10 January 2027</b><span>8:00 AM to 6:00 PM</span><span class="js-starts js-countdown">10 Jan 2027</span></li>
@@ -578,7 +578,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
 
   <section class="build" id="build" aria-labelledby="build-title">
     <div class="wrap">
-      <h2 id="build-title">By <span class="hl">6:00 PM</span> you leave with</h2>
+      <h2 id="build-title">What you <span class="hl">leave with</span></h2>
       <ol class="outcomes">
         <li>A working app prototype<small>Designed with AI tools and built by your team of 5.</small></li>
         <li>Building skills<small>UI/UX basics, building with AI tools, connecting a database and cloud services, and teamwork.</small></li>
@@ -604,7 +604,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
             <li><time>8:45 AM</time><div><b>Panel session and Q&amp;A</b><span>Industry experts and a woman entrepreneur.</span></div></li>
             <li><time>9:45 AM</time><div><b>Team formation</b><span>16 teams of 5.</span></div></li>
           </ol>
-          <div class="ruler" aria-hidden="true"><i></i><span>8:00 AM</span><span>6:00 PM</span></div>
+          <div class="ruler" aria-hidden="true"><i></i></div>
         </article>
         <article class="card" style="--c:var(--g-blue);--a:19.17;--b:52.50">
           <div class="lead"><p class="when"><time>9:55 AM</time> to <time>1:15 PM</time></p><h3>Design it with AI</h3><p class="desc">A hands-on workshop on AI design tools, then your team picks a problem and starts the prototype.</p><p class="tools">You'll use Google Stitch, AI Studio and Antigravity.</p></div>
@@ -613,7 +613,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
             <li><time>10:45 AM</time><div><b>Problem exploration and building</b><span>Pick from our list or bring your own.</span></div></li>
             <li class="break"><time>12:15 PM</time><div><b>Lunch and midday prayer</b><span>Lunch is provided, with an hour to eat and pray.</span></div></li>
           </ol>
-          <div class="ruler" aria-hidden="true"><i></i><span>8:00 AM</span><span>6:00 PM</span></div>
+          <div class="ruler" aria-hidden="true"><i></i></div>
         </article>
         <article class="card" style="--c:var(--g-yellow);--a:52.50;--b:90.00">
           <div class="lead"><p class="when"><time>1:15 PM</time> to <time>5:00 PM</time></p><h3>Give it a backend</h3><p class="desc">Learn Firebase, then spend the afternoon connecting your app to a real database.</p><p class="tools">You'll use Firestore, Firebase Auth and Hosting.</p></div>
@@ -622,15 +622,15 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
             <li><time>1:55 PM</time><div><b>Building and Firebase integration</b><span>Two hours of building. Stuck? A sample project already on Firebase shows the way.</span></div></li>
             <li><time>3:55 PM</time><div><b>Testing and final touches</b><span>Fix bugs and get ready to share.</span></div></li>
           </ol>
-          <div class="ruler" aria-hidden="true"><i></i><span>8:00 AM</span><span>6:00 PM</span></div>
+          <div class="ruler" aria-hidden="true"><i></i></div>
         </article>
         <article class="card" style="--c:var(--g-green);--a:90.00;--b:100.00">
           <div class="lead"><p class="when"><time>5:00 PM</time> to <time>6:00 PM</time></p><h3>Share what you made</h3><p class="desc">Teams pair up to show their prototype as a demo, photos, a video or a link, and every team submits its project. With your OK, it joins our online showcase wall.</p></div>
           <ol class="slots">
             <li><time>5:00 PM</time><div><b>Project sharing and submission</b><span>Team A shows Team B, and the other way round.</span></div></li>
-            <li><time>5:30 PM</time><div><b>Closing and group photo</b><span>The day ends at 6:00 PM.</span></div></li>
+            <li><time>5:30 PM</time><div><b>Closing and group photo</b><span>One last photo together.</span></div></li>
           </ol>
-          <div class="ruler" aria-hidden="true"><i></i><span>8:00 AM</span><span>6:00 PM</span></div>
+          <div class="ruler" aria-hidden="true"><i></i></div>
         </article>
       </div>
     </div>
@@ -672,7 +672,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
         <details name="faq"><summary><span>Who can join?</span></summary><p>Women of any age or field of study. You don't need to know how to code, and if you do, you can take your prototype further.</p></details>
         <details name="faq"><summary><span>Do I need a team or an idea?</span></summary><p>Neither. We form teams of 5 in the morning, and you can pick a problem from our list or bring your own.</p></details>
         <details name="faq"><summary><span>What should I bring?</span></summary><p>Your laptop and its charger.</p></details>
-        <details name="faq"><summary><span>What time should I arrive?</span></summary><p>8:00 AM to check in. The opening starts at 8:30 AM and the day ends at 6:00 PM.</p></details>
+        <details name="faq"><summary><span>What time should I arrive?</span></summary><p>8:00 AM to check in. The opening starts at 8:30 AM.</p></details>
         <details name="faq"><summary><span>Still have a question?</span></summary><p><a href="#contact" data-m="moc.liamg@mpucogdg">Email us</a> or message <a href="https://www.instagram.com/gdg.upm/">@gdg.upm</a> on Instagram.</p></details>
       </div>
     </div>
@@ -771,7 +771,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
       </div>
     </div>
     <div class="foot-when">
-      <p><b>Sunday, 10 January 2027</b>8:00 AM to 6:00 PM</p>
+      <p><b>Sunday, 10 January 2027</b></p>
       <p><a href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">Faculty of Computer Science and Information Technology, UPM</a></p>
     </div>
     <nav aria-label="Footer"><ul><li><a href="#build">Build</a></li><li><a href="#agenda">Schedule</a></li><li><a href="#speakers">Speakers</a></li><li><a href="#faq">Info</a></li><li><a href="#register">Register</a></li><li><a href="#team">Committee</a></li></ul></nav>
