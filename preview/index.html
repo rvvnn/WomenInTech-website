@@ -162,17 +162,20 @@ html.cur .menu,html.cur .menu :is(a,button){cursor:auto}
 
 /* intro: the one home for logistics */
 .intro{padding-block:clamp(40px,6vw,80px) clamp(100px,12vw,180px)}
-.intro-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+.pitch{font-size:clamp(30px,4.5vw,60px);line-height:1.14;font-weight:700;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+/* where a 3D pill lands; a flat one stands in until the 3D is running */
+.dock{display:block;width:var(--w);aspect-ratio:2.45;border-radius:99px;background:var(--c)}
+html.gl-on .dock{background:none}
+.dock.r{--c:var(--g-red)}.dock.b{--c:var(--g-blue)}.dock.y{--c:var(--g-yellow)}.dock.g{--c:var(--g-green)}
 .lead{font-size:clamp(22px,2.4vw,32px);line-height:1.35;max-width:26ch;color:#fff;font-weight:500;letter-spacing:-.01em}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:40px}
 .cta p{font-size:14.5px;color:var(--text-3)}
-.facts{list-style:none;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.facts li{display:flex;flex-direction:column;gap:2px;padding-block:16px;border-bottom:1px solid var(--line);font-size:17px}
-.facts li:nth-child(odd){padding-right:20px}
-.facts span{color:var(--text-3);font-size:13px}
-.facts b{font-weight:600}
-.facts .live b{color:var(--cy)}
-.facts .live b::first-letter{text-transform:uppercase}
+.facts{--w:clamp(92px,10.5vw,148px);list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:40px clamp(20px,3vw,48px);margin-top:clamp(56px,7vw,104px)}
+.facts .dock{margin-bottom:22px}
+.facts b{display:block;font-size:clamp(20px,1.9vw,26px);font-weight:700;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+.facts span{display:block;margin-top:8px;font-size:16px;line-height:1.45;color:var(--text-2)}
+.facts .js-starts{font-weight:600;color:var(--cy)}
+.facts .js-starts::first-letter{text-transform:uppercase}
 
 /* marquee */
 .marquee{overflow:clip;padding-block:clamp(36px,5vw,80px);border-block:1px solid var(--line)}
@@ -203,15 +206,13 @@ html.fx .outcomes li + li{margin-top:0}
 .hl .rc{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb)) no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:.1em;margin-inline:-.1em} /* tight tracking pushes glyphs past their boxes; the padding gives the gradient room to paint them whole */
 .hl:has(.wd),.hl .wd:has(.rc){background:none}
 .big{font-weight:850;font-size:clamp(42px,6.4vw,96px);line-height:1.1;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
-.about .body{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(32px,6vw,96px);margin-top:clamp(48px,7vw,96px)}
-.about p{color:var(--text-2);max-width:44ch;font-size:18px}
+.about .big{max-width:none;font-size:clamp(40px,5.9vw,84px)}
+.about p{color:var(--text-2);max-width:50ch;margin-top:clamp(24px,3vw,40px);font-size:clamp(18px,1.6vw,21px)}
 .about strong{color:#fff;font-weight:600}
-.who{list-style:none;border-top:1px solid var(--line)}
-.who li{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:20px;padding-block:24px;border-bottom:1px solid var(--line)}
-.who b{font-size:clamp(21px,2vw,27px);font-weight:700;line-height:1.2}
-.who span{color:var(--text-2)}
-.org{display:flex;gap:16px;align-items:flex-start;margin-top:36px;font-size:15.5px;color:var(--text-2)}
-.org svg{width:50px;height:28px;flex-shrink:0;margin-top:3px}
+.who{--w:clamp(92px,9vw,120px);list-style:none;margin-top:clamp(48px,6vw,88px);border-top:1px solid var(--line)}
+.who li{display:grid;grid-template-columns:var(--w) 1fr 1.1fr;align-items:center;gap:8px clamp(24px,4vw,64px);padding-block:clamp(28px,3vw,40px);border-bottom:1px solid var(--line)}
+.who b{font-size:clamp(25px,3.2vw,44px);font-weight:800;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.who span{color:var(--text-2);font-size:clamp(16px,1.3vw,18px)}
 
 /* the day: stacked cards */
 .day{padding-block:clamp(80px,10vw,140px) 0}
@@ -409,8 +410,11 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
 /* responsive */
 @media (max-width:860px){
   :root{--bar:64px}
-  .intro-grid,.about .body,.card{grid-template-columns:1fr}
-  .who li{grid-template-columns:1fr;gap:6px}
+  .card{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}
+  .who{--w:72px}
+  .who li{grid-template-columns:var(--w) 1fr;gap:10px 18px}
+  .who span{grid-column:2}
   .know .wrap{grid-template-columns:1fr}
   .map{grid-area:auto;--out:var(--pad);margin:-8px calc(-1*var(--pad)) -24px}
   .faq{margin-top:20px}
@@ -546,26 +550,31 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
   </section>
 
   <section class="intro wrap" aria-label="Event details">
-    <div class="intro-grid">
-      <div>
-        <p class="lead js-wipe">A build day at UPM. Your team designs an app with AI tools, gives it a Firebase backend, and presents it by 6:00 PM.</p>
-        <div class="cta js-rise"><a class="btn btn-lg js-register mag" href="#register">Register to build <svg aria-hidden="true"><use href="#arr"/></svg></a><p>RM15 to register. Open to women of any background.</p></div>
-      </div>
-      <ul class="facts js-rise">
-        <li><span>Date</span><b>Sun, 10 Jan 2027</b></li>
-        <li><span>Time</span><b>8:00 AM to 6:00 PM</b></li>
-        <li><span>Venue</span><b>Faculty of Computer Science and Information Technology, UPM</b></li>
-        <li><span>Format</span><b>16 teams of 5</b></li>
-        <li><span>Level</span><b>Beginner-friendly</b></li>
-        <li class="live js-starts"><span>Starts</span><b class="js-countdown">10 Jan 2027</b></li>
-      </ul>
-    </div>
+    <p class="pitch js-fill">A build day at UPM. Your team designs an app with AI tools, gives it a Firebase backend, and presents it by 6:00 PM.</p>
+    <div class="cta js-rise"><a class="btn btn-lg js-register mag" href="#register">Register to build <svg aria-hidden="true"><use href="#arr"/></svg></a><p>Open to women of any background. No coding needed.</p></div>
+    <ul class="facts js-rise">
+      <li><i class="dock r"></i><b>Sunday, 10 January 2027</b><span>8:00 AM to 6:00 PM</span><span class="js-starts js-countdown">10 Jan 2027</span></li>
+      <li><i class="dock b"></i><b>FSKTM, UPM</b><span>Faculty of Computer Science and Information Technology</span></li>
+      <li><i class="dock y"></i><b>16 teams of 5</b><span>Teams form in the morning, so you can come alone.</span></li>
+      <li><i class="dock g"></i><b>RM15</b><span>Includes lunch, a tote bag, stickers and an e‑certificate.</span></li>
+    </ul>
   </section>
 
   <div class="marquee" aria-hidden="true">
     <div class="mq-row in"><span>Beyond boundaries <svg><use href="#spark"/></svg> Women who build <svg><use href="#spark"/></svg></span><span>Beyond boundaries <svg><use href="#spark"/></svg> Women who build <svg><use href="#spark"/></svg></span></div>
     <div class="mq-row out"><span>Design <svg><use href="#spark"/></svg> Build <svg><use href="#spark"/></svg> Ship <svg><use href="#spark"/></svg></span><span>Design <svg><use href="#spark"/></svg> Build <svg><use href="#spark"/></svg> Ship <svg><use href="#spark"/></svg></span><span>Design <svg><use href="#spark"/></svg> Build <svg><use href="#spark"/></svg> Ship <svg><use href="#spark"/></svg></span></div>
   </div>
+
+  <section class="about wrap" id="about" aria-labelledby="about-title">
+    <h2 class="big js-fill" id="about-title">For women who have an idea and want to <span class="hl">build it.</span></h2>
+    <p class="js-wipe">Many people have an idea for an app but not the skills or support to build it. At <strong>Women in Tech 2027</strong> you learn by building one, with women who work in tech beside you.</p>
+    <ul class="who">
+      <li class="js-wipe"><i class="dock r"></i><b>Any background</b><span>Women of any age or field of study who are curious about tech.</span></li>
+      <li class="js-wipe"><i class="dock b"></i><b>No coding needed</b><span>A workshop comes before each build session. If you already code, take your prototype further.</span></li>
+      <li class="js-wipe"><i class="dock y"></i><b>Help all day</b><span>Industry experts consult through both build sessions, and Stitch and Antigravity facilitators help every team.</span></li>
+      <li class="js-wipe"><i class="dock g"></i><b>Run by GDGoC UPM</b><span>Google Developer Group on Campus Universiti Putra Malaysia, the student tech community at UPM. Held with Kesatuan Mahasiswa and the Student Affairs Division (BHEP), UPM.</span></li>
+    </ul>
+  </section>
 
   <section class="build" id="build" aria-labelledby="build-title">
     <div class="wrap">
@@ -577,22 +586,6 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
         <li>Something to take home<small>A tote bag, a sticker pack and an e-certificate.</small></li>
       </ol>
       <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-    </div>
-  </section>
-
-  <section class="about wrap" id="about" aria-labelledby="about-title">
-    <h2 class="big js-fill" id="about-title">For women who have an idea and want to <span class="hl">build it.</span></h2>
-    <div class="body">
-      <div>
-        <p class="js-wipe">Many people have an idea for an app but not the skills or support to build it. At <strong>Women in Tech 2027</strong> you learn by building one, with women who work in tech beside you.</p>
-        <div class="org js-rise"><svg aria-hidden="true"><use href="#gdg"/></svg>
-          <p>Organised by <strong>Google Developer Group on Campus Universiti Putra Malaysia</strong>, the student tech community at UPM. Held with Kesatuan Mahasiswa and the Student Affairs Division (BHEP), UPM.</p></div>
-      </div>
-      <ul class="who">
-        <li class="js-wipe"><b>Any background</b><span>Women of any age or field of study who are curious about tech.</span></li>
-        <li class="js-wipe"><b>No coding needed</b><span>A workshop comes before each build session. If you already code, take your prototype further.</span></li>
-        <li class="js-wipe"><b>Help all day</b><span>Industry experts consult through both build sessions, and Stitch and Antigravity facilitators help every team.</span></li>
-      </ul>
     </div>
   </section>
 
@@ -685,6 +678,15 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
     </div>
   </section>
 
+  <section class="close wrap" id="register" aria-labelledby="reg-title">
+    <h2 class="regtitle" id="reg-title">Come <span class="hl">build</span><br>with us.</h2>
+    <p>80 places. Registration closes when they fill. <span class="js-starts">It starts <b class="js-countdown" style="color:var(--cy);font-weight:600">10 Jan 2027</b>.</span></p>
+    <div class="cta">
+      <a class="btn btn-lg js-register js-register-final mag" href="#register">Register for Women in Tech 2027 <svg aria-hidden="true"><use href="#arr"/></svg></a>
+    </div>
+    <p class="soon js-soon" role="status" hidden>The registration link opens soon. Follow @gdg.upm for the announcement.</p>
+  </section>
+
   <section class="crew" id="team" aria-labelledby="crew-title">
     <div class="wrap">
       <h2 class="big js-fill" id="crew-title">Organising <span class="hl">committee</span></h2>
@@ -752,15 +754,6 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
       </div>
     </div>
   </section>
-
-  <section class="close wrap" id="register" aria-labelledby="reg-title">
-    <h2 class="regtitle" id="reg-title">Come <span class="hl">build</span><br>with us.</h2>
-    <p>80 places. Registration closes when they fill. <span class="js-starts">It starts <b class="js-countdown" style="color:var(--cy);font-weight:600">10 Jan 2027</b>.</span></p>
-    <div class="cta">
-      <a class="btn btn-lg js-register js-register-final mag" href="#register">Register for Women in Tech 2027 <svg aria-hidden="true"><use href="#arr"/></svg></a>
-    </div>
-    <p class="soon js-soon" role="status" hidden>The registration link opens soon. Follow @gdg.upm for the announcement.</p>
-  </section>
 </main>
 
 <footer class="foot">
@@ -781,7 +774,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
       <p><b>Sunday, 10 January 2027</b>8:00 AM to 6:00 PM</p>
       <p><a href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">Faculty of Computer Science and Information Technology, UPM</a></p>
     </div>
-    <nav aria-label="Footer"><ul><li><a href="#build">Build</a></li><li><a href="#agenda">Schedule</a></li><li><a href="#speakers">Speakers</a></li><li><a href="#faq">Info</a></li><li><a href="#team">Committee</a></li><li><a href="#register">Register</a></li></ul></nav>
+    <nav aria-label="Footer"><ul><li><a href="#build">Build</a></li><li><a href="#agenda">Schedule</a></li><li><a href="#speakers">Speakers</a></li><li><a href="#faq">Info</a></li><li><a href="#register">Register</a></li><li><a href="#team">Committee</a></li></ul></nav>
     <a class="totop mag" href="#top"><span class="ship"><svg class="rocket" viewBox="0 0 64 104" aria-hidden="true">
       <defs><linearGradient id="rk" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d612f0"/><stop offset=".55" stop-color="#ff4fae"/><stop offset="1" stop-color="#ffb02e"/></linearGradient></defs>
       <path d="M16 45 3 61v19l15-9zM48 45l13 16v19l-15-9z" fill="url(#rk)"/><path d="M23 69h18l-2 8H25z" fill="#4a3cc4"/>
@@ -1450,7 +1443,7 @@ async function initMotion() {
     const brx = gsap.quickTo(barrow, "rotationX", { duration: 0.6, ease: "power3" }), bry = gsap.quickTo(barrow, "rotationY", { duration: 0.6, ease: "power3" });
     const q = sel => document.querySelector(sel);
     const stops = [
-      [".hero", q(".sel i:nth-child(2)")], [".intro", q(".intro .btn")], [".build", q(".steps")], [".about", q(".about .org svg")],
+      [".hero", q(".sel i:nth-child(2)")], [".build", q(".steps")],
       ...gsap.utils.toArray(".card").map(c => [c, c.querySelector(".when")]),
       ["#faq", q(".spot i:nth-child(2)")], [".close", q(".close .btn")], [".foot", q(".foot-brand .brand")]
     ];
@@ -1573,7 +1566,7 @@ async function initMotion() {
   }
 }
 
-// The pills' journey: scattered round the wordmark, assembled into the GDG mark, parked at the edges, then orbiting the call to action.
+// The pills' journey: scattered round the wordmark, resting beside each fact and reason, assembled into the GDG mark, parked at the edges, then orbiting the call to action.
 function choreograph3D({ THREE, U, pills, state }) {
   const narrow = () => innerWidth < 768;
   // Poses are screen-relative: fx, fy in -1..1 run to the visible edge at that depth, less a pill's reach, so pills sit whole in the corners.
@@ -1593,30 +1586,42 @@ function choreograph3D({ THREE, U, pills, state }) {
 
   // Each leg of the journey is a plain 0..1 that follows the scroll, and one mix per frame turns the legs into a pose. Nothing else
   // moves the pills, so however fast someone scrolls or jumps, they can only end up where that spot on the page says.
-  const markPose = i => { const m = pills[i].s.mark; return [m[0] * markS() + markX(), m[1] * markS() + markY(), m[2], 0, 0, pills[i].s.angle - Math.PI / 2]; };
-  const leg = { build: 0, about: 0, close: 0, gone: 0, back: 0 };
+  // The mark leaves with its section, so it never sits over the words that follow.
+  const build = document.querySelector(".build"), gone = () => Math.max(0, -build.getBoundingClientRect().top) / ppu();
+  const markPose = i => { const m = pills[i].s.mark; return [m[0] * markS() + markX(), m[1] * markS() + markY() + gone(), m[2], 0, 0, pills[i].s.angle - Math.PI / 2]; };
+  // A pill laid flat on its place in the text, scrolling with it. Order: red, blue, yellow, green, like the pills.
+  const docks = sel => gsap.utils.toArray(sel + " .dock");
+  const facts = docks(".facts"), who = docks(".who"), ppu = () => innerHeight / (2 * T * 9); // pixels to one unit at z=0
+  const dockPose = el => { const b = el.getBoundingClientRect(); return [(b.left + b.width / 2 - innerWidth / 2) / ppu(), (innerHeight / 2 - b.top - b.height / 2) / ppu(), 0, 0, 0, Math.PI / 2]; };
+  const dockS = el => el.offsetWidth / (1.62 * ppu()); // a pill is 1.62 units long
+  const leg = { facts: 0, build: 0, day: 0, about: 0, close: 0, gone: 0, back: 0, crew: 0 };
   const follow = (key, scrollTrigger) => gsap.fromTo(leg, { [key]: 0 }, { [key]: 1, ease: "none", overwrite: false, immediateRender: false, scrollTrigger: { ...scrollTrigger, scrub: 1.2 } });
   follow("build", { trigger: ".build", start: "top 80%", end: "+=160%" }); // assemble into the mark
-  follow("about", { trigger: ".about", start: "top 60%", end: "top top" }); // release to the edges
+  follow("facts", { trigger: ".intro", start: "top 90%", end: "top 45%" });
+  follow("about", { trigger: ".about", start: "top bottom", end: "top 40%" }); // drop to the rows below
+  follow("day", { trigger: ".cards", start: "top 10%", end: "+=70%" }); // release to the edges once a card hides the trip
   follow("close", { trigger: ".close", start: "top bottom", end: "top top" }); // orbit the final call to action
-  // Speakers and committee have the screen to themselves: the pills shrink away, then return for the call to action.
+  // Some sections have the screen to themselves: the pills shrink away, and return where the colour is theirs.
   follow("gone", { trigger: ".speakers", start: "top 70%", end: "top 25%" });
+  follow("crew", { trigger: ".crew", start: "top bottom", end: "top 65%" });
   follow("back", { trigger: ".close", start: "top 90%", end: "top 30%" });
   // Landing mid-page (a reload, a link) runs the pills' entrance late and would bring them back, so they are switched off outright here.
-  const hide = self => pills.forEach(p => { p.holder.visible = !self.isActive; });
-  ScrollTrigger.create({ trigger: ".speakers", start: "top -40%", endTrigger: ".close", end: "top 90%", onToggle: hide, onRefresh: hide });
+  const hide = () => pills.forEach(p => { p.holder.visible = !away.some(a => a.isActive); });
+  const away = [{ trigger: ".speakers", start: "top -40%", endTrigger: ".close", end: "top 90%" }, { trigger: ".crew", start: "top 20%", endTrigger: "html", end: "bottom top" }].map(a => ScrollTrigger.create({ ...a, onToggle: hide }));
+  hide(); ScrollTrigger.addEventListener("refresh", hide);
 
   const p3 = gsap.parseEase("power3.inOut"), p2 = gsap.parseEase("power2.inOut"), { interpolate: mix, clamp } = gsap.utils;
   const part = (v, i, gap) => clamp(0, 1, (v * (0.5 + 3 * gap) - i * gap) / 0.5); // the four pills set off one after another
   gsap.ticker.add(() => {
     pills.forEach((p, i) => {
-      const a = p3(part(leg.build, i, 0.08)), b = p2(part(leg.about, i, 0.05)), c = p2(part(leg.close, i, 0.05));
-      const m = markPose(i), e = edge(i), r = ring(i);
-      setPose(p, scatter(i).map((v, k) => mix(mix(mix(v, m[k], a), e[k], b), r[k], c)));
-      p.holder.scale.setScalar(mix(mix(ps(), markS(), a), ps(), b));
+      const f = p2(part(leg.facts, i, 0.05)), b = p2(part(leg.about, i, 0.05)), a = p3(part(leg.build, i, 0.08)), d = p2(part(leg.day, i, 0.05)), c = p2(part(leg.close, i, 0.05));
+      const through = (v, ...stops) => stops.reduce((x, [to, k]) => mix(x, to, k), v);
+      const n = dockPose(facts[i]), w = dockPose(who[i]), m = markPose(i), e = edge(i), r = ring(i);
+      setPose(p, scatter(i).map((v, k) => through(v, [n[k], f], [w[k], b], [m[k], a], [e[k], d], [r[k], c])));
+      p.holder.scale.setScalar(through(ps(), [dockS(facts[i]), f], [dockS(who[i]), b], [markS(), a], [ps(), d]));
     });
-    state.float = mix(mix(mix(1, 0.05, p2(leg.build)), 0.7, leg.about), 1, leg.close);
-    state.size = mix(mix(1, 0.001, leg.gone), 1, leg.back);
+    state.float = mix(mix(mix(1, 0.05, leg.facts), 0.7, leg.day), 1, leg.close);
+    state.size = mix(mix(mix(1, 0.001, leg.gone), 1, leg.back), 0.001, leg.crew);
   });
 
   // Colour wash per section: the background's glow shifts hue as you move through the page.
