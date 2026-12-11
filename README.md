@@ -45,6 +45,8 @@ Set `REGISTER_URL` in both pages:
 - The form's address: every Register button opens the form.
 - `"closed"`: the buttons go away and the page says registration has closed. This also happens by itself when the event ends.
 
+Also update the registration line in `public/llms.txt`, which AI assistants read.
+
 ## How it works
 
 - GSAP and Lenis handle scrolling and animation. Three.js draws the background, the pills and the footer rocket. All three are in `assets/vendor/`, with the version in each file name, so the page loads nothing from other sites.

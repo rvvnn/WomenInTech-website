@@ -363,7 +363,6 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
 .word .w,.word .t{padding-right:.12em}
 .word .t{padding-left:.1em;padding-top:.15em;margin-top:-.15em} /* the gradient only paints inside the box: room for the i's dot above the tight line height */
 .word .w{padding-top:.08em;margin-top:-.08em;padding-left:.12em;margin-left:-.12em}
-.regtitle .rl-mask{padding:.22em .1em;margin:-.22em -.1em}
 .word .w .ch{padding-inline:.1em;margin-inline:-.1em}
 .loader .count{padding-inline:.1em}
 .foot-word .ch{padding-inline:.1em;margin-inline:-.1em}
@@ -1147,7 +1146,7 @@ async function initRocket({ THREE }) {
   const cam = new THREE.OrthographicCamera(0, 1, 1, 0, 0, 2000); cam.position.z = 1000;
   const rest = { lift: 0, burn: 0.35, rate: 0, shake: 0, p: 0, ring: 1 }, s = { ...rest };
   let flying = null, seen = false, next = 0;
-  const fit = () => { const w = flying ? innerWidth : ship.offsetWidth, h = flying ? innerHeight : ship.offsetHeight; renderer.setSize(w, h); cam.right = w; cam.top = h; cam.updateProjectionMatrix(); };
+  const fit = () => { const w = flying ? innerWidth : ship.offsetWidth, h = flying ? innerHeight : ship.offsetHeight; renderer.setPixelRatio(flying ? 1 : Math.min(devicePixelRatio, 2)); /* full screen at full sharpness costs hundreds of MB */ renderer.setSize(w, h); cam.right = w; cam.top = h; cam.updateProjectionMatrix(); };
   const path = p => { const t = p * p * (3 - 2 * p); return [flying.x + (innerWidth * 0.5 - flying.x) * t + Math.sin(p * 6.3) * p * innerWidth * 0.1, flying.y + (innerHeight + 250 - flying.y) * p]; };
   const frame = (time, ms) => {
     if (!flying && !seen) return;
@@ -1263,11 +1262,11 @@ async function initMotion() {
   buildTl.to({}, { duration: 0.6 });
 
   await slice();
-  // Running text wipes up from behind a clip, keeping the browser's own line breaks.
+  // Running text wipes up from behind a clip, keeping the browser's own line breaks. It fades with opacity, not visibility: screen readers and the Tab key still reach it.
   // Opening an answer changes the page height, so the scroll triggers below it are measured again.
   document.querySelectorAll(".faq details").forEach(d => d.addEventListener("toggle", () => d.open && setTimeout(() => ScrollTrigger.refresh(), 550)));
-  gsap.utils.toArray(".js-wipe").forEach(el => gsap.from(el, { yPercent: 30, clipPath: "inset(0 0 100% 0)", autoAlpha: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
-  gsap.utils.toArray(".js-rise").forEach(el => gsap.from(el, { y: 48, autoAlpha: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
+  gsap.utils.toArray(".js-wipe").forEach(el => gsap.from(el, { yPercent: 30, clipPath: "inset(0 0 100% 0)", opacity: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
+  gsap.utils.toArray(".js-rise").forEach(el => gsap.from(el, { y: 48, opacity: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
   await slice();
   // Big headings fill in word by word.
   gsap.utils.toArray(".js-fill").forEach(h => {
@@ -1320,9 +1319,9 @@ async function initMotion() {
   };
   ScrollTrigger.create({ trigger: ".cards", start: "top bottom", end: "bottom top", onUpdate: stack, onRefresh: stack });
   cards.forEach((c, i) => {
-    gsap.from(c.querySelectorAll(".slots li"), { x: 40, autoAlpha: 0, duration: 1, stagger: 0.07, ease, scrollTrigger: { trigger: c, start: "top 70%" } });
+    gsap.from(c.querySelectorAll(".slots li"), { x: 40, opacity: 0, duration: 1, stagger: 0.07, ease, scrollTrigger: { trigger: c, start: "top 70%" } });
     gsap.from(c.querySelector(".ruler i"), { scaleX: 0, duration: 1.3, ease: "power3.inOut", scrollTrigger: { trigger: c, start: "top 75%" } });
-    gsap.from(c.querySelector(".when"), { yPercent: 60, autoAlpha: 0, duration: 1.2, ease, scrollTrigger: { trigger: c, start: "top 75%" } });
+    gsap.from(c.querySelector(".when"), { yPercent: 60, opacity: 0, duration: 1.2, ease, scrollTrigger: { trigger: c, start: "top 75%" } });
   });
 
   await slice();
@@ -1364,7 +1363,7 @@ async function initMotion() {
   const fwEl = document.querySelector(".foot-word"), fw = SplitText.create(fwEl, { type: "chars", charsClass: "ch" }).chars;
   fwEl.classList.add("split"); sweep(fwEl, fw);
   gsap.from(fw, { yPercent: 100, autoAlpha: 0, stagger: 0.035, ease: "none", scrollTrigger: { trigger: ".foot-word", start: "top bottom", end: "bottom bottom", scrub: 1 } });
-  gsap.from(".foot-top > *", { y: 40, autoAlpha: 0, duration: 1.2, stagger: 0.08, ease, scrollTrigger: { trigger: ".foot", start: "top 85%" } });
+  gsap.from(".foot-top > *", { y: 40, opacity: 0, duration: 1.2, stagger: 0.08, ease, scrollTrigger: { trigger: ".foot", start: "top 85%" } });
 
   await slice();
   // The GDGoC UPM cursor: as each section arrives it glides over and points at one thing there. It keeps to the left side of the screen, pointing rightwards at each target from its left.
@@ -1494,6 +1493,10 @@ async function initMotion() {
       b.addEventListener("pointerleave", () => { x(0); y(0); });
     });
   }
+
+  // A link straight to a section: the pinned sections have just made the page longer, so go there again. A refresh keeps its own place.
+  const section = document.getElementById(location.hash.slice(1));
+  if (section && performance.getEntriesByType("navigation")[0]?.type === "navigate") { ScrollTrigger.refresh(); section.scrollIntoView(); }
 }
 
 // The pills' journey: scattered round the wordmark, resting beside each fact and reason, assembled into the GDG mark, parked at the edges, then orbiting the call to action.

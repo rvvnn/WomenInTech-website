@@ -14,4 +14,5 @@ cp index.html public/* "$site/"; cp preview/index.html "$site/preview/"
 grep -ohE 'assets/[A-Za-z0-9/_.-]+' index.html preview/index.html public/404.html | sort -u > "$site.list"
 while read -r f; do mkdir -p "$site/$(dirname "$f")"; cp "$f" "$site/$f"; done < "$site.list"
 [ "${1:-}" = --dry-run ] && { (cd "$site" && find . -type f | sort); exit; }
+[ -z "$(git status --porcelain)" ] || echo "Warning: publishing changes that are not committed."
 npx -y wrangler@4 deploy --assets "$site"
