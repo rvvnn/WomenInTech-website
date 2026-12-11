@@ -797,18 +797,22 @@ const REGISTER_URL = "";
 // Countdown in Malaysian calendar days, so it says "tomorrow" all day on the 9th and "today" from midnight until the event ends.
 const startsIn = now => { const left = Date.UTC(2027, 0, 10) / 864e5 - Math.floor((now + 8 * 36e5) / 864e5);
   return left > 1 ? `in ${left} days` : left === 1 ? "tomorrow" : now < Date.parse("2027-01-10T18:00+08:00") ? "today" : ""; };
-const starts = startsIn(Date.now());
-
-if (REGISTER_URL === "closed" || !starts) {
-  document.querySelector(".close > p").textContent = "Registration has closed. Follow @gdg.upm for our next event.";
-  document.querySelectorAll(".intro .cta, .close .cta, .js-register").forEach(el => el.remove());
-} else if (REGISTER_URL) {
+if (REGISTER_URL && REGISTER_URL !== "closed") {
   document.querySelectorAll(".js-register").forEach(a => { a.href = REGISTER_URL; a.target = "_blank"; a.rel = "noopener"; });
 } else {
   document.querySelector(".js-register-final").addEventListener("click", e => { e.preventDefault(); document.querySelector(".js-soon").hidden = false; });
 }
 
-document.querySelectorAll(".js-countdown").forEach(el => { if (starts) el.textContent = starts; else el.closest(".js-starts").remove(); });
+// Checked every minute, so a tab left open overnight stays right.
+const update = () => {
+  const starts = startsIn(Date.now());
+  if (REGISTER_URL === "closed" || !starts) {
+    document.querySelector(".close > p").textContent = "Registration has closed. Follow @gdg.upm for our next event.";
+    document.querySelectorAll(".intro .cta, .close .cta, .js-register, .js-soon").forEach(el => el.remove());
+  }
+  document.querySelectorAll(".js-countdown").forEach(el => { if (starts) el.textContent = starts; else el.closest(".js-starts").remove(); });
+};
+update(); setInterval(update, 60000);
 
 const bar = document.querySelector(".bar");
 const solid = () => bar.classList.toggle("is-solid", scrollY > innerHeight * 0.6);
