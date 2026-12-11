@@ -243,18 +243,19 @@ html.fx .outcomes li + li{margin-top:0}
 /* speakers: a pinned reel, one speaker at a time */
 .spk-head{text-align:center}
 /* Each speaker is a full-screen magazine cover: GDG mark, first name, portrait (a cut-out), then the rest of the name in front. */
-.reel{position:relative;height:100svh;overflow:clip}
+/* As tall as the screen with the phone's toolbar tucked away, so no strip shows under it; --tb, the toolbar, keeps the text clear when it is out. */
+.reel{--tb:calc(100lvh - 100svh);position:relative;height:100lvh;overflow:clip}
 .reel-in{position:relative;height:100%}
 .spk{--x:40%;--y:34%;--k:var(--shut,0);position:absolute;inset:0;overflow:hidden;background:var(--c);clip-path:inset(calc(var(--y)*var(--k)) calc(var(--x)*var(--k)) round calc(400px*var(--k)))}
 .spk::after{content:"";position:absolute;inset:58% 0 0;z-index:2;background:linear-gradient(180deg,transparent,color-mix(in oklab,var(--c) 30%,#0d0530) 88%);pointer-events:none}
 .spk .mark4{position:absolute;--w:max(112vw,150svh);left:calc(50% - var(--w)/2);top:calc(46% - var(--w)/4);width:var(--w);aspect-ratio:2;fill:none;stroke:color-mix(in srgb,var(--c) 82%,#000);stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
-.spk .pic{position:absolute;z-index:1;--w:78svh;left:calc(50% - var(--w)/2);bottom:0;width:var(--w);height:74svh} /* centred without translate: GSAP would freeze it in pixels */
+.spk .pic{position:absolute;z-index:1;--w:calc(78svh + var(--tb));left:calc(50% - var(--w)/2);bottom:0;width:var(--w);height:calc(74svh + var(--tb))} /* centred without translate: GSAP would freeze it in pixels */
 .spk .pic :is(img,.ph){position:absolute;inset:auto 0 0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%}
 .spk .pic .ph{color:color-mix(in oklab,var(--c) 30%,#120842)}
-.spk .name{position:absolute;inset:calc(var(--bar) + 1.5svh) var(--pad) calc(128px + 2svh);display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-weight:850;--max:min(17vw,25svh);font-size:var(--fs,var(--max));line-height:.9;letter-spacing:-.045em;color:#fff}
+.spk .name{position:absolute;inset:calc(var(--bar) + 1.5svh) var(--pad) calc(128px + 2svh + var(--tb));display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-weight:850;--max:min(17vw,25svh);font-size:var(--fs,var(--max));line-height:.9;letter-spacing:-.045em;color:#fff}
 .spk .name span{position:relative;width:max-content}
 .spk .name span+span{z-index:3}
-.info{position:absolute;z-index:3;inset:auto var(--pad) 60px;display:grid;grid-template-columns:1fr auto;gap:2px 40px;align-items:end;text-align:left}
+.info{position:absolute;z-index:3;inset:auto var(--pad) calc(60px + var(--tb));display:grid;grid-template-columns:1fr auto;gap:2px 40px;align-items:end;text-align:left}
 .spk .info p{margin:0}
 .spk .role{font-size:clamp(18px,1.7vw,22px)}
 .spk .role b{font-weight:700}
@@ -262,8 +263,8 @@ html.fx .outcomes li + li{margin-top:0}
 .spk .session{grid-column:2;grid-row:1/3;font-size:17px;font-weight:600}
 .spk .session a{display:inline-block;padding-block:10px;color:#fff;text-decoration-thickness:1px;text-underline-offset:.3em}
 .spk .session a:hover{text-decoration-thickness:2px}
-.reel .steps{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);margin:0}
-html:not(.fx) .reel{height:auto;display:block}
+.reel .steps{position:absolute;left:50%;bottom:calc(24px + var(--tb));transform:translateX(-50%);margin:0}
+html:not(.fx) .reel{--tb:0px;height:auto;display:block}
 html:not(.fx) .reel-in{height:auto;display:grid}
 html:not(.fx) .spk{position:relative;height:min(760px,100svh)}
 html:not(.fx) .reel .steps{display:none}
@@ -434,8 +435,8 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
   .totop{width:158px;margin-block:-24px 0}
   .spk{--x:30%;--y:40%}
   .spk .mark4{--w:175vw;top:calc(42% - var(--w)/4)}
-  .spk .pic{--w:70svh;height:70svh}
-  .spk .name{--max:min(22vw,15svh);bottom:calc(186px + 1svh)}
+  .spk .pic{--w:calc(70svh + var(--tb));height:calc(70svh + var(--tb))}
+  .spk .name{--max:min(22vw,15svh);bottom:calc(186px + 1svh + var(--tb))}
   .info{grid-template-columns:1fr;text-align:center;justify-items:center}
   .spk .role{font-size:17px}
   .spk .bio{font-size:15px}
@@ -478,10 +479,10 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
 }
 /* phones on their side */
 @media (max-height:560px){
-  .spk .name{--max:min(15vw,27svh);top:var(--bar);bottom:84px}
-  .spk .pic{height:64svh}
-  .info{bottom:36px}
-  .reel .steps{bottom:14px}
+  .spk .name{--max:min(15vw,27svh);top:var(--bar);bottom:calc(84px + var(--tb))}
+  .spk .pic{height:calc(64svh + var(--tb))}
+  .info{bottom:calc(36px + var(--tb))}
+  .reel .steps{bottom:calc(14px + var(--tb))}
   .spk .bio{display:none}
   .build{padding-top:var(--bar)}
   .build h2{font-size:34px;max-width:none}
@@ -1616,8 +1617,9 @@ function choreograph3D({ THREE, U, pills, state }) {
   follow("back", { trigger: ".close", start: "top 90%", end: "top 30%" });
   // Landing mid-page (a reload, a link) runs the pills' entrance late and would bring them back, so they are switched off outright here.
   let hidden = false;
+  let away = []; // ScrollTrigger can call hide while this list is still being made
   const hide = () => { hidden = away.some(a => a.isActive); };
-  const away = [{ trigger: ".speakers", start: "top -40%", endTrigger: ".close", end: "top 90%" }, { trigger: ".crew", start: "top 20%", endTrigger: "html", end: "bottom top" }].map(a => ScrollTrigger.create({ ...a, onToggle: hide }));
+  away = [{ trigger: ".speakers", start: "top -40%", endTrigger: ".close", end: "top 90%" }, { trigger: ".crew", start: "top 20%", endTrigger: "html", end: "bottom top" }].map(a => ScrollTrigger.create({ ...a, onToggle: hide }));
   hide(); ScrollTrigger.addEventListener("refresh", hide);
 
   const p3 = gsap.parseEase("power3.inOut"), p2 = gsap.parseEase("power2.inOut"), { interpolate: mix, clamp } = gsap.utils;

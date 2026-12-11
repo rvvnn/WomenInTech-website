@@ -1546,8 +1546,9 @@ function choreograph3D({ THREE, U, pills, state }) {
   follow("back", { trigger: ".close", start: "top 90%", end: "top 30%" });
   // Landing mid-page (a reload, a link) runs the pills' entrance late and would bring them back, so they are switched off outright here.
   let hidden = false;
+  let away = []; // ScrollTrigger can call hide while this list is still being made
   const hide = () => { hidden = away.some(a => a.isActive); };
-  const away = [{ trigger: ".know", start: "top 20%", endTrigger: ".close", end: "top 90%" }, { trigger: ".crew", start: "top 20%", endTrigger: "html", end: "bottom top" }].map(a => ScrollTrigger.create({ ...a, onToggle: hide }));
+  away = [{ trigger: ".know", start: "top 20%", endTrigger: ".close", end: "top 90%" }, { trigger: ".crew", start: "top 20%", endTrigger: "html", end: "bottom top" }].map(a => ScrollTrigger.create({ ...a, onToggle: hide }));
   hide(); ScrollTrigger.addEventListener("refresh", hide);
 
   const p3 = gsap.parseEase("power3.inOut"), p2 = gsap.parseEase("power2.inOut"), { interpolate: mix, clamp } = gsap.utils;
