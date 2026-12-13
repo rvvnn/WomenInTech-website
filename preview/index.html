@@ -13,9 +13,15 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/pixelify-sans-700-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/michroma-400-latin.woff2">
 <script>
-  // Motion build only when the visitor allows motion; a safety timer clears the loader if the libraries never arrive.
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fx");
-  setTimeout(() => document.documentElement.classList.add("loaded"), 6000);
+  // Motion build only when the visitor allows motion; skip preloader for returning visitors in the same session, and hard-cap loader at <=1000ms.
+  (() => {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let seen = false;
+    try { seen = sessionStorage.getItem("wit2027_seen") === "1"; } catch {}
+    if (!reduced) document.documentElement.classList.add("fx");
+    if (reduced || seen) document.documentElement.classList.add("loaded", "skip-loader");
+    else setTimeout(() => { document.documentElement.classList.add("loaded"); try { sessionStorage.setItem("wit2027_seen", "1"); } catch {} }, 1000);
+  })();
 </script>
 <style>
 @font-face{font-family:"WIT Outline";font-weight:850;font-display:swap;src:url("../assets/fonts/google-sans-flex-850-outline.woff2") format("woff2")} /* Google Sans Flex at 850, overlaps merged: an outline traces every contour, so the variable font's overlapping strokes would show inside the letters */
@@ -52,8 +58,8 @@ html.gl-on body{background:none}
 
 [tabindex="-1"]:focus{outline:none} /* sections focused by a page link */
 /* preloader */
-.loader{display:none}
-html.fx .loader{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--ink);transition:clip-path .45s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
+.loader,html.skip-loader .loader{display:none}
+html.fx:not(.skip-loader) .loader{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--ink);transition:clip-path .45s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
 html.fx.loaded .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .loader .count{font-weight:850;font-size:clamp(96px,22vw,300px);line-height:.8;letter-spacing:-.05em;background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
 .loader p{position:absolute;left:var(--pad);bottom:36px;font-size:14px;color:var(--text-3);letter-spacing:.02em}
@@ -67,6 +73,8 @@ html.fx.loaded .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .arrow .lay:nth-child(3){transform:translateZ(-3px);fill:#6a0b82}.arrow .lay:nth-child(4){transform:translateZ(-1.5px);fill:#8a1196}
 .arrow .top{fill:url(#ptrg);stroke:#fff;stroke-width:1.3;stroke-linejoin:round;filter:drop-shadow(0 8px 10px #0009)}
 .tag{position:absolute;left:24px;top:27px;display:block;background:linear-gradient(90deg,#b800dc,#c4166a);color:#fff;font:600 13px var(--sans);padding:4px 10px;border-radius:7px;white-space:nowrap;box-shadow:0 6px 16px #0006,inset 0 1px 0 #ffffff40;transform-origin:0 0}
+.tag::before{content:attr(data-label)}
+.tag[data-label=""]{display:none}
 .cursor.flip .tag{left:auto;right:14px;transform-origin:100% 0}
 .down .arrow{scale:.82}
 @media (pointer:fine){
@@ -134,7 +142,25 @@ html.cur .menu,html.cur .menu :is(a,button){cursor:auto}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;display:grid;place-items:center;padding:var(--bar) var(--pad) 40px;overflow:clip;container-type:inline-size}
-.mark{--fw:clamp(64px,min(17cqi,23svh),200px);position:relative;width:min(100%,1100px)}
+.hero-atmo{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+  -webkit-mask:radial-gradient(ellipse 84% 78% at 50% 48%,#000 42%,transparent 100%);
+  mask:radial-gradient(ellipse 84% 78% at 50% 48%,#000 42%,transparent 100%)}
+.mark{--fw:clamp(64px,min(17cqi,23svh),200px);position:relative;z-index:2;width:min(100%,1100px)}
+/* editorial parallax context chips in hero margins on desktop, tucked cleanly in flow below 900px */
+.hero-chips{list-style:none;position:absolute;inset:0;z-index:2;pointer-events:none}
+.hchip{position:absolute;display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;
+  font:500 13px/1.1 var(--sans);letter-spacing:.02em;color:#f3efff;white-space:nowrap;
+  background:#150a4b99;border:1px solid #ffffff26;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 10px 28px #07022466,inset 0 1px 0 #ffffff22;will-change:transform}
+.hchip i{width:7px;height:7px;border-radius:50%;background:var(--dot,var(--cy));box-shadow:0 0 10px var(--dot,var(--cy));flex-shrink:0}
+.hchip-1{left:var(--pad);top:calc(var(--bar) + 22px);--dot:var(--g-blue)}
+.hchip-2{right:var(--pad);top:calc(var(--bar) + 22px);--dot:var(--g-yellow)}
+.hchip-3{left:var(--pad);bottom:30px;--dot:var(--g-green)}
+@media (max-width:899px){
+  .hero{height:auto;min-height:100svh;align-content:center;gap:24px;padding-bottom:76px}
+  .hero-chips{position:static;inset:auto;width:min(100%,1100px);display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto}
+  .hchip{position:static;inset:auto;transform:none!important;font-size:12.5px;padding:7px 12px}
+}
 .word{font-weight:850;line-height:.86;letter-spacing:-.035em;font-size:var(--fw)}
 .word .w{display:block;width:max-content;padding-bottom:.04em;overflow:hidden;background:linear-gradient(90deg,var(--mag) 0%,#ff4fae 55%,var(--amb) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .word .w.split{background:none}
@@ -149,7 +175,7 @@ html.cur .menu,html.cur .menu :is(a,button){cursor:auto}
 .dateframe i:nth-child(1){top:-5px;left:-5px}.dateframe i:nth-child(2){top:-5px;right:-5px}.dateframe i:nth-child(3){bottom:-5px;left:-5px}.dateframe i:nth-child(4){bottom:-5px;right:-5px}
 .tagline{font-family:Michroma,var(--sans);font-size:clamp(14px,1.9vw,24px);letter-spacing:.14em;text-transform:uppercase;line-height:1.35;color:#e4dcff;text-align:right}
 .tagline span{display:block;white-space:nowrap}
-.cue{position:absolute;left:50%;bottom:24px;translate:-50% 0;font:500 13px var(--sans);letter-spacing:.02em;color:var(--text-3);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue{position:absolute;left:50%;bottom:24px;z-index:2;translate:-50% 0;font:500 13px var(--sans);letter-spacing:.02em;color:var(--text-3);display:flex;flex-direction:column;align-items:center;gap:8px}
 .cue i{width:1.5px;height:34px;background:linear-gradient(var(--text-3),transparent)}
 
 /* intro: the one home for logistics */
@@ -277,6 +303,7 @@ html:not(.fx) .reel .steps{display:none}
 @media (hover:hover){.face:hover :is(img,.ph){transform:scale(1.03)}}
 .uname{position:relative;width:max-content;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(44px,8svh,88px);line-height:1.1;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.5px #ffffff73}
 .uname .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0}
+.uname .fill::before,.outline .fill::before{content:attr(data-text)}
 .board{margin-top:clamp(40px,5vw,72px)}
 .board .uname{font-size:clamp(30px,4vw,52px)}
 .board ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,24px);margin-top:24px}
@@ -506,7 +533,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
 
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="loader" aria-hidden="true"><span class="count">00</span><p>Women in Tech 2027 by GDGoC UPM</p><i class="bar-line"></i></div>
-<div class="cursor" aria-hidden="true"><div class="arrow"><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="top"><use href="#ptr"/></svg></div><span class="tag">you</span></div>
+<div class="cursor" aria-hidden="true"><div class="arrow"><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="top"><use href="#ptr"/></svg></div><span class="tag" data-label=""></span></div>
 <i class="progress" aria-hidden="true"></i>
 
 <header class="bar">
@@ -530,6 +557,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
+    <canvas class="hero-atmo" aria-hidden="true"></canvas>
     <div class="mark">
       <p class="by">An initiative by <img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="Google Developer Group, Universiti Putra Malaysia" width="1920" height="390"></p>
       <h1 class="word" id="hero-title" aria-label="Women in Tech"><span class="sel"><i></i><i></i><i></i><i></i><span class="w">WOMEN</span></span><span class="t">in <span class="px">Tech</span></span></h1>
@@ -538,6 +566,11 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
         <p class="tagline"><span>Beyond boundaries:</span><span>women who build</span></p>
       </div>
     </div>
+    <ul class="hero-chips" aria-label="Event highlights">
+      <li class="hchip hchip-1" data-parallax="-38"><i></i>16 teams &times; 5 builders</li>
+      <li class="hchip hchip-2" data-parallax="-58"><i></i>RM15 &middot; Lunch + Swag</li>
+      <li class="hchip hchip-3" data-parallax="-26"><i></i>No coding needed</li>
+    </ul>
     <p class="cue" aria-hidden="true">Scroll<i></i></p>
   </section>
 
@@ -630,7 +663,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
 
   <section class="speakers" id="speakers" aria-labelledby="speakers-title">
     <div class="spk-head wrap">
-      <h2 id="speakers-title"><span class="outline js-outline">Speakers<span class="fill" aria-hidden="true">Speakers</span></span></h2>
+      <h2 id="speakers-title"><span class="outline js-outline">Speakers<span class="fill" aria-hidden="true" data-text="Speakers"></span></span></h2>
     </div>
     <div class="reel">
       <div class="reel-in">
@@ -682,7 +715,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
   <section class="crew" id="team" aria-labelledby="crew-title">
     <div class="wrap">
       <h2 class="big js-fill" id="crew-title">Organising <span class="hl">committee</span></h2>
-        <div class="board"><h3 class="uname">Top Board<span class="fill" aria-hidden="true">Top Board</span></h3><ul>
+        <div class="board"><h3 class="uname">Top Board<span class="fill" aria-hidden="true" data-text="Top Board"></span></h3><ul>
           <li class="face"><img src="../assets/committee/mah-cai-ying.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><div><b>Mah Cai Ying</b><span>Director</span></div></li>
           <li class="face"><img src="../assets/committee/phang-xin-hui.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><div><b>Phang Xin Hui</b><span>Co-Director</span></div></li>
           <li class="face"><img src="../assets/committee/harrendrapathy-pupathy.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><div><b>Harrendrapathy a/l Pupathy</b><span>Treasurer</span></div></li>
@@ -690,7 +723,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
     </div>
     <div class="wall">
       <div class="track">
-        <div class="unit"><h3 class="uname">Public relations<span class="fill" aria-hidden="true">Public relations</span></h3><ul>
+        <div class="unit"><h3 class="uname">Public relations<span class="fill" aria-hidden="true" data-text="Public relations"></span></h3><ul>
           <li class="face"><img src="../assets/committee/annisa-izzati-iskandar.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Annisa Izzati Iskandar</b><span>PR Lead</span></div></li>
           <li class="face"><img src="../assets/committee/lee-jia-wei.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Lee Jia Wei</b><span>Sponsorship Lead</span></div></li>
           <li class="face"><img src="../assets/committee/alghifari-muhammad-fabian.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Alghifari Muhammad Fabian</b></div></li>
@@ -699,35 +732,35 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
           <li class="face"><img src="../assets/committee/nurain-aisyah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nurain Aisyah binti Mohd Faizal</b></div></li>
           <li class="face"><img src="../assets/committee/zou-zhengxuan.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Zou Zhengxuan</b></div></li>
         </ul></div>
-        <div class="unit"><h3 class="uname">Publicity<span class="fill" aria-hidden="true">Publicity</span></h3><ul>
+        <div class="unit"><h3 class="uname">Publicity<span class="fill" aria-hidden="true" data-text="Publicity"></span></h3><ul>
           <li class="face"><img src="../assets/committee/chee-wei-jing.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Chee Wei Jing</b><span>Unit Lead</span></div></li>
           <li class="face"><img src="../assets/committee/nur-amalina.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nur Amalina binti Babah</b></div></li>
           <li class="face"><img src="../assets/committee/nur-sakinah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nur Sakinah binti Muhammad Ehsan Sabri</b></div></li>
         </ul></div>
-        <div class="unit"><h3 class="uname">Multimedia<span class="fill" aria-hidden="true">Multimedia</span></h3><ul>
+        <div class="unit"><h3 class="uname">Multimedia<span class="fill" aria-hidden="true" data-text="Multimedia"></span></h3><ul>
           <li class="face"><img src="../assets/committee/nur-nasyrah-ahmad.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nur Nasyrah Ahmad</b><span>Unit Lead</span></div></li>
           <li class="face"><img src="../assets/committee/muhammad-reza-husnayn.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Muhammad Reza Husnayn bin Mohd Ghouse</b></div></li>
           <li class="face"><img src="../assets/committee/puteri-nur-khadeeja.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Puteri Nur Khadeeja binti Faizul Nizam</b></div></li>
           <li class="face"><img src="../assets/committee/siti-mariah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Siti Mariah binti Mohd Basuni</b></div></li>
         </ul></div>
-        <div class="unit"><h3 class="uname">Logistics<span class="fill" aria-hidden="true">Logistics</span></h3><ul>
+        <div class="unit"><h3 class="uname">Logistics<span class="fill" aria-hidden="true" data-text="Logistics"></span></h3><ul>
           <li class="face"><img src="../assets/committee/yutika-ramesh.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Yutika a/p Ramesh</b><span>Unit Lead</span></div></li>
           <li class="face"><img src="../assets/committee/kanagesswari-rajasegaran.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Kanagesswari a/p Rajasegaran</b></div></li>
           <li class="face"><svg class="ph" aria-hidden="true"><use href="#person"/></svg><div><b>Lui Qi Theng</b></div></li>
           <li class="face"><img src="../assets/committee/nur-afiqah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nur Afiqah binti Abdul Rahman</b></div></li>
         </ul></div>
-        <div class="unit"><h3 class="uname">Technical<span class="fill" aria-hidden="true">Technical</span></h3><ul>
+        <div class="unit"><h3 class="uname">Technical<span class="fill" aria-hidden="true" data-text="Technical"></span></h3><ul>
           <li class="face"><img src="../assets/committee/bryan-lue-bing-yang.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Bryan Lue Bing Yang</b><span>Unit Lead</span></div></li>
           <li class="face"><img src="../assets/committee/ruvanesh-jagatisvaran.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Ruvanesh a/l Jagatisvaran</b></div></li>
         </ul></div>
-        <div class="unit"><h3 class="uname">Google Stitch<span class="fill" aria-hidden="true">Google Stitch</span></h3><ul>
+        <div class="unit"><h3 class="uname">Google Stitch<span class="fill" aria-hidden="true" data-text="Google Stitch"></span></h3><ul>
           <li class="face"><img src="../assets/committee/chong-zi-xuan.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Chong Zi Xuan</b></div></li>
           <li class="face"><img src="../assets/committee/nur-alya-nabilah.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nur Alya Nabilah binti Muhammad Adzuan</b></div></li>
           <li class="face"><img src="../assets/committee/nureen-husna.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nureen Husna binti Sharil</b></div></li>
           <li class="face"><img src="../assets/committee/wan-alia-kautsar.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Wan Alia Kautsar binti Wan Mohd Hazim</b></div></li>
           <li class="face"><img src="../assets/committee/zeti-ellyana.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Zeti Ellyana binti Norman Yusof</b></div></li>
         </ul></div>
-        <div class="unit"><h3 class="uname">Google Antigravity<span class="fill" aria-hidden="true">Google Antigravity</span></h3><ul>
+        <div class="unit"><h3 class="uname">Google Antigravity<span class="fill" aria-hidden="true" data-text="Google Antigravity"></span></h3><ul>
           <li class="face"><img src="../assets/committee/andrea-ding-xin-yi.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Andrea Ding Xin Yi</b></div></li>
           <li class="face"><img src="../assets/committee/mohamed-rafik-ayesha.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Mohamed Rafik Ayesha</b></div></li>
           <li class="face"><img src="../assets/committee/muhammad-aqeel-eddin.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Muhammad Aqeel Eddin</b></div></li>
@@ -735,7 +768,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
           <li class="face"><img src="../assets/committee/teh-xin-di.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Teh Xin Di</b></div></li>
           <li class="face"><img src="../assets/committee/vince-lim-yong-hern.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Vince Lim Yong Hern</b></div></li>
         </ul></div>
-        <div class="unit"><h3 class="uname">Google Firebase<span class="fill" aria-hidden="true">Google Firebase</span></h3><ul>
+        <div class="unit"><h3 class="uname">Google Firebase<span class="fill" aria-hidden="true" data-text="Google Firebase"></span></h3><ul>
           <li class="face"><img src="../assets/committee/ammar-fauzan.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Ammar Fauzan bin Arif Fahmi</b></div></li>
           <li class="face"><img src="../assets/committee/ariff-danial.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Ariff Danial bin Zabani</b></div></li>
           <li class="face"><img src="../assets/committee/mohamad-irfan-danish.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Mohamad Irfan Danish</b></div></li>
@@ -992,6 +1025,89 @@ menu.addEventListener("close", () => menu.classList.remove("on")); // a second E
 menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => closeMenu(a.hash && document.querySelector(a.hash))));
 matchMedia("(min-width: 960px)").addEventListener("change", e => e.matches && menu.open && closeMenu()); // a turned tablet has the links in its bar
 
+// Hero interactive dot-grid atmosphere canvas (GPU-friendly, capped DPR<=2, paused offscreen/hidden, static under reduced motion).
+{
+  const hero = document.querySelector(".hero"), cv = hero?.querySelector(".hero-atmo");
+  if (hero && cv) {
+    const ctx = cv.getContext("2d");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = matchMedia("(pointer: fine)").matches;
+    let w = 0, h = 0, dpr = 1, live = true, raf = 0, t0 = performance.now();
+    const ptr = { x: -999, y: -999, tx: -999, ty: -999, active: 0, tActive: 0 };
+    const resize = () => {
+      const r = hero.getBoundingClientRect();
+      w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      if (reduced) render(t0);
+    };
+    const render = now => {
+      raf = 0;
+      if (!live || document.hidden) return;
+      const t = (now - t0) * 0.001;
+      ptr.x += (ptr.tx - ptr.x) * 0.12;
+      ptr.y += (ptr.ty - ptr.y) * 0.12;
+      ptr.active += (ptr.tActive - ptr.active) * 0.08;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const step = w < 640 ? 32 : 36, cols = Math.ceil(w / step) + 1, rows = Math.ceil(h / step) + 1;
+      const ox = (w - (cols - 1) * step) * 0.5, oy = (h - (rows - 1) * step) * 0.5;
+      const rad = 185, rad2 = rad * rad;
+      for (let j = 0; j < rows; j++) {
+        const by = oy + j * step;
+        for (let i = 0; i < cols; i++) {
+          const bx = ox + i * step;
+          let x = bx, y = by, glow = 0;
+          if (!reduced) {
+            const wave = Math.sin(t * 0.65 + i * 0.28 + j * 0.22);
+            x += wave * 1.4;
+            y += Math.cos(t * 0.55 + j * 0.26 - i * 0.18) * 1.4;
+            if (ptr.active > 0.01) {
+              const dx = x - ptr.x, dy = y - ptr.y, d2 = dx * dx + dy * dy;
+              if (d2 < rad2 && d2 > 0.01) {
+                const d = Math.sqrt(d2), f = (1 - d / rad) ** 2 * ptr.active;
+                glow = f;
+                x += (dx / d) * f * 9;
+                y += (dy / d) * f * 9;
+              }
+            }
+          }
+          const r = 1.15 + glow * 1.35;
+          if (glow > 0.04) {
+            ctx.fillStyle = glow > 0.45 ? `rgba(69,252,255,${(0.22 + glow * 0.42).toFixed(3)})` : `rgba(221,0,255,${(0.18 + glow * 0.36).toFixed(3)})`;
+          } else {
+            ctx.fillStyle = "rgba(203,192,244,0.16)";
+          }
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, 6.2832);
+          ctx.fill();
+        }
+      }
+      if (!reduced) raf = requestAnimationFrame(render);
+    };
+    const start = () => { if (!reduced && live && !document.hidden && !raf) raf = requestAnimationFrame(render); };
+    resize();
+    let rt;
+    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 150); }, { passive: true });
+    if (!reduced) {
+      if (fine) {
+        hero.addEventListener("pointermove", e => {
+          const r = hero.getBoundingClientRect();
+          ptr.tx = e.clientX - r.left; ptr.ty = e.clientY - r.top; ptr.tActive = 1;
+        }, { passive: true });
+        hero.addEventListener("pointerleave", () => { ptr.tActive = 0; }, { passive: true });
+      }
+      new IntersectionObserver(([e]) => {
+        live = e.isIntersecting;
+        if (live) start();
+        else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      }, { rootMargin: "120px" }).observe(hero);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && live) start(); });
+      start();
+    }
+  }
+}
+
 const root = document.documentElement;
 const motion = root.classList.contains("fx") && window.gsap && window.ScrollTrigger && window.SplitText && window.Lenis;
 if (!motion) root.classList.remove("fx"); // without the libraries, the layouts that wait for motion would stay stacked
@@ -999,20 +1115,27 @@ else boot();
 
 async function boot() {
   gsap.registerPlugin(ScrollTrigger, SplitText);
-  const loader = document.querySelector(".loader"), count = loader.querySelector(".count");
-  const shown = { p: 0 };
-  const tick = gsap.to(shown, { p: 90, duration: 0.22, ease: "power2.out", onUpdate: paint });
-  function paint() { count.textContent = String(Math.round(shown.p)).padStart(2, "0"); loader.style.setProperty("--p", shown.p / 100); }
-
+  const loader = document.querySelector(".loader"), count = loader?.querySelector(".count");
+  const skipLoader = root.classList.contains("skip-loader");
   const touch = matchMedia("(pointer: coarse)").matches;
   if (!touch) import("three").catch(() => {}); // download it while the counter runs; initScene reports a failure
-  await document.fonts.ready;
-  // Timers, not tween completion, gate the reveal: a backgrounded tab throttles animation frames and must not stall the page.
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  await Promise.race([tick, sleep(250)]);
-  gsap.to(shown, { p: 100, duration: 0.08, ease: "power1.in", onUpdate: paint });
-  await sleep(90);
-  root.classList.add("loaded");
+
+  if (!skipLoader && loader && count) {
+    const shown = { p: 0 };
+    const paint = () => { count.textContent = String(Math.round(shown.p)).padStart(2, "0"); loader.style.setProperty("--p", shown.p / 100); };
+    const tick = gsap.to(shown, { p: 90, duration: 0.24, ease: "power2.out", onUpdate: paint });
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    await Promise.race([Promise.all([document.fonts.ready, Promise.race([tick, sleep(260)])]), sleep(680)]);
+    gsap.to(shown, { p: 100, duration: 0.08, ease: "power1.in", onUpdate: paint });
+    await sleep(90);
+    try { sessionStorage.setItem("wit2027_seen", "1"); } catch {}
+    root.classList.add("loaded");
+    setTimeout(() => { loader.style.display = "none"; }, 500);
+  } else {
+    root.classList.add("loaded");
+    if (loader) loader.style.display = "none";
+  }
+
   await initMotion();
   // The 3D scene starts only once the hero is on its way, so building it never holds up the first screen; the pills fly in when it is ready.
   // On touch screens it waits for the first touch or scroll, so a phone spends nothing on WebGL until the visitor moves.
@@ -1288,9 +1411,18 @@ async function initMotion() {
     .from(".by", { autoAlpha: 0, duration: 0.8 }, 0.5)
     .from(".dateframe", { clipPath: "inset(0 100% 0 0)", duration: 0.8 }, 0.45)
     .from(".tagline span", { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.5)
+    .from(".hchip", { y: 18, autoAlpha: 0, duration: 0.75, stagger: 0.09, clearProps: "transform" }, 0.6)
     .from(".cue", { yPercent: 40, clipPath: "inset(0 0 100% 0)", duration: 0.8 }, 0.8);
   // The box around WOMEN is dragged open by its corner.
   gsap.from(".sel", { "--r": "3.9em", duration: 1.2, delay: 0.15, ease: "power3.inOut" });
+  // Parallax context chips on desktop (>=900px) using GPU translate3d only.
+  gsap.utils.toArray(".hchip").forEach(chip => {
+    gsap.to(chip, {
+      y: () => innerWidth >= 900 ? Number(chip.dataset.parallax || -36) : 0,
+      force3D: true, ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true }
+    });
+  });
   await slice();
   // Leaving the hero: the wordmark sinks back and blurs as the page moves on.
   gsap.to(".mark", { yPercent: 18, scale: 0.92, filter: "blur(6px)", autoAlpha: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
@@ -1467,6 +1599,7 @@ async function initMotion() {
     addEventListener("pointermove", e => {
       const vx = e.clientX - lx, vy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
       gsap.set(cur, { x: lx, y: ly });
+      if (!tag.dataset.label) tag.dataset.label = "you";
       cur.classList.remove("out");
       cur.classList.toggle("flip", lx > innerWidth - 150); // keep the tag on screen near the right edge
       ry(clamp(vx * 2.2)); rx(clamp(-vy * 2.2)); tx(clamp(-vx * 1.5)); ty(clamp(-vy * 1.5));
@@ -1475,8 +1608,8 @@ async function initMotion() {
     document.documentElement.addEventListener("pointerleave", () => cur.classList.add("out"));
     addEventListener("pointerdown", () => cur.classList.add("down"));
     addEventListener("pointerup", () => cur.classList.remove("down"));
-    // The tag says what a click will do.
-    const say = text => { if (tag.textContent === text) return; tag.textContent = text; gsap.fromTo(tag, { scale: 0.7 }, { scale: 1, duration: 0.5, ease: "back.out(2.5)" }); };
+    // The tag says what a click will do (rendered via CSS attr(data-label) so no stray text node appears in the DOM).
+    const say = text => { if (tag.dataset.label === text) return; tag.dataset.label = text; gsap.fromTo(tag, { scale: 0.7 }, { scale: 1, duration: 0.5, ease: "back.out(2.5)" }); };
     document.querySelectorAll("a, button, summary").forEach(el => {
       const hint = () => say(el.classList.contains("js-register") ? "Register" : el.classList.contains("totop") ? "Up we go" : el.parentElement.open ? "Close" : "Open");
       el.addEventListener("pointerenter", hint);
