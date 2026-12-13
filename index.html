@@ -158,21 +158,6 @@ html.cur .menu,html.cur .menu :is(a,button){cursor:auto}
   -webkit-mask:radial-gradient(ellipse 84% 78% at 50% 48%,#000 42%,transparent 100%);
   mask:radial-gradient(ellipse 84% 78% at 50% 48%,#000 42%,transparent 100%)}
 .mark{--fw:clamp(64px,min(17cqi,23svh),200px);position:relative;z-index:2;width:min(100%,1100px)}
-/* editorial parallax context chips in hero margins on desktop, tucked cleanly in flow below 900px */
-.hero-chips{list-style:none;position:absolute;inset:0;z-index:2;pointer-events:none}
-.hchip{position:absolute;display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;
-  font:500 13px/1.1 var(--sans);letter-spacing:.02em;color:#f3efff;white-space:nowrap;
-  background:#150a4b99;border:1px solid #ffffff26;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  box-shadow:0 10px 28px #07022466,inset 0 1px 0 #ffffff22;will-change:transform}
-.hchip i{width:7px;height:7px;border-radius:50%;background:var(--dot,var(--cy));box-shadow:0 0 10px var(--dot,var(--cy));flex-shrink:0}
-.hchip-1{left:var(--pad);top:calc(var(--bar) + 22px);--dot:var(--g-blue)}
-.hchip-2{right:var(--pad);top:calc(var(--bar) + 22px);--dot:var(--g-yellow)}
-.hchip-3{left:var(--pad);bottom:30px;--dot:var(--g-green)}
-@media (max-width:899px){
-  .hero{height:auto;min-height:100svh;align-content:center;gap:24px;padding-bottom:76px}
-  .hero-chips{position:static;inset:auto;width:min(100%,1100px);display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto}
-  .hchip{position:static;inset:auto;transform:none!important;font-size:12.5px;padding:7px 12px}
-}
 .word{font-weight:850;line-height:.86;letter-spacing:-.035em;font-size:var(--fw)}
 .word .w{display:block;width:max-content;padding-bottom:.04em;overflow:hidden;background:linear-gradient(90deg,var(--mag) 0%,#ff4fae 55%,var(--amb) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .word .w.split{background:none}
@@ -216,7 +201,7 @@ html.gl-on .dock:not(.landed){visibility:hidden}
 .mq-row.out span{color:transparent;-webkit-text-stroke:1.5px #ffffff70}
 
 /* the build: all four outcomes visible immediately while the 3D pills still assemble into the GDG logo */
-.build{position:relative;min-height:92svh;padding-block:clamp(80px,10vw,140px);display:grid;align-items:center}
+.build{position:relative;min-height:100svh;padding-block:clamp(80px,10vw,140px);display:grid;align-items:center}
 .build .wrap{width:100%}
 .build h2{font-weight:850;font-size:clamp(44px,6.4vw,96px);line-height:.98;letter-spacing:-.035em;max-width:9ch}
 .outcomes{position:relative;margin-top:clamp(28px,4vw,44px);max-width:34ch;font-size:clamp(19px,2vw,26px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
@@ -224,9 +209,6 @@ html.gl-on .dock:not(.landed){visibility:hidden}
 .outcomes li:nth-child(1){--oc:var(--g-red)}.outcomes li:nth-child(2){--oc:var(--g-blue)}.outcomes li:nth-child(3){--oc:var(--g-yellow)}.outcomes li:nth-child(4){--oc:var(--g-green)}
 .outcomes li + li{margin-top:14px}
 .outcomes small{display:block;margin-top:6px;font-size:15px;font-weight:500;color:var(--text-2);letter-spacing:0}
-.steps{display:flex;gap:8px;margin-top:24px}
-.steps i{width:28px;height:4px;border-radius:4px;background:#ffffff30}
-.steps i:nth-child(1){background:var(--g-red)}.steps i:nth-child(2){background:var(--g-blue)}.steps i:nth-child(3){background:var(--g-yellow)}.steps i:nth-child(4){background:var(--g-green)}
 
 /* about */
 .about{padding-block:clamp(100px,12vw,180px)}
@@ -293,78 +275,19 @@ html.gl-on .dock:not(.landed){visibility:hidden}
 .board .face{aspect-ratio:4/5;border-radius:28px}
 .board .face b{font-size:clamp(21px,2.1vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .board .face span{font-size:17px;margin-top:6px}
-.wall{margin-top:clamp(56px,7vw,96px)}
-.wall-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-bottom:24px}
-.wall-status{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--sans);letter-spacing:.02em;color:var(--text-2)}
-.wall-status i{width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,var(--mag),var(--amb));box-shadow:0 0 12px var(--mag);flex-shrink:0}
-.wall-unit{color:#fff}
-.wall-nav{display:flex;align-items:center;gap:12px;flex:1 1 280px;max-width:480px}
-.wall-btn{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
-  border:1px solid #ffffff2b;background:#190e59b3;color:#fff;cursor:pointer;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  transition:background .25s,border-color .25s,transform .2s,opacity .25s}
-.wall-btn:hover:not(:disabled){background:#2d1a8acc;border-color:#ffffff66;transform:scale(1.06)}
-.wall-btn:active:not(:disabled){transform:scale(.95)}
-.wall-btn:disabled{opacity:.35;cursor:default}
-.wall-btn svg{width:18px;height:18px}
-.wall-range{flex:1;height:28px;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
-.wall-range::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--mag) 0%,#ff4fae calc(var(--p,0%)*0.55),var(--amb) var(--p,0%),#ffffff22 var(--p,0%))}
-.wall-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fff;border:2.5px solid var(--mag);box-shadow:0 4px 14px #070224aa;transition:transform .2s}
-.wall-range:hover::-webkit-slider-thumb,.wall-range:focus-visible::-webkit-slider-thumb{transform:scale(1.16)}
-.wall-range::-moz-range-track{height:6px;border-radius:999px;background:#ffffff22}
-.wall-range::-moz-range-progress{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb))}
-.wall-range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2.5px solid var(--mag);box-shadow:0 4px 14px #070224aa}
-.wall-viewport{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;padding-bottom:8px}
-.wall-viewport::-webkit-scrollbar{display:none}
-.wall-viewport.dragging{cursor:grabbing;user-select:none}
-.track{display:flex;width:max-content;gap:clamp(44px,5vw,76px);padding-inline:var(--pad)}
-.track .uname{font-size:clamp(30px,4vw,52px)}
-.track .uname .fill{clip-path:none}
-.unit ul{--row:clamp(190px,26svh,255px);display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,var(--row));grid-auto-columns:calc(var(--row)*.8);gap:14px;margin-top:18px}
-/* speakers: uniform frosted-glass mystery silhouette teaser */
+.wall{margin-top:clamp(64px,8vw,120px);overflow:hidden}
+.track{display:flex;width:max-content;gap:clamp(44px,5vw,80px);padding-inline:var(--pad)}
+.unit ul{--row:clamp(170px,calc((100svh - var(--bar) - 230px)/2),340px);display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,var(--row));grid-auto-columns:calc(var(--row)*.8);gap:14px;margin-top:20px}
+html.fx .wall{height:100svh;display:flex;align-items:center;padding-top:var(--bar)}
+html:not(.fx) .track{display:block;width:auto}
+html:not(.fx) .unit{margin-bottom:56px}
+html:not(.fx) .unit ul{display:flex;flex-wrap:wrap}
+html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
+/* speakers */
 .speakers{padding-block:clamp(80px,10vw,160px);text-align:center}
-.speakers > p{color:var(--text-2);max-width:48ch;margin:24px auto 0;font-size:18px}
+.speakers p{color:var(--text-2);max-width:46ch;margin:28px auto 0;font-size:18px}
 .outline{position:relative;display:inline-block;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(52px,12vw,180px);line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #ffffff66}
 .outline .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(-30% -10% -30% -10%)} /* ink spills past the line box (the p's tail, the last s), so the clip reaches past it */
-.mgrid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(44px,5.5vw,76px)}
-.mcard{position:relative;border-radius:24px;padding:1.5px;overflow:hidden;isolation:isolate;
-  transition:transform .5s cubic-bezier(.16,1,.3,1)}
-/* GPU-composited rotating conic border shimmer */
-.mcard::before{content:"";position:absolute;inset:-60%;z-index:-2;
-  background:conic-gradient(from 0deg,transparent 0deg,#ffffff14 70deg,var(--mc) 135deg,#fff8 165deg,transparent 215deg,transparent 360deg);
-  opacity:.55;will-change:transform;animation:mShimmer 9s linear infinite}
-.mcard:nth-child(2)::before{animation-delay:-2.2s}.mcard:nth-child(3)::before{animation-delay:-4.5s}.mcard:nth-child(4)::before{animation-delay:-6.8s}
-.mcard-in{position:relative;display:block;border-radius:22.5px;padding:14px;
-  background:radial-gradient(120% 80% at 85% 0%,color-mix(in oklab,var(--mc) 22%,transparent),transparent 62%),linear-gradient(165deg,#201066cc,#120842e6);
-  backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);
-  box-shadow:inset 0 1px 0 #ffffff24,0 18px 42px #07022477}
-.mportrait{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;
-  background:radial-gradient(circle at 50% 34%,color-mix(in oklab,var(--mc) 38%,#2a1482),#11073e 76%);
-  border:1px solid #ffffff1c;isolation:isolate;color:var(--mc)}
-.mportrait svg{position:absolute;inset:0;width:100%;height:100%;display:block;
-  transform:translate3d(0,0,0) scale(1);transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.mveil{position:absolute;inset:0;z-index:1;
-  background:linear-gradient(180deg,#1a0d5428 0%,#1208428c 68%,#120842d9 100%);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  opacity:.85;transition:opacity .5s cubic-bezier(.16,1,.3,1)}
-.mpill{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;justify-content:center;gap:6px;
-  padding:9px 12px;border-radius:999px;text-decoration:none;text-align:center;
-  font:600 12.5px/1.15 var(--sans);color:#fff;
-  background:linear-gradient(90deg,color-mix(in oklab,var(--mc) 65%,#a900cc),#1f1266e8);
-  border:1px solid #ffffff45;box-shadow:0 8px 20px #06021c99;
-  opacity:0;transform:translate3d(0,14px,0);transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .4s ease}
-.mpill svg{width:14px;height:14px;flex-shrink:0;transition:transform .3s cubic-bezier(.16,1,.3,1)}
-.mcard:hover,.mcard:focus-within{transform:translate3d(0,-6px,0)}
-.mcard:hover::before,.mcard:focus-within::before{opacity:1}
-.mcard:hover .mveil,.mcard:focus-within .mveil{opacity:.38}
-.mcard:hover .mportrait svg,.mcard:focus-within .mportrait svg{transform:translate3d(0,-4px,0) scale(1.04)}
-.mcard:hover .mpill,.mcard:focus-within .mpill{opacity:1;transform:translate3d(0,0,0)}
-.mpill:hover svg,.mpill:focus-visible svg{transform:translate3d(3px,0,0)}
-@keyframes mShimmer{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.mgrid.paused .mcard::before{animation-play-state:paused}
-@media (hover:none){.mpill{opacity:1;transform:none}}
-@media (max-width:1079px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:599px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mcard-in{padding:10px}.mpill{font-size:11px;padding:7px 9px}}
 
 /* info: the campus in 3D, then the answers */
 .know{position:relative;padding-block:clamp(72px,8vw,120px);overflow:clip}
@@ -508,12 +431,10 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
   .face span,.board .face span{font-size:13px;margin-top:2px}
   .board .face b{font-size:clamp(13px,3.8vw,21px)}
   .board .face:first-child b{font-size:clamp(17px,5.4vw,26px)}
-  .wall{margin-top:32px}
-  .wall-bar{margin-bottom:16px}
-  .wall-nav{max-width:none}
-  .track{gap:36px}
-  .track .uname{font-size:30px}
-  .unit ul{--row:clamp(145px,22svh,195px);grid-template-rows:repeat(2,var(--row));gap:10px;margin-top:12px}
+  .wall{margin-top:24px}
+  .track{gap:44px}
+  .track .uname{font-size:36px}
+  .unit ul{--row:clamp(120px,calc((100svh - var(--bar) - 120px)/3),210px);grid-template-rows:repeat(3,var(--row));gap:10px;margin-top:14px}
   .unit .face{border-radius:16px}
   .hero{height:auto;min-height:100svh;padding-top:calc(var(--bar) + 56px)}
   .mark{--fw:clamp(56px,22.5cqi,140px)}
@@ -521,7 +442,12 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
   .meta{flex-direction:column;align-items:flex-start}
   .tagline{text-align:left}
   .dateframe{font-size:clamp(14px,4.2vw,20px);padding:10px 14px}
-  .build{height:auto;min-height:100svh;padding-block:72px 240px}
+  .build{height:auto;min-height:100svh;padding-block:64px 230px;align-items:start}
+  .build h2{font-size:clamp(36px,10vw,52px);max-width:none}
+  .outcomes{margin-top:24px;font-size:18px}
+  .outcomes li{padding:8px 0 8px 14px}
+  .outcomes li + li{margin-top:10px}
+  .outcomes small{font-size:14px}
   .slots li{grid-template-columns:1fr;row-gap:2px}
   /* Phones: a tighter card, so a whole one fits on screen */
   .cards{gap:40px}
@@ -554,9 +480,8 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
 <a class="skip" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs><linearGradient id="ptrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ad0"/><stop offset=".55" stop-color="#e81fb0"/><stop offset="1" stop-color="#ffbe19"/></linearGradient><pattern id="ht" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#ffffff28"/></pattern></defs>
+<defs><linearGradient id="ptrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ad0"/><stop offset=".55" stop-color="#e81fb0"/><stop offset="1" stop-color="#ffbe19"/></linearGradient></defs>
   <symbol id="person" viewBox="0 0 80 100" preserveAspectRatio="xMidYMax slice"><g fill="currentColor"><circle cx="40" cy="43" r="15"/><path d="M8 100c1-23 14-35 32-35s31 12 32 35z"/></g></symbol>
-  <symbol id="mystery-sil" viewBox="0 0 240 300" preserveAspectRatio="xMidYMax slice"><rect width="240" height="300" fill="url(#ht)"/><circle cx="120" cy="112" r="66" fill="currentColor" opacity=".24"/><circle cx="120" cy="112" r="82" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 7" opacity=".32"/><path d="M120 68c21 0 36 16 36 38 0 17-7 30-17 38v13c0 9 7 13 20 17 25 7 42 23 45 126H36c3-103 20-119 45-126 13-4 20-8 20-17v-13c-10-8-17-21-17-38 0-22 15-38 36-38z" fill="#f3efff2a" stroke="#ffffff3b" stroke-width="1.5"/></symbol>
   <symbol id="ptr" viewBox="0 0 24 24"><path d="M3 2l18 8-8 2.6L10 21z"/></symbol>
   <symbol id="arr" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="spark" viewBox="0 0 24 24"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBE19"/><stop offset="1" stop-color="#DD00FF"/></linearGradient></defs><path d="M12 0c.9 6.5 4.6 10.6 12 12-7.4 1.4-11.1 5.5-12 12-.9-6.5-4.6-10.6-12-12C7.4 10.6 11.1 6.5 12 0z" fill="url(#sg)"/></symbol>
@@ -598,11 +523,6 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
         <p class="tagline"><span>Beyond boundaries:</span><span>women who build</span></p>
       </div>
     </div>
-    <ul class="hero-chips" aria-label="Event highlights">
-      <li class="hchip hchip-1" data-parallax="-38"><i></i>16 teams &times; 5 builders</li>
-      <li class="hchip hchip-2" data-parallax="-58"><i></i>RM15 &middot; Lunch + Swag</li>
-      <li class="hchip hchip-3" data-parallax="-26"><i></i>No coding needed</li>
-    </ul>
     <p class="cue" aria-hidden="true">Scroll<i></i></p>
   </section>
 
@@ -642,7 +562,6 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
         <li>New contacts<small>Teammates, industry mentors and the GDGoC UPM community.</small></li>
         <li>Something to take home<small>A tote bag, a sticker pack and an e-certificate.</small></li>
       </ol>
-      <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
@@ -696,44 +615,6 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
   <section class="speakers wrap" id="speakers" aria-labelledby="speakers-title">
     <h2 id="speakers-title"><span class="outline js-outline">Speakers<span class="fill" aria-hidden="true" data-text="Speakers"></span></span> <br><span class="outline js-outline">soon<span class="fill" aria-hidden="true" data-text="soon"></span></span></h2>
     <p class="js-wipe">We are confirming the panellists and workshop leads from industry. Follow <a href="https://www.instagram.com/gdg.upm/" target="_blank" rel="noopener">@gdg.upm</a> to hear first.</p>
-    <ul class="mgrid js-rise" aria-label="Upcoming mystery speakers">
-      <li class="mcard" style="--mc:var(--g-red)">
-        <div class="mcard-in">
-          <div class="mportrait">
-            <svg viewBox="0 0 240 300" aria-hidden="true"><use href="#mystery-sil"/></svg>
-            <div class="mveil" aria-hidden="true"></div>
-            <a class="mpill" href="https://www.instagram.com/gdg.upm/" target="_blank" rel="noopener" aria-label="Mystery speaker 1 — Lineup dropping soon on @gdg.upm">Lineup dropping soon &middot; @gdg.upm <svg aria-hidden="true"><use href="#arr"/></svg></a>
-          </div>
-        </div>
-      </li>
-      <li class="mcard" style="--mc:var(--g-blue)">
-        <div class="mcard-in">
-          <div class="mportrait">
-            <svg viewBox="0 0 240 300" aria-hidden="true"><use href="#mystery-sil"/></svg>
-            <div class="mveil" aria-hidden="true"></div>
-            <a class="mpill" href="https://www.instagram.com/gdg.upm/" target="_blank" rel="noopener" aria-label="Mystery speaker 2 — Lineup dropping soon on @gdg.upm">Lineup dropping soon &middot; @gdg.upm <svg aria-hidden="true"><use href="#arr"/></svg></a>
-          </div>
-        </div>
-      </li>
-      <li class="mcard" style="--mc:var(--g-yellow)">
-        <div class="mcard-in">
-          <div class="mportrait">
-            <svg viewBox="0 0 240 300" aria-hidden="true"><use href="#mystery-sil"/></svg>
-            <div class="mveil" aria-hidden="true"></div>
-            <a class="mpill" href="https://www.instagram.com/gdg.upm/" target="_blank" rel="noopener" aria-label="Mystery speaker 3 — Lineup dropping soon on @gdg.upm">Lineup dropping soon &middot; @gdg.upm <svg aria-hidden="true"><use href="#arr"/></svg></a>
-          </div>
-        </div>
-      </li>
-      <li class="mcard" style="--mc:var(--g-green)">
-        <div class="mcard-in">
-          <div class="mportrait">
-            <svg viewBox="0 0 240 300" aria-hidden="true"><use href="#mystery-sil"/></svg>
-            <div class="mveil" aria-hidden="true"></div>
-            <a class="mpill" href="https://www.instagram.com/gdg.upm/" target="_blank" rel="noopener" aria-label="Mystery speaker 4 — Lineup dropping soon on @gdg.upm">Lineup dropping soon &middot; @gdg.upm <svg aria-hidden="true"><use href="#arr"/></svg></a>
-          </div>
-        </div>
-      </li>
-    </ul>
   </section>
 
   <section class="know" id="faq" aria-labelledby="know-title">
@@ -774,16 +655,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
         </ul></div>
     </div>
     <div class="wall">
-      <div class="wall-bar wrap">
-        <span class="wall-status"><i aria-hidden="true"></i>Slide to explore &middot; <span class="wall-unit">Public relations</span></span>
-        <div class="wall-nav">
-          <button class="wall-btn wall-prev" type="button" aria-label="Previous committee members"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <input class="wall-range" type="range" min="0" max="1000" value="0" aria-label="Slide to view committee members">
-          <button class="wall-btn wall-next" type="button" aria-label="Next committee members"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
-      </div>
-      <div class="wall-viewport" tabindex="0" aria-label="Organising committee members">
-        <div class="track">
+      <div class="track">
         <div class="unit"><h3 class="uname">Public relations<span class="fill" aria-hidden="true" data-text="Public relations"></span></h3><ul>
           <li class="face"><img src="assets/committee/annisa-izzati-iskandar.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Annisa Izzati Iskandar</b><span>PR Lead</span></div></li>
           <li class="face"><img src="assets/committee/lee-jia-wei.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Lee Jia Wei</b><span>Sponsorship Lead</span></div></li>
@@ -837,7 +709,6 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
           <li class="face"><img src="assets/committee/muhammad-norhakimi.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Muhammad Norhakimi bin Mohd Asri</b></div></li>
           <li class="face"><img src="assets/committee/nureen-batrisyia.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nureen Batrisyia binti Ab Halim @ Zaidanie</b></div></li>
         </ul></div>
-      </div>
       </div>
     </div>
   </section>
@@ -1170,55 +1041,6 @@ matchMedia("(min-width: 960px)").addEventListener("change", e => e.matches && me
   }
 }
 
-// Pause mystery speaker card border shimmer automatically when offscreen.
-{
-  const mgrid = document.querySelector(".mgrid");
-  if (mgrid) new IntersectionObserver(([e]) => mgrid.classList.toggle("paused", !e.isIntersecting), { rootMargin: "150px" }).observe(mgrid);
-}
-
-// Committee horizontal slider (works with range slider, prev/next buttons, touch swipe, or mouse drag — never hijacks vertical scroll).
-{
-  const vp = document.querySelector(".wall-viewport"), range = document.querySelector(".wall-range");
-  const prev = document.querySelector(".wall-prev"), next = document.querySelector(".wall-next");
-  const unitLbl = document.querySelector(".wall-unit");
-  if (vp && range) {
-    const units = [...vp.querySelectorAll(".unit")];
-    const sync = () => {
-      const max = Math.max(1, vp.scrollWidth - vp.clientWidth);
-      const pct = Math.min(1, Math.max(0, vp.scrollLeft / max));
-      range.value = Math.round(pct * 1000);
-      range.style.setProperty("--p", (pct * 100).toFixed(1) + "%");
-      if (prev) prev.disabled = vp.scrollLeft <= 2;
-      if (next) next.disabled = vp.scrollLeft >= max - 2;
-      if (unitLbl && units.length) {
-        const edge = vp.scrollLeft + vp.clientWidth * 0.25;
-        let cur = units[0];
-        for (const u of units) if (u.offsetLeft <= edge) cur = u;
-        const name = cur.querySelector(".uname")?.textContent.trim();
-        if (name) unitLbl.textContent = name;
-      }
-    };
-    range.addEventListener("input", () => {
-      const max = Math.max(0, vp.scrollWidth - vp.clientWidth);
-      vp.scrollLeft = (Number(range.value) / 1000) * max;
-      sync();
-    });
-    vp.addEventListener("scroll", sync, { passive: true });
-    const stepBy = dir => vp.scrollBy({ left: dir * Math.max(280, vp.clientWidth * 0.65), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    prev?.addEventListener("click", () => stepBy(-1));
-    next?.addEventListener("click", () => stepBy(1));
-    // Desktop mouse drag-to-slide
-    let down = false, startX = 0, startScroll = 0;
-    vp.addEventListener("pointerdown", e => { if (e.pointerType === "touch" || e.button !== 0) return; down = true; startX = e.clientX; startScroll = vp.scrollLeft; vp.classList.add("dragging"); vp.setPointerCapture(e.pointerId); });
-    vp.addEventListener("pointermove", e => { if (!down) return; vp.scrollLeft = startScroll - (e.clientX - startX); });
-    const endDrag = () => { if (!down) return; down = false; vp.classList.remove("dragging"); };
-    vp.addEventListener("pointerup", endDrag); vp.addEventListener("pointercancel", endDrag);
-    let wrt;
-    addEventListener("resize", () => { clearTimeout(wrt); wrt = setTimeout(sync, 150); }, { passive: true });
-    sync();
-  }
-}
-
 const root = document.documentElement;
 const motion = root.classList.contains("fx") && window.gsap && window.ScrollTrigger && window.SplitText && window.Lenis;
 if (!motion) root.classList.remove("fx"); // without the libraries, the layouts that wait for motion would stay stacked
@@ -1523,18 +1345,9 @@ async function initMotion() {
     .from(".by", { autoAlpha: 0, duration: 0.8 }, 0.5)
     .from(".dateframe", { clipPath: "inset(0 100% 0 0)", duration: 0.8 }, 0.45)
     .from(".tagline span", { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.5)
-    .from(".hchip", { y: 18, autoAlpha: 0, duration: 0.75, stagger: 0.09, clearProps: "transform" }, 0.6)
     .from(".cue", { yPercent: 40, clipPath: "inset(0 0 100% 0)", duration: 0.8 }, 0.8);
   // The box around WOMEN is dragged open by its corner.
   gsap.from(".sel", { "--r": "3.9em", duration: 1.2, delay: 0.15, ease: "power3.inOut" });
-  // Parallax context chips on desktop (>=900px) using GPU translate3d only.
-  gsap.utils.toArray(".hchip").forEach(chip => {
-    gsap.to(chip, {
-      y: () => innerWidth >= 900 ? Number(chip.dataset.parallax || -36) : 0,
-      force3D: true, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true }
-    });
-  });
   await slice();
   // Leaving the hero: the wordmark sinks back and blurs as the page moves on.
   gsap.to(".mark", { yPercent: 18, scale: 0.92, filter: "blur(6px)", autoAlpha: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
@@ -1632,9 +1445,25 @@ async function initMotion() {
   });
 
   await slice();
-  // Committee: Top Board portraits open upward on scroll; the remaining units use the interactive horizontal slider (never hijacking vertical scroll).
+  // Committee: the three big portraits open upward, then the wall pins and travels sideways; each unit's name fills as it arrives.
   gsap.from(".board .face", { clipPath: "inset(100% 0% 0% 0% round 28px)", stagger: 0.15, ease: "none", scrollTrigger: { trigger: ".board", start: "top 80%", end: "top 15%", scrub: 1 } });
   gsap.fromTo(".board .fill", { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: ".board", start: "top 85%", end: "top 45%", scrub: true } });
+  // Lazy images inside the sideways wall would only load once on screen, so fetch them all as the section comes near.
+  ScrollTrigger.create({ trigger: ".crew", start: "top 250%", once: true, onEnter: () => document.querySelectorAll(".face img").forEach(m => { m.loading = "eager"; }) });
+  const track = document.querySelector(".track"), run = () => track.scrollWidth - innerWidth;
+  const wallTween = gsap.to(track, { x: () => -run(), ease: "none", scrollTrigger: { trigger: ".wall", start: "top top", end: () => "+=" + run() * 0.6 /* travels faster than the scroll, so the section stays short */, pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 1 } });
+  // One fill runs through all the names in turn. Its edge starts at the first name, holds just past the middle of the screen while the wall
+  // goes by, and reaches the end of the last name as the wall stops, so it never starts early and is always in view.
+  const names = gsap.utils.toArray(".uname", track).map(h => ({ h, fill: h.querySelector(".fill") })), part = gsap.utils.clamp(0, 1);
+  const measure = () => names.forEach(n => { n.left = n.h.getBoundingClientRect().left - gsap.getProperty(track, "x"); n.width = n.h.offsetWidth; });
+  const fillNames = () => {
+    const moved = -gsap.getProperty(track, "x"), hold = innerWidth * 0.62, ramp = innerWidth * 0.5, last = names.at(-1);
+    const edge = moved + names[0].left + (hold - names[0].left) * part(moved / ramp) + (last.left + last.width - run() - hold) * part((moved - run() + ramp) / ramp);
+    names.forEach(n => { const k = part((edge - n.left) / n.width); n.fill.style.clipPath = `inset(-30% ${100 - 110 * k}% -30% ${-10 * k}%)`; });
+  };
+  wallTween.eventCallback("onUpdate", fillNames);
+  ScrollTrigger.addEventListener("refresh", () => { measure(); fillNames(); });
+  measure(); fillNames();
 
   await slice();
   // The close: letters rise with the scroll.
@@ -1704,7 +1533,7 @@ function choreograph3D({ THREE, U, pills, state }) {
   const ring = i => [at(-0.95, 0.9, -2.2, 0.4, 0.2, 2.1), at(0.95, 0.88, -2.6, -0.3, 0.6, 0.7), at(-0.97, -0.95, -2.4, 0.9, -0.2, -0.5), at(0.95, -0.95, -2, -0.6, 0.4, 1.4)][i];
   // Half the visible width at z=0 (camera z 9, fov 35), so the mark always fits the right half of the screen.
   const halfW = () => T * 9 * asp();
-  const markS = () => Math.min(1.25, (narrow() ? 1.7 : 0.85) * halfW() / 3.33), markX = () => narrow() ? 0 : halfW() * 0.5, markY = () => narrow() ? -1.8 : -0.1;
+  const markS = () => Math.min(1.25, (narrow() ? 1.35 : 0.85) * halfW() / 3.33), markX = () => narrow() ? 0 : halfW() * 0.5, markY = () => narrow() ? -1.95 : -0.1;
   const setPose = (p, pose) => { p.holder.position.set(pose[0], pose[1], pose[2]); p.holder.rotation.set(pose[3], pose[4], pose[5]); };
   // Pills fly in with the loader's exit.
   // This grows the pill itself, not its holder: the holder's scale belongs to the scroll.
