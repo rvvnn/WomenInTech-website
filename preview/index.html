@@ -2,33 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon-wit.svg">
 <title>Women in Tech 2027 | GDGoC UPM</title>
 <meta name="description" content="Women in Tech 2027, Beyond Boundaries: Women Who Build. A build day at the Faculty of Computer Science and Information Technology, UPM, where women of any background build an app prototype in teams. Sunday, 10 January 2027. No coding experience needed.">
-<link rel="canonical" href="https://wit2027.bulba.workers.dev/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Women in Tech 2027">
-<meta property="og:locale" content="en_MY">
-<meta property="og:url" content="https://wit2027.bulba.workers.dev/">
-<meta property="og:title" content="Women in Tech 2027: Beyond Boundaries">
-<meta property="og:description" content="A build day for women of any background at UPM. Sunday, 10 January 2027, 8:00 AM to 6:00 PM.">
-<meta property="og:image" content="https://wit2027.bulba.workers.dev/assets/share.jpg?v=2">
-<meta property="og:image:alt" content="Women in Tech, Sunday, 10 January 2027. Beyond boundaries: women who build. An initiative by Google Developer Group, Universiti Putra Malaysia.">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "Women in Tech 2027: Beyond Boundaries, Women Who Build", "description": "A one-day build event where women of any background design an app with AI tools, give it a Firebase backend and present it. No coding experience needed.", "startDate": "2027-01-10T08:00:00+08:00", "endDate": "2027-01-10T18:00:00+08:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "url": "https://wit2027.bulba.workers.dev/", "image": ["https://wit2027.bulba.workers.dev/assets/share.jpg"], "maximumAttendeeCapacity": 80, "inLanguage": "en", "location": {"@type": "Place", "name": "Faculty of Computer Science and Information Technology, Universiti Putra Malaysia", "address": {"@type": "PostalAddress", "streetAddress": "Universiti Putra Malaysia", "addressLocality": "Serdang", "addressRegion": "Selangor", "addressCountry": "MY"}, "geo": {"@type": "GeoCoordinates", "latitude": 2.99977, "longitude": 101.710446}}, "organizer": {"@type": "Organization", "name": "Google Developer Group on Campus Universiti Putra Malaysia", "url": "https://www.instagram.com/gdg.upm/"}, "offers": {"@type": "Offer", "price": "15", "priceCurrency": "MYR", "url": "https://wit2027.bulba.workers.dev/#register"}}</script>
 <meta name="theme-color" content="#120842">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/google-sans-flex-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/google-sans-flex-850-outline.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/pixelify-sans-700-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/michroma-400-latin.woff2">
 <script>
-  // Motion enhancements only when the visitor allows motion; a safety timer clears the loader if scripts are slow.
+  // Motion build only when the visitor allows motion; a safety timer clears the loader if the libraries never arrive.
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fx");
-  setTimeout(() => document.documentElement.classList.add("loaded"), 2500);
+  setTimeout(() => document.documentElement.classList.add("loaded"), 6000);
 </script>
 <style>
 @font-face{font-family:"WIT Outline";font-weight:850;font-display:swap;src:url("../assets/fonts/google-sans-flex-850-outline.woff2") format("woff2")} /* Google Sans Flex at 850, overlaps merged: an outline traces every contour, so the variable font's overlapping strokes would show inside the letters */
@@ -37,11 +24,6 @@
 @font-face{font-family:"Pixelify Sans";font-weight:700;font-display:swap;src:url("../assets/fonts/pixelify-sans-700-latin.woff2") format("woff2")}
 @font-face{font-family:"Michroma";font-weight:400;font-display:swap;src:url("../assets/fonts/michroma-400-latin.woff2") format("woff2")}
 
-@property --bg-a{syntax:"<color>";inherits:true;initial-value:#120842}
-@property --bg-b{syntax:"<color>";inherits:true;initial-value:#2a1280}
-@property --bg-c{syntax:"<color>";inherits:true;initial-value:#8f2be0}
-@property --r{syntax:"<length-percentage>";inherits:true;initial-value:.03em}
-
 :root{
   --ink:#120842; --line:#ffffff24;
   --mag:#DD00FF; --amb:#FFBE19; --cy:#45FCFF; --sil:#D9D9D9;
@@ -49,11 +31,13 @@
   --text:#f3efff; --text-2:#cbc0f4; --text-3:#b4a7ea;
   --sans:"Google Sans Flex",system-ui,sans-serif;
   --pad:clamp(20px,5vw,80px); --bar:72px;
-  --bg-a:#120842; --bg-b:#2a1280; --bg-c:#8f2be0;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{overflow-x:clip;background:var(--ink);scrollbar-color:#5a3fd0 var(--ink);scroll-behavior:smooth}
-body{position:relative;font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--text);line-height:1.55;font-size:17px;background:var(--ink)}
+html{overflow-x:clip;background:var(--ink);scrollbar-color:#5a3fd0 var(--ink)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--text);line-height:1.55;font-size:17px;
+  background:radial-gradient(120% 60% at 55% 110%,#8f2be0 0%,#5418b8 30%,transparent 62%) fixed,linear-gradient(180deg,#160b52,var(--ink)) fixed}
 ::selection{background:var(--mag);color:#fff}
 a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:6px}
@@ -61,23 +45,10 @@ a{color:inherit;text-underline-offset:.2em}
 .skip:focus{top:12px}
 .wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
 
-/* GPU-composited ambient poster-glow background with smooth per-section colour washes */
-.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;
-  background:radial-gradient(115% 65% at 56% 110%,var(--bg-c) 0%,color-mix(in oklab,var(--bg-c) 45%,var(--bg-b)) 28%,transparent 64%),linear-gradient(180deg,var(--bg-b),var(--bg-a) 72%);
-  transition:--bg-a 1.2s ease,--bg-b 1.2s ease,--bg-c 1.2s ease}
-.bg-glow{position:absolute;inset:-20%;opacity:.55;
-  background:radial-gradient(45% 40% at 25% 28%,color-mix(in oklab,var(--bg-c) 55%,transparent),transparent 70%),radial-gradient(48% 42% at 78% 72%,color-mix(in oklab,var(--bg-b) 80%,var(--bg-c)),transparent 72%);
-  will-change:transform;animation:bgDrift 26s ease-in-out infinite alternate}
-.bg-spot{display:none}
-@media (pointer:fine){
-  .bg-spot{display:block;position:absolute;left:-260px;top:-260px;width:520px;height:520px;border-radius:50%;
-    background:radial-gradient(circle,color-mix(in oklab,var(--bg-c) 26%,transparent) 0%,transparent 68%);
-    transform:translate3d(50vw,45vh,0);will-change:transform;opacity:.85}
-}
-@keyframes bgDrift{
-  0%{transform:translate3d(-2%,-2%,0) scale(1)}
-  100%{transform:translate3d(2.5%,2%,0) scale(1.06)}
-}
+/* the live background and 3D scene */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none;opacity:0;transition:opacity .6s}
+html.gl-on #gl{opacity:1}
+html.gl-on body{background:none}
 
 [tabindex="-1"]:focus{outline:none} /* sections focused by a page link */
 /* preloader */
@@ -88,36 +59,27 @@ html.fx.loaded .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .loader p{position:absolute;left:var(--pad);bottom:36px;font-size:14px;color:var(--text-3);letter-spacing:.02em}
 .loader .bar-line{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--g-blue),var(--g-red),var(--g-yellow),var(--g-green));transform-origin:0 50%;transform:scaleX(var(--p,0))}
 
-/* cursors: the poster's "you" pointer and a blue "GDGoC UPM" cursor that points out each section */
-.cursor,.bot{display:none}
-.arrow{position:relative;width:36px;height:36px;margin:-3px 0 0 -4.5px;transform-origin:4px 3px;transition:scale .18s cubic-bezier(.16,1,.3,1)}
+/* cursor: the poster's "you" pointer, extruded so it tilts in 3D as it moves */
+.cursor{display:none}
+.arrow{position:relative;width:36px;height:36px;margin:-3px 0 0 -4.5px;transform-style:preserve-3d;transform-origin:4px 3px;transition:scale .18s cubic-bezier(.16,1,.3,1)}
 .arrow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.arrow .lay:nth-child(1){transform:translate(2.5px,3.5px);fill:#3d0650}
-.arrow .lay:nth-child(2){transform:translate(1.5px,2px);fill:#6a0b82}
-.arrow .top{fill:url(#ptrg);stroke:#fff;stroke-width:1.3;stroke-linejoin:round}
-.tag{position:absolute;left:24px;top:27px;display:block;background:linear-gradient(90deg,#b800dc,#c4166a);color:#fff;font:600 13px var(--sans);padding:4px 10px;border-radius:7px;white-space:nowrap;box-shadow:0 6px 16px #0006,inset 0 1px 0 #ffffff40;transform-origin:0 0;transition:scale .25s cubic-bezier(.34,1.56,.64,1)}
-.cursor.flip .tag,.bot.flip .tag{left:auto;right:14px;transform-origin:100% 0}
+.arrow .lay:nth-child(1){transform:translateZ(-6px);fill:#3d0650}.arrow .lay:nth-child(2){transform:translateZ(-4.5px);fill:#550870}
+.arrow .lay:nth-child(3){transform:translateZ(-3px);fill:#6a0b82}.arrow .lay:nth-child(4){transform:translateZ(-1.5px);fill:#8a1196}
+.arrow .top{fill:url(#ptrg);stroke:#fff;stroke-width:1.3;stroke-linejoin:round;filter:drop-shadow(0 8px 10px #0009)}
+.tag{position:absolute;left:24px;top:27px;display:block;background:linear-gradient(90deg,#b800dc,#c4166a);color:#fff;font:600 13px var(--sans);padding:4px 10px;border-radius:7px;white-space:nowrap;box-shadow:0 6px 16px #0006,inset 0 1px 0 #ffffff40;transform-origin:0 0}
+.cursor.flip .tag{left:auto;right:14px;transform-origin:100% 0}
 .down .arrow{scale:.82}
 @media (pointer:fine){
   html.cur,html.cur a,html.cur button,html.cur summary{cursor:none}
-  html.cur .cursor{display:block;position:fixed;left:0;top:0;z-index:85;pointer-events:none;will-change:transform}
+  html.cur .cursor{display:block;position:fixed;left:0;top:0;z-index:85;pointer-events:none;perspective:260px}
   .cursor.out{opacity:0}
 }
-html.fx .bot{display:block;position:absolute;left:0;top:0;z-index:84;pointer-events:none;opacity:0;
-  transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .45s ease}
-html.fx .bot.on{opacity:1}
-@media (max-width:767px){html.fx .bot{display:none}} /* phones have no free margin to stand in without covering words */
-.bot .flipper{transition:transform .45s cubic-bezier(.16,1,.3,1);transform-origin:0 0}
-.bot.flip .flipper{transform:scaleX(-1)}
-.bot .arrow .lay:nth-child(1){fill:#0b2a6b}.bot .arrow .lay:nth-child(2){fill:#1747a8}
-.bot .arrow .top{fill:url(#ptrb)}
-.bot .tag{background:linear-gradient(90deg,#1650c8,#0a66a6)}
 
 /* progress */
-.progress{position:fixed;inset:0 0 auto;height:2px;z-index:60;background:linear-gradient(90deg,var(--mag),#ff4fae,var(--amb));transform-origin:0 50%;transform:scaleX(0);pointer-events:none;will-change:transform}
+.progress{position:fixed;inset:0 0 auto;height:2px;z-index:60;background:linear-gradient(90deg,var(--mag),#ff4fae,var(--amb));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
 
 /* top bar */
-.bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:transform .5s cubic-bezier(.16,1,.3,1),background .35s}
+.bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:transform .6s cubic-bezier(.16,1,.3,1),background .4s}
 .bar.is-solid{background:#120842e6;border-bottom:1px solid var(--line)}
 .bar.is-hidden:not(:focus-within){transform:translateY(-100%)}
 
@@ -158,7 +120,7 @@ html.cur .menu,html.cur .menu :is(a,button){cursor:auto}
 @media (max-width:359px){.bar .btn{display:none}}
 
 /* buttons: crisp white slab; hover sweeps in a flat magenta and raises the poster's selection handles */
-.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--sans);color:var(--ink);white-space:nowrap;padding:13px 22px;border-radius:3px;background:#fff;transition:color .35s,transform .25s cubic-bezier(.16,1,.3,1)}
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--sans);color:var(--ink);white-space:nowrap;padding:13px 22px;border-radius:3px;background:#fff;transition:color .35s,transform .2s}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#a900cc;transform:scaleX(0);transform-origin:100% 50%;transition:transform .55s cubic-bezier(.16,1,.3,1)}
 .btn::after{content:"";position:absolute;inset:-11px;border:1.5px solid #ffffffa0;pointer-events:none;opacity:0;transition:inset .45s cubic-bezier(.16,1,.3,1),opacity .3s;
   background:linear-gradient(#fff,#fff) 0 0/8px 8px no-repeat,linear-gradient(#fff,#fff) 100% 0/8px 8px no-repeat,linear-gradient(#fff,#fff) 0 100%/8px 8px no-repeat,linear-gradient(#fff,#fff) 100% 100%/8px 8px no-repeat;background-origin:border-box;margin:0}
@@ -170,44 +132,9 @@ html.cur .menu,html.cur .menu :is(a,button){cursor:auto}
 .btn:hover svg{translate:4px 0}
 .btn-lg{font-size:19px;padding:20px 30px}
 
-/* lightweight one-shot viewport reveals (GPU transform + opacity only) */
-html.fx .rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
-html.fx .rv.is-in{opacity:1;transform:none}
-
-/* decorative glossy 3D pills (pre-rendered WebP capsules, GPU-composited float paused offscreen) */
-.deco-pills{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.deco-pills i{position:absolute;display:block;width:var(--pw,clamp(92px,11vw,164px));aspect-ratio:2.45;background:var(--p) center/100% 100% no-repeat;
-  filter:drop-shadow(0 16px 28px #09032a99);opacity:0;transform:scale(.7) rotate(var(--rot,0deg));
-  transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.34,1.4,.64,1)}
-.deco-pills i.r{--p:url("../assets/pills/red.webp")}.deco-pills i.b{--p:url("../assets/pills/blue.webp")}.deco-pills i.y{--p:url("../assets/pills/yellow.webp")}.deco-pills i.g{--p:url("../assets/pills/green.webp")}
-html:not(.fx) .deco-pills i,html.loaded .hero-pills i,.close.is-in .close-pills i{opacity:1;transform:scale(1) rotate(var(--rot,0deg));animation:pillBob var(--dur,7s) ease-in-out var(--del,0s) infinite alternate}
-.deco-pills.paused i{animation-play-state:paused!important}
-@keyframes pillBob{
-  0%{transform:translate3d(0,0,0) rotate(var(--rot,0deg))}
-  100%{transform:translate3d(0,-14px,0) rotate(calc(var(--rot,0deg) + 5deg))}
-}
-.hero-pills .r{right:clamp(2%,6vw,10%);top:38%;--rot:-24deg;--dur:6.8s;--del:.15s}
-.hero-pills .b{right:clamp(1.5%,3vw,5%);top:11%;--rot:28deg;--dur:7.6s;--del:.35s}
-.hero-pills .y{left:clamp(1.5%,2.5vw,4%);bottom:3%;--rot:-16deg;--dur:8.2s;--del:.5s}
-.hero-pills .g{right:clamp(1.5%,3vw,5%);bottom:3%;--rot:22deg;--dur:7.1s;--del:.25s}
-.close-pills .r{left:clamp(2%,4vw,6%);top:12%;--rot:26deg;--dur:7.4s}
-.close-pills .b{right:clamp(2%,4vw,6%);top:14%;--rot:-22deg;--dur:6.9s;--del:.3s}
-.close-pills .y{left:clamp(2%,4vw,6%);bottom:12%;--rot:-18deg;--dur:8s;--del:.45s}
-.close-pills .g{right:clamp(2%,4vw,6%);bottom:11%;--rot:24deg;--dur:7.2s;--del:.2s}
-@media (max-width:1100px){
-  .hero-pills i{--pw:clamp(72px,9.5vw,118px)}
-  .hero-pills .r{top:13%;right:auto;left:3%}
-  .hero-pills .y{bottom:2%}
-  .hero-pills .g{bottom:2%}
-}
-@media (max-width:767px){
-  .deco-pills i{--pw:clamp(62px,17vw,92px);opacity:.85}
-  .hero-pills .r{right:auto;left:4%;top:12%}
-}
-
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;display:grid;place-items:center;padding:var(--bar) var(--pad) 40px;overflow:clip;container-type:inline-size}
-.mark{--fw:clamp(64px,min(17cqi,23svh),200px);position:relative;z-index:1;width:min(100%,1100px)}
+.mark{--fw:clamp(64px,min(17cqi,23svh),200px);position:relative;width:min(100%,1100px)}
 .word{font-weight:850;line-height:.86;letter-spacing:-.035em;font-size:var(--fw)}
 .word .w{display:block;width:max-content;padding-bottom:.04em;overflow:hidden;background:linear-gradient(90deg,var(--mag) 0%,#ff4fae 55%,var(--amb) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .word .w.split{background:none}
@@ -222,31 +149,15 @@ html:not(.fx) .deco-pills i,html.loaded .hero-pills i,.close.is-in .close-pills 
 .dateframe i:nth-child(1){top:-5px;left:-5px}.dateframe i:nth-child(2){top:-5px;right:-5px}.dateframe i:nth-child(3){bottom:-5px;left:-5px}.dateframe i:nth-child(4){bottom:-5px;right:-5px}
 .tagline{font-family:Michroma,var(--sans);font-size:clamp(14px,1.9vw,24px);letter-spacing:.14em;text-transform:uppercase;line-height:1.35;color:#e4dcff;text-align:right}
 .tagline span{display:block;white-space:nowrap}
-.cue{position:absolute;left:50%;bottom:24px;z-index:1;translate:-50% 0;font:500 13px var(--sans);letter-spacing:.02em;color:var(--text-3);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue{position:absolute;left:50%;bottom:24px;translate:-50% 0;font:500 13px var(--sans);letter-spacing:.02em;color:var(--text-3);display:flex;flex-direction:column;align-items:center;gap:8px}
 .cue i{width:1.5px;height:34px;background:linear-gradient(var(--text-3),transparent)}
-
-/* hero entrance transitions (one-shot CSS, zero scroll scrub) */
-html.fx:not(.hero-in) .word .w .ch{transform:translateY(115%) rotate(10deg)}
-html.fx .word .w .ch{transition:transform .75s cubic-bezier(.16,1,.3,1) calc(var(--ci,0)*40ms)}
-html.fx:not(.hero-in) .word .t{opacity:0;transform:translateX(-6%)}
-html.fx .word .t{transition:opacity .8s cubic-bezier(.16,1,.3,1) .2s,transform .8s cubic-bezier(.16,1,.3,1) .2s}
-html.fx:not(.hero-in) .by{opacity:0}
-html.fx .by{transition:opacity .7s ease .4s}
-html.fx:not(.hero-in) .dateframe{opacity:0;transform:translateY(14px)}
-html.fx .dateframe{transition:opacity .7s cubic-bezier(.16,1,.3,1) .35s,transform .7s cubic-bezier(.16,1,.3,1) .35s}
-html.fx:not(.hero-in) .tagline span{opacity:0;transform:translateY(24px)}
-html.fx .tagline span{transition:opacity .7s cubic-bezier(.16,1,.3,1) .45s,transform .7s cubic-bezier(.16,1,.3,1) .45s}
-html.fx .tagline span + span{transition-delay:.53s}
-html.fx:not(.hero-in) .cue{opacity:0;transform:translateY(16px)}
-html.fx .cue{transition:opacity .7s ease .65s,transform .7s cubic-bezier(.16,1,.3,1) .65s}
-html.fx:not(.hero-in) .sel{--r:3.9em}
-html.fx .sel{transition:--r 1.1s cubic-bezier(.65,0,.35,1) .12s}
 
 /* intro: the one home for logistics */
 .intro{padding-block:clamp(40px,6vw,80px) clamp(100px,12vw,180px)}
 .pitch{font-size:clamp(30px,4.5vw,60px);line-height:1.14;font-weight:700;letter-spacing:-.03em;color:#fff;text-wrap:balance}
-/* glossy 3D pill renders placed directly in the layout so they scroll natively with zero lag */
-.dock{display:block;width:var(--w);aspect-ratio:2.45;background:var(--p) center/100% 100% no-repeat;filter:drop-shadow(0 10px 18px #09032a80)}
+/* where a 3D pill lands: a picture of it takes over there, so it scrolls as part of the page */
+.dock{display:block;width:var(--w);aspect-ratio:2.45;background:var(--p) center/100% 100%}
+html.gl-on .dock:not(.landed){visibility:hidden}
 .dock.r{--p:url("../assets/pills/red.webp")}.dock.b{--p:url("../assets/pills/blue.webp")}.dock.y{--p:url("../assets/pills/yellow.webp")}.dock.g{--p:url("../assets/pills/green.webp")}
 .lead{font-size:clamp(22px,2.4vw,32px);line-height:1.35;max-width:26ch;color:#fff;font-weight:500;letter-spacing:-.01em}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:40px}
@@ -258,49 +169,34 @@ html.fx .sel{transition:--r 1.1s cubic-bezier(.65,0,.35,1) .12s}
 .facts .js-starts{font-weight:600;color:var(--cy)}
 .facts .js-starts::first-letter{text-transform:uppercase}
 
-/* marquee: pure CSS GPU-composited drift, auto-paused offscreen */
+/* marquee */
 .marquee{overflow:clip;padding-block:clamp(36px,5vw,80px);border-block:1px solid var(--line)}
 .mq-row{display:flex;width:max-content;will-change:transform}
-.mq-row.in{animation:mqLeft 32s linear infinite}
-.mq-row.out{animation:mqRight 36s linear infinite}
-.marquee.paused .mq-row{animation-play-state:paused}
-@keyframes mqLeft{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-@keyframes mqRight{from{transform:translate3d(-33.3333%,0,0)}to{transform:translate3d(0,0,0)}}
 .mq-row span{display:flex;align-items:center;gap:.45em;padding-right:.45em;font-family:Michroma,var(--sans);font-size:clamp(40px,7vw,110px);line-height:1.15;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .mq-row svg{width:.55em;height:.55em;flex-shrink:0}
 .mq-row.in span{color:#e4dcff}
 .mq-row.out span{color:transparent;-webkit-text-stroke:1.5px #ffffff70}
 
-/* the build: unpinned two-column showcase with assembled glossy GDG pill mark */
-.build{position:relative;padding-block:clamp(80px,10vw,150px)}
-.build .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center;gap:clamp(40px,6vw,88px)}
+/* the build: pills assemble while outcomes play */
+.build{position:relative;height:100svh;display:grid;align-items:center}
+.build .wrap{width:100%}
 .build h2{font-weight:850;font-size:clamp(44px,6.4vw,96px);line-height:.98;letter-spacing:-.035em;max-width:9ch}
-.outcomes{position:relative;margin-top:clamp(28px,4vw,44px);max-width:34ch;font-size:clamp(19px,2vw,26px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
-.outcomes li{list-style:none;padding:14px 0 14px 20px;border-left:3px solid var(--oc,#ffffff30)}
-.outcomes li:nth-child(1){--oc:var(--g-red)}.outcomes li:nth-child(2){--oc:var(--g-blue)}.outcomes li:nth-child(3){--oc:var(--g-yellow)}.outcomes li:nth-child(4){--oc:var(--g-green)}
-.outcomes li + li{margin-top:12px}
-.outcomes small{display:block;margin-top:6px;font-size:15px;font-weight:500;color:var(--text-2);letter-spacing:0}
-.steps{display:flex;gap:8px;margin-top:24px}
+.outcomes{position:relative;margin-top:clamp(28px,4vw,48px);max-width:30ch;min-height:5.2em;font-size:clamp(20px,2.2vw,30px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.outcomes li{list-style:none}
+html.fx .outcomes li{position:absolute;inset:0 auto auto 0}
+.outcomes li + li{margin-top:16px}
+html.fx .outcomes li + li{margin-top:0}
+.outcomes small{display:block;margin-top:10px;font-size:15px;font-weight:500;color:var(--text-3);letter-spacing:0}
+.steps{display:flex;gap:8px;margin-top:28px}
 .steps i{width:28px;height:4px;border-radius:4px;background:#ffffff30}
-.steps i:nth-child(1){background:var(--g-red)}.steps i:nth-child(2){background:var(--g-blue)}.steps i:nth-child(3){background:var(--g-yellow)}.steps i:nth-child(4){background:var(--g-green)}
-/* assembled 3D glossy GDG bracket mark (< >) */
-.gdg-mark{position:relative;width:min(100%,460px);aspect-ratio:1.85;margin-inline:auto;filter:drop-shadow(0 24px 40px #080226aa)}
-.gdg-mark i{position:absolute;width:43%;aspect-ratio:2.45;left:50%;top:50%;background:var(--p) center/100% 100% no-repeat;
-  transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .8s ease}
-.gdg-mark i.r{--p:url("../assets/pills/red.webp");--tx:-86%;--ty:-84%;--ang:-35.7deg;z-index:1}
-.gdg-mark i.b{--p:url("../assets/pills/blue.webp");--tx:-86%;--ty:-16%;--ang:35.7deg;z-index:2}
-.gdg-mark i.g{--p:url("../assets/pills/green.webp");--tx:-14%;--ty:-84%;--ang:35.7deg;z-index:2}
-.gdg-mark i.y{--p:url("../assets/pills/yellow.webp");--tx:-14%;--ty:-16%;--ang:-35.7deg;z-index:1}
-html.fx .build:not(.is-in) .gdg-mark i{opacity:0;transform:translate(calc(var(--tx) * 1.45),calc(var(--ty) * 1.45)) rotate(calc(var(--ang) * 1.6)) scale(.75)}
-.gdg-mark i{transform:translate(var(--tx),var(--ty)) rotate(var(--ang))}
-.build.is-in .gdg-mark{animation:markFloat 6.5s ease-in-out 1s infinite alternate}
-.build.paused .gdg-mark{animation-play-state:paused}
-@keyframes markFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-10px,0)}}
+.steps i.on{background:#fff}
 
 /* about */
 .about{padding-block:clamp(100px,12vw,180px)}
-/* Keywords in the big headings carry the hero's magenta-to-amber sweep */
-.hl{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em;margin-bottom:-.12em;padding-right:.04em;margin-right:-.04em}
+/* Keywords in the big headings carry the hero's magenta-to-amber sweep; split words each take it, so the scroll fade still dims them. */
+.hl,.hl .wd{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em;margin-bottom:-.12em;padding-right:.04em;margin-right:-.04em}
+.hl .rc{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb)) no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:.1em;margin-inline:-.1em} /* tight tracking pushes glyphs past their boxes; the padding gives the gradient room to paint them whole */
+.hl:has(.wd),.hl .wd:has(.rc){background:none}
 .big{font-weight:850;font-size:clamp(42px,6.4vw,96px);line-height:1.1;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
 .about .big{max-width:none;font-size:clamp(40px,5.9vw,84px)}
 .about p{color:var(--text-2);max-width:50ch;margin-top:clamp(24px,3vw,40px);font-size:clamp(18px,1.6vw,21px)}
@@ -310,12 +206,13 @@ html.fx .build:not(.is-in) .gdg-mark i{opacity:0;transform:translate(calc(var(--
 .who b{font-size:clamp(25px,3.2vw,44px);font-weight:800;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
 .who span{color:var(--text-2);font-size:clamp(16px,1.3vw,18px)}
 
-/* the day: native CSS sticky deck (zero per-frame JS scroll thrashing) */
+/* the day: stacked cards */
 .day{padding-block:clamp(80px,10vw,140px) 0}
 .day-head{margin-bottom:clamp(40px,5vw,72px)}
 .day-head p{color:var(--text-2);max-width:48ch;margin-top:20px;font-size:18px}
 .cards{display:grid;gap:clamp(24px,3vw,40px);padding-bottom:clamp(80px,10vw,140px)}
-.card{position:sticky;top:calc(var(--bar) + 16px);min-height:min(64svh,600px);display:grid;gap:clamp(28px,5vw,80px);padding:clamp(28px,4vw,56px);border-radius:28px;border:1px solid #ffffff1f;overflow:hidden;box-shadow:0 20px 50px #06021c99}
+.card{position:sticky;top:calc(var(--bar) + 16px);min-height:min(64svh,600px);display:grid;gap:clamp(28px,5vw,80px);padding:clamp(28px,4vw,56px);border-radius:28px;border:1px solid #ffffff1f;transform-origin:50% 0;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:#0b0430;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
 .card{--tc:color-mix(in oklab,var(--c) 62%,#fff);grid-template-columns:1.1fr 1fr;grid-template-rows:auto 1fr;row-gap:clamp(28px,4vw,56px);background:radial-gradient(90% 70% at 100% 0%,color-mix(in oklab,var(--c) 26%,transparent),transparent 65%),linear-gradient(160deg,#241272,#170a52 60%)}
 .card .lead{align-self:start}
 .card .when{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:clamp(17px,1.5vw,21px);font-weight:600;color:var(--text-3)}
@@ -333,27 +230,24 @@ html.fx .build:not(.is-in) .gdg-mark i{opacity:0;transform:translate(calc(var(--
 /* where this block sits in the day, 8 to 6, drawn as one of the GDG mark's outlined pills */
 .ruler{grid-column:1/-1;align-self:end;position:relative;height:40px;display:flex;justify-content:space-between;align-items:flex-end;font-size:12.5px;color:var(--text-3);font-variant-numeric:tabular-nums}
 .ruler::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;border-radius:2px;background:#ffffff1f}
-.ruler i{position:absolute;top:2px;height:16px;left:calc(var(--a) * 1%);width:calc((var(--b) - var(--a)) * 1%);min-width:16px;border-radius:999px;background:var(--c);border:2.5px solid #1e1e1e;box-shadow:0 6px 14px #0006;transform-origin:0 50%;transition:transform .9s cubic-bezier(.16,1,.3,1)}
-html.fx .card:not(.is-in) .ruler i{transform:scaleX(0)}
+.ruler i{position:absolute;top:2px;height:16px;left:calc(var(--a) * 1%);width:calc((var(--b) - var(--a)) * 1%);min-width:16px;border-radius:999px;background:var(--c);border:2.5px solid #1e1e1e;box-shadow:0 6px 14px #0006;transform-origin:0 50%}
 
-/* speakers: unpinned full-bleed magazine covers (zero scroll pinning or clip-path scrub) */
-.speakers{padding-block:clamp(80px,10vw,160px) clamp(32px,4vw,64px);text-align:center}
-.spk-head{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
-.outline{position:relative;display:inline-block;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(52px,12vw,180px);line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #ffffff66}
-.outline .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(-30% -10% -30% -10%);transition:clip-path 1s cubic-bezier(.16,1,.3,1)}
-html.fx .outline:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
-.reel{--tb:0px;position:relative;overflow:clip}
-.reel-in{display:grid}
-.spk{position:relative;height:min(760px,92svh);overflow:hidden;background:var(--c)}
+/* speakers: a pinned reel, one speaker at a time */
+.spk-head{text-align:center}
+/* Each speaker is a full-screen magazine cover: GDG mark, first name, portrait (a cut-out), then the rest of the name in front. */
+/* As tall as the screen with the phone's toolbar tucked away, so no strip shows under it; --tb, the toolbar, keeps the text clear when it is out. */
+.reel{--tb:calc(100lvh - 100svh);position:relative;height:100lvh;overflow:clip}
+.reel-in{position:relative;height:100%}
+.spk{--x:40%;--y:34%;--k:var(--shut,0);position:absolute;inset:0;overflow:hidden;background:var(--c);clip-path:inset(calc(var(--y)*var(--k)) calc(var(--x)*var(--k)) round calc(400px*var(--k)))}
 .spk::after{content:"";position:absolute;inset:58% 0 0;z-index:2;background:linear-gradient(180deg,transparent,color-mix(in oklab,var(--c) 30%,#0d0530) 88%);pointer-events:none}
 .spk .mark4{position:absolute;--w:max(112vw,150svh);left:calc(50% - var(--w)/2);top:calc(46% - var(--w)/4);width:var(--w);aspect-ratio:2;fill:none;stroke:color-mix(in srgb,var(--c) 82%,#000);stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
-.spk .pic{position:absolute;z-index:1;--w:78svh;left:calc(50% - var(--w)/2);bottom:0;width:var(--w);height:74svh}
+.spk .pic{position:absolute;z-index:1;--w:calc(78svh + var(--tb));left:calc(50% - var(--w)/2);bottom:0;width:var(--w);height:calc(74svh + var(--tb))} /* centred without translate: GSAP would freeze it in pixels */
 .spk .pic :is(img,.ph){position:absolute;inset:auto 0 0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%}
 .spk .pic .ph{color:color-mix(in oklab,var(--c) 30%,#120842)}
-.spk .name{position:absolute;inset:calc(var(--bar) + 1.5svh) var(--pad) calc(128px + 2svh);display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-weight:850;--max:min(17vw,25svh);font-size:var(--fs,var(--max));line-height:.9;letter-spacing:-.045em;color:#fff}
+.spk .name{position:absolute;inset:calc(var(--bar) + 1.5svh) var(--pad) calc(128px + 2svh + var(--tb));display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-weight:850;--max:min(17vw,25svh);font-size:var(--fs,var(--max));line-height:.9;letter-spacing:-.045em;color:#fff}
 .spk .name span{position:relative;width:max-content}
 .spk .name span+span{z-index:3}
-.info{position:absolute;z-index:3;inset:auto var(--pad) 52px;display:grid;grid-template-columns:1fr auto;gap:2px 40px;align-items:end;text-align:left}
+.info{position:absolute;z-index:3;inset:auto var(--pad) calc(60px + var(--tb));display:grid;grid-template-columns:1fr auto;gap:2px 40px;align-items:end;text-align:left}
 .spk .info p{margin:0}
 .spk .role{font-size:clamp(18px,1.7vw,22px)}
 .spk .role b{font-weight:700}
@@ -361,12 +255,15 @@ html.fx .outline:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
 .spk .session{grid-column:2;grid-row:1/3;font-size:17px;font-weight:600}
 .spk .session a{display:inline-block;padding-block:10px;color:#fff;text-decoration-thickness:1px;text-underline-offset:.3em}
 .spk .session a:hover{text-decoration-thickness:2px}
-.reel .steps{display:none}
-
+.reel .steps{position:absolute;left:50%;bottom:calc(24px + var(--tb));transform:translateX(-50%);margin:0}
+html:not(.fx) .reel{--tb:0px;height:auto;display:block}
+html:not(.fx) .reel-in{height:auto;display:grid}
+html:not(.fx) .spk{position:relative;height:min(760px,100svh)}
+html:not(.fx) .reel .steps{display:none}
 /* photo placeholder ground and figure */
 :root{--photo:linear-gradient(180deg,#2c3f9e,#111a5c)}
 .ph{position:absolute;inset:0;width:100%;height:100%;color:#ffffff26}
-/* committee: three large portraits, then clean responsive unit grids */
+/* committee: three large portraits, then a wall of them that travels sideways */
 .crew{padding-top:clamp(80px,10vw,140px)}
 .crew .big{max-width:none}
 .crew ul{list-style:none}
@@ -376,22 +273,28 @@ html.fx .outline:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
 .face div{position:absolute;inset:auto 0 0;z-index:1;padding:clamp(14px,1.4vw,24px)}
 .face b{display:block;color:#fff;font-weight:600;font-size:16px;line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
 .face span{display:block;margin-top:3px;color:var(--text-2);font-size:15px;line-height:1.3}
-.face :is(img,.ph),.face::after{border-radius:inherit}
+.face :is(img,.ph),.face::after{border-radius:inherit} /* the card's own rounded clip can drop out while the photo zooms */
 @media (hover:hover){.face:hover :is(img,.ph){transform:scale(1.03)}}
-.uname{position:relative;width:max-content;max-width:100%;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(30px,4vw,52px);line-height:1.1;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.5px #ffffff73}
-.uname .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(-30% -10% -30% -10%);transition:clip-path .9s cubic-bezier(.16,1,.3,1)}
-html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
+.uname{position:relative;width:max-content;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(44px,8svh,88px);line-height:1.1;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.5px #ffffff73}
+.uname .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0}
 .board{margin-top:clamp(40px,5vw,72px)}
+.board .uname{font-size:clamp(30px,4vw,52px)}
 .board ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,24px);margin-top:24px}
 .board .face{aspect-ratio:4/5;border-radius:28px}
 .board .face b{font-size:clamp(21px,2.1vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .board .face span{font-size:17px;margin-top:6px}
-.wall{margin-top:clamp(56px,7vw,96px)}
-.track{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
-.unit{margin-bottom:clamp(48px,5vw,72px)}
-.unit:last-child{margin-bottom:0}
-.unit ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(165px,15vw,210px),1fr));gap:14px;margin-top:20px}
-.unit .face{aspect-ratio:4/5}
+.wall{margin-top:clamp(64px,8vw,120px);overflow:hidden}
+.track{display:flex;width:max-content;gap:clamp(44px,5vw,80px);padding-inline:var(--pad)}
+.unit ul{--row:clamp(170px,calc((100svh - var(--bar) - 230px)/2),340px);display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,var(--row));grid-auto-columns:calc(var(--row)*.8);gap:14px;margin-top:20px}
+html.fx .wall{height:100svh;display:flex;align-items:center;padding-top:var(--bar)}
+html:not(.fx) .track{display:block;width:auto}
+html:not(.fx) .unit{margin-bottom:56px}
+html:not(.fx) .unit ul{display:flex;flex-wrap:wrap}
+html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
+/* speakers */
+.speakers{padding-block:clamp(80px,10vw,160px) clamp(32px,4vw,64px);text-align:center}
+.outline{position:relative;display:inline-block;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(52px,12vw,180px);line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #ffffff66}
+.outline .fill{position:absolute;inset:0;color:#fff;-webkit-text-stroke:0;clip-path:inset(-30% -10% -30% -10%)} /* ink spills past the line box (the p's tail, the last s), so the clip reaches past it */
 
 /* info: the campus in 3D, then the answers */
 .know{position:relative;padding-block:clamp(72px,8vw,120px);overflow:clip}
@@ -406,7 +309,7 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
 .osm{position:absolute;right:var(--out);bottom:10%;padding:8px 0;font-size:12px;color:var(--text-3);text-decoration:none}
 .osm:hover{text-decoration:underline}
 .map canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
-.spot{position:absolute;opacity:0;transition:opacity .8s .3s;border:1.5px solid #0a7cf5}
+.spot{position:absolute;opacity:0;transition:opacity .8s .4s;border:1.5px solid #0a7cf5}
 .map.up .spot{opacity:1}
 .spot i{position:absolute;width:9px;height:9px;background:#0a7cf5;border-radius:1.5px}
 .spot i:nth-child(1){left:-5px;top:-5px}.spot i:nth-child(2){right:-5px;top:-5px}.spot i:nth-child(3){left:-5px;bottom:-5px}.spot i:nth-child(4){right:-5px;bottom:-5px}
@@ -425,13 +328,11 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
 .faq [open]::details-content{height:auto}
 
 /* close */
-.close{position:relative;min-height:92svh;display:grid;align-content:center;padding-block:clamp(100px,12vw,180px);text-align:center;overflow:clip}
-.close > :not(.deco-pills){position:relative;z-index:1}
+.close{position:relative;min-height:100svh;display:grid;align-content:center;padding-block:clamp(100px,12vw,180px);text-align:center}
 .regtitle{font-weight:850;font-size:clamp(64px,13vw,210px);line-height:.88;letter-spacing:-.04em;color:#fff}
 .close p{font-size:clamp(18px,1.6vw,21px);color:var(--text-2);max-width:40ch;margin:36px auto 0}
 .close .cta{justify-content:center}
 .soon{font-size:14.5px;color:var(--text-2);margin-top:16px}
-
 /* footer: a sign-off, not an afterthought */
 .foot{position:relative;margin-top:clamp(40px,6vw,80px);background:linear-gradient(180deg,#0d0633e6,#08031f);overflow:clip;container-type:inline-size}
 .foot::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--g-red) 0 25%,var(--g-blue) 0 50%,var(--g-yellow) 0 75%,var(--g-green) 0)}
@@ -448,44 +349,31 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
 .foot-when a{display:block;max-width:30ch;text-decoration-color:#ffffff50}
 .foot-when a:hover{color:#fff;text-decoration-color:currentColor}
 .foot ul{list-style:none;display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:start;gap:2px clamp(28px,3vw,48px);font-size:16px}
-.foot ul a{display:inline-block;padding-block:6px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .4s cubic-bezier(.16,1,.3,1)}
+.foot ul a{display:inline-block;padding-block:6px}
+.foot ul a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .4s cubic-bezier(.16,1,.3,1)}
 .foot ul a:hover{background-size:100% 1.5px}
-
-/* Back to top: lightweight SVG rocket with glowing exhaust, hover lift and launch flight */
+/* Back to top: a rocket with its label in orbit around it */
 .totop{display:block;width:196px;text-decoration:none;align-self:center;margin-block:-56px -30px}
-.ship{position:relative;display:grid;place-items:start center;aspect-ratio:1;padding-top:10px}
-.ship .rocket{width:81px;height:132px;overflow:visible;filter:drop-shadow(0 12px 24px #180859cc);transition:transform .45s cubic-bezier(.16,1,.3,1)}
-.ship .flame{transform-origin:32px 77px;animation:flameFlicker .22s ease-in-out infinite alternate}
-.foot.paused .ship .flame{animation-play-state:paused}
-@keyframes flameFlicker{from{transform:scale(.92,.86)}to{transform:scale(1.06,1.15)}}
-.totop:hover .rocket,.totop:focus-visible .rocket{transform:translateY(-8px) scale(1.04)}
-.totop:hover .flame,.totop:focus-visible .flame{transform:scale(1.2,1.5)}
-.ship .lbl{position:absolute;bottom:10px;padding:5px 14px;border-radius:999px;background:#5b49e0;color:#fff;font:700 14px var(--sans);box-shadow:0 6px 18px #07022499;transition:transform .35s cubic-bezier(.16,1,.3,1),background .3s}
-.totop:hover .lbl,.totop:focus-visible .lbl{background:#735ff5;transform:translateY(-2px)}
-.ship.launched .rocket{opacity:0}
-.rocket-fly{position:fixed;z-index:70;pointer-events:none;will-change:transform,opacity;animation:rocketLaunch 1.35s cubic-bezier(.42,0,.85,.35) forwards}
-.rocket-fly svg{width:81px;height:132px;overflow:visible;filter:drop-shadow(0 14px 28px #dd00ff66)}
-@keyframes rocketLaunch{
-  0%{transform:translate3d(0,0,0) scale(1);opacity:1}
-  18%{transform:translate3d(0,6px,0) scale(1.04);opacity:1}
-  100%{transform:translate3d(0,-120vh,0) scale(1.35);opacity:0}
-}
-.spark-bit{position:fixed;width:14px;height:6px;border-radius:999px;z-index:69;pointer-events:none;will-change:transform,opacity;
-  animation:sparkBurst .9s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes sparkBurst{
-  0%{transform:translate3d(0,0,0) rotate(var(--ra)) scale(1);opacity:1}
-  100%{transform:translate3d(var(--dx),var(--dy),0) rotate(calc(var(--ra) + 180deg)) scale(.2);opacity:0}
-}
-
+.ship{position:relative;display:grid;place-items:start center;aspect-ratio:1}
+.ship canvas{position:absolute;inset:0}
+.ship .rocket{width:81px;height:132px;overflow:visible}
+.ship .lbl{position:absolute;bottom:12px;font:700 15px var(--sans)}
+.ship.live .rocket{display:none}
+.ship.live .lbl{opacity:0}
+canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
 .foot-word{display:block;margin-block:clamp(48px,7vw,96px) 0;font-weight:850;font-size:9.5cqi;line-height:.8;letter-spacing:-.045em;white-space:nowrap;text-align:center;
   background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.foot-word.split{background:none}
+.foot-word .ch{display:inline-block;background-image:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* gradient text paints only inside its box; tight letter-spacing lets glyphs overhang, so pad the box out and pull the layout back in */
 .word .w,.word .t{padding-right:.12em}
-.word .t{padding-left:.1em;padding-top:.15em;margin-top:-.15em}
+.word .t{padding-left:.1em;padding-top:.15em;margin-top:-.15em} /* the gradient only paints inside the box: room for the i's dot above the tight line height */
 .word .w{padding-top:.08em;margin-top:-.08em;padding-left:.12em;margin-left:-.12em}
+.regtitle .rl-mask{padding:.22em .1em;margin:-.22em -.1em} /* SplitText makes this class, so the letters' tails are not cut */
 .word .w .ch{padding-inline:.1em;margin-inline:-.1em}
 .loader .count{padding-inline:.1em}
+.foot-word .ch{padding-inline:.1em;margin-inline:-.1em}
 
 /* the chapter's official horizontal logo for dark backgrounds, used as supplied; negative margins trim its transparent canvas (visible area 1684x206 of 1920x390) */
 .brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0;--lh:25px}
@@ -495,7 +383,7 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
 .wit b{background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
 .wit > span{margin-left:.5em;background:linear-gradient(180deg,#fff 0%,var(--sil) 55%,#8e8aa6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gdg{margin-left:16px;padding-left:16px;border-left:1px solid #ffffff4d;overflow:hidden}
-@media (max-width:1159px){.gdg{width:calc(17px + 1.72*var(--lh))}}
+@media (max-width:1159px){.gdg{width:calc(17px + 1.72*var(--lh))}} /* just the bracket mark; the hero carries the full logo */
 @media (max-width:767px){.brand{--lh:22px} .wit{font-size:20px} .gdg{margin-left:12px;padding-left:12px;width:calc(13px + 1.72*var(--lh))}}
 .menu .wit{position:absolute;left:var(--pad);top:calc((var(--bar) - 1.72em)/2)}
 /* The poster's selection box around WOMEN: square handles, lines that stop short of them, no line underneath, and a blue highlight behind the word. */
@@ -507,22 +395,15 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
 .sel i:nth-child(1),.sel i:nth-child(2){top:-.02em}.sel i:nth-child(3),.sel i:nth-child(4){bottom:-.03em}
 .sel i:nth-child(odd){left:-.12em}.sel i:nth-child(even){right:var(--r)}
 .sel .w{position:relative;z-index:1}
+/* the credit shares the logo's own lettering: same size, weight and baseline as "Google Developer Group" */
 @media (max-width:767px) and (max-height:640px){.cue{display:none}}
 .by{--lh:1.69em;margin-bottom:1.75em;font-size:clamp(12.5px,min(4.1cqi,var(--fw)*.165),22px);font-weight:360;line-height:1;color:#fff;white-space:nowrap}
 .by .logo{display:inline-block;vertical-align:-.976em;margin-left:calc(var(--lh)*-110/206 + .1em)}
 
 /* responsive */
-@media (max-width:1080px){
-  .foot-top{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .foot nav,.foot .totop,.foot-brand,.foot-when{grid-column:span 2}
-  .totop{justify-self:end}
-}
 @media (max-width:860px){
   :root{--bar:64px}
-  .build .wrap{grid-template-columns:1fr}
-  .gdg-mark{width:min(82%,320px)}
-  .card{grid-template-columns:1fr;min-height:auto;border-radius:22px}
-  .card .slots{align-self:start}
+  .card{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr}
   .who{--w:72px}
   .who li{grid-template-columns:var(--w) 1fr;gap:10px 18px}
@@ -530,6 +411,13 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
   .know .wrap{grid-template-columns:1fr}
   .map{grid-area:auto;--out:var(--pad);margin:-8px calc(-1*var(--pad)) -24px}
   .faq{margin-top:20px}
+  .foot-top{grid-template-columns:repeat(4,1fr)}
+  .foot nav{grid-column:span 2}
+  .foot .totop{grid-column:span 2}
+  .foot-brand,.foot-when{grid-column:span 2}
+  .totop{justify-self:end}
+  .card{min-height:auto;border-radius:22px}
+  .card .slots{align-self:start}
 }
 @media (max-width:767px){
   .foot-top{grid-template-columns:1fr auto}
@@ -537,14 +425,15 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
   .foot nav,.foot .totop{grid-column:auto}
   .foot-top{column-gap:8px}
   .totop{width:158px;margin-block:-24px 0}
+  .spk{--x:30%;--y:40%}
   .spk .mark4{--w:175vw;top:calc(42% - var(--w)/4)}
-  .spk .pic{--w:70svh;height:70svh}
-  .spk .name{--max:min(22vw,15svh);bottom:calc(186px + 1svh)}
+  .spk .pic{--w:calc(70svh + var(--tb));height:calc(70svh + var(--tb))}
+  .spk .name{--max:min(22vw,15svh);bottom:calc(186px + 1svh + var(--tb))}
   .info{grid-template-columns:1fr;text-align:center;justify-items:center}
   .spk .role{font-size:17px}
   .spk .bio{font-size:15px}
   .spk .session{grid-area:auto;font-size:16px}
-  /* committee on phones: one tall portrait beside two square ones, then crisp two-column grids per unit */
+  /* committee on phones: one tall portrait beside two square ones, then three rows to a screen */
   .crew{padding-top:64px}
   .board{margin-top:28px}
   .board ul{grid-template-columns:1.2fr 1fr;gap:10px;margin-top:16px}
@@ -557,10 +446,10 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
   .face span,.board .face span{font-size:13px;margin-top:2px}
   .board .face b{font-size:clamp(13px,3.8vw,21px)}
   .board .face:first-child b{font-size:clamp(17px,5.4vw,26px)}
-  .wall{margin-top:36px}
-  .unit{margin-bottom:36px}
-  .unit .uname{font-size:32px}
-  .unit ul{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+  .wall{margin-top:24px}
+  .track{gap:44px}
+  .track .uname{font-size:36px}
+  .unit ul{--row:clamp(120px,calc((100svh - var(--bar) - 120px)/3),210px);grid-template-rows:repeat(3,var(--row));gap:10px;margin-top:14px}
   .unit .face{border-radius:16px}
   .hero{height:auto;min-height:100svh;padding-top:calc(var(--bar) + 56px)}
   .mark{--fw:clamp(56px,22.5cqi,140px)}
@@ -568,9 +457,10 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
   .meta{flex-direction:column;align-items:flex-start}
   .tagline{text-align:left}
   .dateframe{font-size:clamp(14px,4.2vw,20px);padding:10px 14px}
-  .build{padding-block:64px}
+  .build{height:auto;min-height:100svh;padding-block:80px}
   .slots li{grid-template-columns:1fr;row-gap:2px}
-  .cards{gap:28px}
+  /* Phones: a tighter card, so a whole one fits on screen */
+  .cards{gap:40px}
   .card{padding:24px 22px 20px;row-gap:22px}
   .card .when{font-size:15.5px}
   .card h3{font-size:30px;margin-top:8px}
@@ -581,13 +471,15 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
 }
 /* phones on their side */
 @media (max-height:560px){
-  .spk .name{--max:min(15vw,27svh);top:var(--bar);bottom:84px}
-  .spk .pic{height:64svh}
-  .info{bottom:36px}
+  .spk .name{--max:min(15vw,27svh);top:var(--bar);bottom:calc(84px + var(--tb))}
+  .spk .pic{height:calc(64svh + var(--tb))}
+  .info{bottom:calc(36px + var(--tb))}
+  .reel .steps{bottom:calc(14px + var(--tb))}
   .spk .bio{display:none}
   .build{padding-top:var(--bar)}
   .build h2{font-size:34px;max-width:none}
   .outcomes{margin-top:20px}
+  .unit ul{--row:calc(100svh - var(--bar) - 130px);grid-template-rows:var(--row)} /* one row, so nobody is cut off */
 }
 @media (max-width:420px){
   .bar .btn{padding:10px 16px;font-size:14px}
@@ -595,7 +487,6 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
 }
 @media (max-width:374px){.foot .totop{grid-column:1/-1;justify-self:center;width:180px;margin-top:0}}
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
@@ -604,7 +495,7 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
 <a class="skip" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs><linearGradient id="ptrb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fe9ff"/><stop offset=".55" stop-color="#4285f4"/><stop offset="1" stop-color="#2a5fd0"/></linearGradient><linearGradient id="ptrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ad0"/><stop offset=".55" stop-color="#e81fb0"/><stop offset="1" stop-color="#ffbe19"/></linearGradient></defs>
+<defs><linearGradient id="ptrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ad0"/><stop offset=".55" stop-color="#e81fb0"/><stop offset="1" stop-color="#ffbe19"/></linearGradient></defs>
   <symbol id="bust" viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet"><path fill="currentColor" d="M50 2c11 0 18 8 18 20 0 9-3 16-8 21v8c0 5 4 7 11 9 14 4 23 12 25 40H4c2-28 11-36 25-40 7-2 11-4 11-9v-8c-5-5-8-12-8-21C32 10 39 2 50 2z"/></symbol>
   <symbol id="person" viewBox="0 0 80 100" preserveAspectRatio="xMidYMax slice"><g fill="currentColor"><circle cx="40" cy="43" r="15"/><path d="M8 100c1-23 14-35 32-35s31 12 32 35z"/></g></symbol>
   <symbol id="ptr" viewBox="0 0 24 24"><path d="M3 2l18 8-8 2.6L10 21z"/></symbol>
@@ -613,10 +504,9 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
 <symbol id="gdg" viewBox="183 161.5 234 129.5"><rect fill="#fd2b25" x="179" y="182.6" width="114.4" height="49.4" rx="24.7" ry="24.7" transform="translate(-76.6 176.8) rotate(-35.7)"/><path fill="#1e1e1e" d="M209.9,252.9c-1.4,0-2.9-.1-4.3-.4-7-1.1-13.1-5-17.3-10.7-4.1-5.8-5.8-12.8-4.6-19.8,1.1-7,5-13.1,10.7-17.3l52.8-37.9c5.8-4.1,12.8-5.8,19.8-4.6,7,1.1,13.1,5,17.3,10.7h0c4.1,5.8,5.8,12.8,4.6,19.8-1.1,7-5,13.1-10.7,17.3l-52.8,37.9c-4.6,3.3-9.9,5-15.4,5ZM262.6,165.5c-4.7,0-9.4,1.5-13.3,4.3l-52.8,37.9c-5,3.6-8.2,8.8-9.2,14.9-1,6,.4,12.1,4,17,3.6,5,8.8,8.2,14.9,9.2,6,1,12.1-.4,17-4l52.8-37.9c5-3.6,8.2-8.8,9.2-14.9,1-6-.4-12.1-4-17h0c-3.6-5-8.8-8.2-14.9-9.2-1.2-.2-2.5-.3-3.7-.3Z"/><rect fill="#1f86fb" x="211.5" y="188.1" width="49.4" height="114.4" rx="24.7" ry="24.7" transform="translate(-100.8 294) rotate(-54.3)"/><path fill="#1e1e1e" d="M262.6,290.8c-5.5,0-10.9-1.7-15.4-5l-52.8-37.9c-11.9-8.5-14.6-25.2-6.1-37.1h0c4.1-5.8,10.3-9.6,17.3-10.7,7-1.1,14,.5,19.8,4.6l52.8,37.9c11.9,8.5,14.6,25.2,6.1,37.1-4.1,5.8-10.3,9.6-17.3,10.7-1.5.2-2.9.4-4.3.4ZM209.9,203.5c-1.2,0-2.5.1-3.7.3-6,1-11.3,4.3-14.9,9.2h0c-3.6,5-5,11-4,17,1,6,4.3,11.3,9.2,14.9l52.8,37.9c5,3.6,11,5,17,4,6-1,11.3-4.3,14.9-9.2,3.6-5,5-11,4-17-1-6-4.3-11.3-9.2-14.9l-52.8-37.9c-3.9-2.8-8.5-4.3-13.3-4.3Z"/><rect fill="#ffa600" x="306.6" y="220.6" width="114.4" height="49.4" rx="24.7" ry="24.7" transform="translate(-74.8 258.4) rotate(-35.7)"/><path fill="#1e1e1e" d="M337.4,290.8c-8.3,0-16.4-3.8-21.6-11-8.5-11.9-5.8-28.5,6.1-37.1l52.8-37.9c5.8-4.1,12.8-5.8,19.8-4.6,7,1.1,13.1,5,17.3,10.7,8.5,11.9,5.8,28.5-6.1,37.1l-52.8,37.9c-4.7,3.4-10.1,5-15.5,5ZM390.1,203.5c-4.7,0-9.4,1.5-13.3,4.3l-52.8,37.9c-10.2,7.4-12.6,21.7-5.2,31.9,7.4,10.2,21.7,12.6,31.9,5.2l52.8-37.9c10.2-7.4,12.6-21.7,5.2-31.9-3.6-5-8.8-8.2-14.9-9.2-1.2-.2-2.5-.3-3.7-.3Z"/><rect fill="#00aa47" x="339.1" y="150.1" width="49.4" height="114.4" rx="24.7" ry="24.7" transform="translate(-16.9 381.7) rotate(-54.3)"/><path fill="#1e1e1e" d="M390.1,252.9c-5.5,0-10.9-1.7-15.4-5l-52.8-37.9c-11.9-8.5-14.6-25.2-6.1-37.1h0c8.5-11.9,25.2-14.6,37.1-6.1l52.8,37.9c11.9,8.5,14.6,25.2,6.1,37.1-4.1,5.8-10.3,9.6-17.3,10.7-1.5.2-2.9.4-4.3.4ZM318.8,175c-3.6,5-5,11-4,17,1,6,4.3,11.3,9.2,14.9l52.8,37.9c5,3.6,11,5,17,4,6-1,11.3-4.3,14.9-9.2,3.6-5,5-11,4-17-1-6-4.3-11.3-9.2-14.9l-52.8-37.9c-10.2-7.4-24.5-5-31.9,5.2h0Z"/></symbol>
 </svg>
 
-<div class="bg" aria-hidden="true"><i class="bg-glow"></i><i class="bg-spot"></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
 <div class="loader" aria-hidden="true"><span class="count">00</span><p>Women in Tech 2027 by GDGoC UPM</p><i class="bar-line"></i></div>
-<div class="cursor" aria-hidden="true"><div class="arrow"><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="top"><use href="#ptr"/></svg></div><span class="tag">you</span></div>
-<div class="bot" aria-hidden="true"><div class="flipper"><div class="arrow"><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="top"><use href="#ptr"/></svg></div></div><span class="tag">GDGoC UPM</span></div>
+<div class="cursor" aria-hidden="true"><div class="arrow"><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="lay"><use href="#ptr"/></svg><svg class="top"><use href="#ptr"/></svg></div><span class="tag">you</span></div>
 <i class="progress" aria-hidden="true"></i>
 
 <header class="bar">
@@ -628,7 +518,7 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
   <a class="btn js-register" href="#register">Register</a>
   <button class="burger js-menu" type="button" aria-label="Menu" aria-haspopup="dialog"><i></i><i></i></button>
 </header>
-<dialog class="menu" aria-label="Menu">
+<dialog class="menu" aria-label="Menu" data-lenis-prevent>
   <div class="curtains" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="menu-in">
     <span class="wit" aria-hidden="true"><b>WOMEN</b><span>in <span class="px">Tech</span></span></span>
@@ -639,8 +529,7 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
 </dialog>
 
 <main id="main">
-  <section class="hero" id="top" aria-labelledby="hero-title" data-bg="#120842,#2a1280,#8f2be0">
-    <div class="deco-pills hero-pills" aria-hidden="true"><i class="r"></i><i class="b"></i><i class="y"></i><i class="g"></i></div>
+  <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="mark">
       <p class="by">An initiative by <img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="Google Developer Group, Universiti Putra Malaysia" width="1920" height="390"></p>
       <h1 class="word" id="hero-title" aria-label="Women in Tech"><span class="sel"><i></i><i></i><i></i><i></i><span class="w">WOMEN</span></span><span class="t">in <span class="px">Tech</span></span></h1>
@@ -652,10 +541,10 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
     <p class="cue" aria-hidden="true">Scroll<i></i></p>
   </section>
 
-  <section class="intro wrap" aria-label="Event details" data-bg="#120842,#2a1280,#8f2be0">
-    <h2 class="pitch rv">A build day at UPM. Your team designs an app with AI tools, gives it a Firebase backend, and presents it the same day.</h2>
-    <div class="cta rv"><a class="btn btn-lg js-register mag" href="#register">Register to build <svg aria-hidden="true"><use href="#arr"/></svg></a><p>Open to women of any background. No coding needed.</p></div>
-    <ul class="facts rv">
+  <section class="intro wrap" aria-label="Event details">
+    <h2 class="pitch js-fill">A build day at UPM. Your team designs an app with AI tools, gives it a Firebase backend, and presents it the same day.</h2>
+    <div class="cta js-rise"><a class="btn btn-lg js-register mag" href="#register">Register to build <svg aria-hidden="true"><use href="#arr"/></svg></a><p>Open to women of any background. No coding needed.</p></div>
+    <ul class="facts js-rise">
       <li><i class="dock r"></i><b>Sunday, 10 January 2027</b><span>8:00 AM to 6:00 PM</span><span class="js-starts js-countdown">10 Jan 2027</span></li>
       <li><i class="dock b"></i><b>FSKTM, UPM</b><span>Faculty of Computer Science and Information Technology</span></li>
       <li><i class="dock y"></i><b>16 teams of 5</b><span>Teams form in the morning, so you can come alone.</span></li>
@@ -668,41 +557,38 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
     <div class="mq-row out"><span>Design <svg><use href="#spark"/></svg> Build <svg><use href="#spark"/></svg> Ship <svg><use href="#spark"/></svg></span><span>Design <svg><use href="#spark"/></svg> Build <svg><use href="#spark"/></svg> Ship <svg><use href="#spark"/></svg></span><span>Design <svg><use href="#spark"/></svg> Build <svg><use href="#spark"/></svg> Ship <svg><use href="#spark"/></svg></span></div>
   </div>
 
-  <section class="about wrap" id="about" aria-labelledby="about-title" data-bg="#160840,#3a1170,#c02bd0">
-    <h2 class="big rv" id="about-title">For women who have an idea and want to <span class="hl">build it.</span></h2>
-    <p class="rv">Many people have an idea for an app but not the skills or support to build it. At <strong>Women in Tech 2027</strong> you learn by building one, with women who work in tech beside you.</p>
+  <section class="about wrap" id="about" aria-labelledby="about-title">
+    <h2 class="big js-fill" id="about-title">For women who have an idea and want to <span class="hl">build it.</span></h2>
+    <p class="js-wipe">Many people have an idea for an app but not the skills or support to build it. At <strong>Women in Tech 2027</strong> you learn by building one, with women who work in tech beside you.</p>
     <ul class="who">
-      <li class="rv"><i class="dock r"></i><b>Any background</b><span>Women of any age or field of study who are curious about tech.</span></li>
-      <li class="rv"><i class="dock b"></i><b>No coding needed</b><span>A workshop comes before each build session. If you already code, take your prototype further.</span></li>
-      <li class="rv"><i class="dock y"></i><b>Help all day</b><span>Industry experts consult through both build sessions, and Stitch and Antigravity facilitators help every team.</span></li>
-      <li class="rv"><i class="dock g"></i><b>Run by GDGoC UPM</b><span>Google Developer Group on Campus Universiti Putra Malaysia, the student tech community at UPM. Held with Kesatuan Mahasiswa and the Student Affairs Division (BHEP), UPM.</span></li>
+      <li class="js-wipe"><i class="dock r"></i><b>Any background</b><span>Women of any age or field of study who are curious about tech.</span></li>
+      <li class="js-wipe"><i class="dock b"></i><b>No coding needed</b><span>A workshop comes before each build session. If you already code, take your prototype further.</span></li>
+      <li class="js-wipe"><i class="dock y"></i><b>Help all day</b><span>Industry experts consult through both build sessions, and Stitch and Antigravity facilitators help every team.</span></li>
+      <li class="js-wipe"><i class="dock g"></i><b>Run by GDGoC UPM</b><span>Google Developer Group on Campus Universiti Putra Malaysia, the student tech community at UPM. Held with Kesatuan Mahasiswa and the Student Affairs Division (BHEP), UPM.</span></li>
     </ul>
   </section>
 
-  <section class="build rv" id="build" aria-labelledby="build-title" data-bg="#0c0a3a,#17257e,#3f8dff">
+  <section class="build" id="build" aria-labelledby="build-title">
     <div class="wrap">
-      <div>
-        <h2 id="build-title">What you <span class="hl">leave with</span></h2>
-        <ol class="outcomes">
-          <li>A working app prototype<small>Designed with AI tools and built by your team of 5.</small></li>
-          <li>Building skills<small>UI/UX basics, building with AI tools, connecting a database and cloud services, and teamwork.</small></li>
-          <li>New contacts<small>Teammates, industry mentors and the GDGoC UPM community.</small></li>
-          <li>Something to take home<small>A tote bag, a sticker pack and an e-certificate.</small></li>
-        </ol>
-        <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-      </div>
-      <div class="gdg-mark" aria-hidden="true"><i class="r"></i><i class="b"></i><i class="g"></i><i class="y"></i></div>
+      <h2 id="build-title">What you <span class="hl">leave with</span></h2>
+      <ol class="outcomes">
+        <li>A working app prototype<small>Designed with AI tools and built by your team of 5.</small></li>
+        <li>Building skills<small>UI/UX basics, building with AI tools, connecting a database and cloud services, and teamwork.</small></li>
+        <li>New contacts<small>Teammates, industry mentors and the GDGoC UPM community.</small></li>
+        <li>Something to take home<small>A tote bag, a sticker pack and an e-certificate.</small></li>
+      </ol>
+      <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
-  <section class="day" id="agenda" aria-labelledby="day-title" data-bg="#120842,#22106c,#6a2be0">
+  <section class="day" id="agenda" aria-labelledby="day-title">
     <div class="wrap">
       <div class="day-head">
-        <h2 class="big rv" id="day-title">From idea to <span class="hl">prototype</span> in one day.</h2>
-        <p class="rv">Sunday, 10 January 2027 at the Faculty of Computer Science and Information Technology, UPM. Times may change.</p>
+        <h2 class="big js-fill" id="day-title">From idea to <span class="hl">prototype</span> in one day.</h2>
+        <p class="js-wipe">Sunday, 10 January 2027 at the Faculty of Computer Science and Information Technology, UPM. Times may change.</p>
       </div>
       <div class="cards">
-        <article class="card rv" style="--c:var(--g-red);--a:0.00;--b:19.17">
+        <article class="card" style="--c:var(--g-red);--a:0.00;--b:19.17">
           <div class="lead"><p class="when"><time>8:00 AM</time> to <time>9:55 AM</time></p><h3>Meet your team</h3><p class="desc">Hear how women build careers in tech, then join one of 16 teams of 5. You don't need to bring a team.</p></div>
           <ol class="slots">
             <li><time>8:00 AM</time><div><b>Registration</b><span>Check in and get settled.</span></div></li>
@@ -712,7 +598,7 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
           </ol>
           <div class="ruler" aria-hidden="true"><i></i><span>8:00 AM</span><span>6:00 PM</span></div>
         </article>
-        <article class="card rv" style="--c:var(--g-blue);--a:19.17;--b:52.50">
+        <article class="card" style="--c:var(--g-blue);--a:19.17;--b:52.50">
           <div class="lead"><p class="when"><time>9:55 AM</time> to <time>1:15 PM</time></p><h3>Design it with AI</h3><p class="desc">A hands-on workshop on AI design tools, then your team picks a problem and starts the prototype.</p><p class="tools">You'll use Google Stitch, AI Studio and Antigravity.</p></div>
           <ol class="slots">
             <li><time>9:55 AM</time><div><b>Prototype development workshop</b><span>Interfaces and a first working build.</span></div></li>
@@ -721,7 +607,7 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
           </ol>
           <div class="ruler" aria-hidden="true"><i></i><span>8:00 AM</span><span>6:00 PM</span></div>
         </article>
-        <article class="card rv" style="--c:var(--g-yellow);--a:52.50;--b:90.00">
+        <article class="card" style="--c:var(--g-yellow);--a:52.50;--b:90.00">
           <div class="lead"><p class="when"><time>1:15 PM</time> to <time>5:00 PM</time></p><h3>Give it a backend</h3><p class="desc">Learn Firebase, then spend the afternoon connecting your app to a real database.</p><p class="tools">You'll use Firestore, Firebase Auth and Hosting.</p></div>
           <ol class="slots">
             <li><time>1:15 PM</time><div><b>Firebase workshop</b><span>Add a backend to your prototype.</span></div></li>
@@ -730,7 +616,7 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
           </ol>
           <div class="ruler" aria-hidden="true"><i></i><span>8:00 AM</span><span>6:00 PM</span></div>
         </article>
-        <article class="card rv" style="--c:var(--g-green);--a:90.00;--b:100.00">
+        <article class="card" style="--c:var(--g-green);--a:90.00;--b:100.00">
           <div class="lead"><p class="when"><time>5:00 PM</time> to <time>6:00 PM</time></p><h3>Share what you made</h3><p class="desc">Teams pair up to show their prototype as a demo, photos, a video or a link, and every team submits its project. With your OK, it joins our online showcase wall.</p></div>
           <ol class="slots">
             <li><time>5:00 PM</time><div><b>Project sharing and submission</b><span>Team A shows Team B, and the other way round.</span></div></li>
@@ -742,22 +628,22 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
     </div>
   </section>
 
-  <section class="speakers" id="speakers" aria-labelledby="speakers-title" data-bg="#170838,#3b0f5c,#dd00ff">
+  <section class="speakers" id="speakers" aria-labelledby="speakers-title">
     <div class="spk-head wrap">
       <h2 id="speakers-title"><span class="outline js-outline">Speakers<span class="fill" aria-hidden="true">Speakers</span></span></h2>
     </div>
     <div class="reel">
       <div class="reel-in">
-        <article class="spk rv" style="--c:var(--g-red)">
+        <article class="spk" style="--c:var(--g-red)">
           <svg class="mark4" viewBox="0 0 200 100" aria-hidden="true"><path d="M66 14 22 50l44 36M134 14l44 36-44 36"/></svg><h3 class="name"><span>Speaker</span> <span>One</span></h3><div class="pic"><svg class="ph" aria-hidden="true"><use href="#bust"/></svg></div><div class="info"><p class="role"><b>Panellist</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Panel session, 8:45 AM</a></p></div>
         </article>
-        <article class="spk rv" style="--c:var(--g-blue)">
+        <article class="spk" style="--c:var(--g-blue)">
           <svg class="mark4" viewBox="0 0 200 100" aria-hidden="true"><path d="M66 14 22 50l44 36M134 14l44 36-44 36"/></svg><h3 class="name"><span>Speaker</span> <span>Two</span></h3><div class="pic"><svg class="ph" aria-hidden="true"><use href="#bust"/></svg></div><div class="info"><p class="role"><b>Panellist</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Panel session, 8:45 AM</a></p></div>
         </article>
-        <article class="spk rv" style="--c:#e57200">
+        <article class="spk" style="--c:#e57200">
           <svg class="mark4" viewBox="0 0 200 100" aria-hidden="true"><path d="M66 14 22 50l44 36M134 14l44 36-44 36"/></svg><h3 class="name"><span>Speaker</span> <span>Three</span></h3><div class="pic"><svg class="ph" aria-hidden="true"><use href="#bust"/></svg></div><div class="info"><p class="role"><b>Workshop lead</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Prototype workshop, 9:55 AM</a></p></div>
         </article>
-        <article class="spk rv" style="--c:var(--g-green)">
+        <article class="spk" style="--c:var(--g-green)">
           <svg class="mark4" viewBox="0 0 200 100" aria-hidden="true"><path d="M66 14 22 50l44 36M134 14l44 36-44 36"/></svg><h3 class="name"><span>Speaker</span> <span>Four</span></h3><div class="pic"><svg class="ph" aria-hidden="true"><use href="#bust"/></svg></div><div class="info"><p class="role"><b>Workshop lead</b>, Company name</p><p class="bio">One line about who they are and what they build.</p><p class="session"><a href="#agenda">Firebase workshop, 1:15 PM</a></p></div>
         </article>
       </div>
@@ -765,15 +651,15 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
     </div>
   </section>
 
-  <section class="know" id="faq" aria-labelledby="know-title" data-bg="#0c0a3a,#17257e,#3f8dff">
+  <section class="know" id="faq" aria-labelledby="know-title">
     <div class="wrap">
       <div>
-        <h2 class="big rv" id="know-title">See you at <span class="hl">UPM.</span></h2>
-        <p class="where rv"><b>Sunday, 10 January 2027</b><b>8:00 AM to 6:00 PM</b><span>Faculty of Computer Science and Information Technology (FSKTM), UPM</span></p>
-        <div class="cta rv"><a class="btn mag" href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">Get directions <svg aria-hidden="true"><use href="#arr"/></svg></a><a href="../assets/wit2027.ics">Add to calendar</a></div>
+        <h2 class="big js-fill" id="know-title">See you at <span class="hl">UPM.</span></h2>
+        <p class="where js-wipe"><b>Sunday, 10 January 2027</b><b>8:00 AM to 6:00 PM</b><span>Faculty of Computer Science and Information Technology (FSKTM), UPM</span></p>
+        <div class="cta js-rise"><a class="btn mag" href="https://showtheway.io/to/2.99977,101.710446?name=Faculty%20of%20Computer%20Science%20and%20Information%20Technology%2C%20UPM">Get directions <svg aria-hidden="true"><use href="#arr"/></svg></a><a href="../assets/wit2027.ics">Add to calendar</a></div>
       </div>
       <div class="map"><canvas aria-hidden="true"></canvas><div class="spot" aria-hidden="true"><i></i><i></i><i></i><i></i><b>FSKTM</b></div><a class="osm" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
-      <div class="faq rv">
+      <div class="faq js-rise">
         <details name="faq" open><summary><span>How much is it?</span></summary><p>RM15. You get lunch, a tote bag, a sticker pack and an e-certificate.</p></details>
         <details name="faq"><summary><span>Who can join?</span></summary><p>Women of any age or field of study. You don't need to know how to code, and if you do, you can take your prototype further.</p></details>
         <details name="faq"><summary><span>Do I need a team or an idea?</span></summary><p>Neither. We form teams of 5 in the morning, and you can pick a problem from our list or bring your own.</p></details>
@@ -784,8 +670,7 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
     </div>
   </section>
 
-  <section class="close wrap rv" id="register" aria-labelledby="reg-title" data-bg="#1a0a3c,#4a1460,#ff4fae">
-    <div class="deco-pills close-pills" aria-hidden="true"><i class="r"></i><i class="b"></i><i class="y"></i><i class="g"></i></div>
+  <section class="close wrap" id="register" aria-labelledby="reg-title">
     <h2 class="regtitle" id="reg-title">Come <span class="hl">build</span><br>with us.</h2>
     <p>80 places. Registration closes when they fill. <span class="js-starts">It starts <b class="js-countdown" style="color:var(--cy);font-weight:600">10 Jan 2027</b>.</span></p>
     <div class="cta">
@@ -794,9 +679,9 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
     <p class="soon js-soon" role="status" hidden>The registration link opens soon. Follow @gdg.upm for the announcement.</p>
   </section>
 
-  <section class="crew" id="team" aria-labelledby="crew-title" data-bg="#120842,#22106c,#3f8dff">
+  <section class="crew" id="team" aria-labelledby="crew-title">
     <div class="wrap">
-      <h2 class="big rv" id="crew-title">Organising <span class="hl">committee</span></h2>
+      <h2 class="big js-fill" id="crew-title">Organising <span class="hl">committee</span></h2>
         <div class="board"><h3 class="uname">Top Board<span class="fill" aria-hidden="true">Top Board</span></h3><ul>
           <li class="face"><img src="../assets/committee/mah-cai-ying.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><div><b>Mah Cai Ying</b><span>Director</span></div></li>
           <li class="face"><img src="../assets/committee/phang-xin-hui.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><div><b>Phang Xin Hui</b><span>Co-Director</span></div></li>
@@ -863,13 +748,13 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
   </section>
 </main>
 
-<footer class="foot" data-bg="#120842,#2a1280,#8f2be0">
-  <div class="wrap foot-top rv">
+<footer class="foot">
+  <div class="wrap foot-top">
     <div class="foot-brand">
       <a class="brand" href="#top" aria-label="Women in Tech 2027 by GDGoC UPM, back to top">
-        <span class="wit" aria-hidden="true"><b>WOMEN</b><span>in <span class="px">Tech</span></span></span>
-        <span class="gdg"><img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390"></span>
-      </a>
+    <span class="wit" aria-hidden="true"><b>WOMEN</b><span>in <span class="px">Tech</span></span></span>
+    <span class="gdg"><img class="logo" src="../assets/brand/gdgoc-upm-horizontal-dark.svg" alt="" width="1920" height="390"></span>
+  </a>
       <p class="foot-event"><span>Beyond Boundaries:</span><span>Women Who Build</span></p>
       <div class="social">
         <a href="https://www.instagram.com/gdg.upm/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
@@ -884,71 +769,213 @@ html.fx .uname:not(.is-in) .fill{clip-path:inset(-30% 100% -30% 0%)}
     <nav aria-label="Footer"><ul><li><a href="#build">Build</a></li><li><a href="#agenda">Schedule</a></li><li><a href="#speakers">Speakers</a></li><li><a href="#faq">Info</a></li><li><a href="#register">Register</a></li><li><a href="#team">Committee</a></li></ul></nav>
     <a class="totop mag" href="#top"><span class="ship"><svg class="rocket" viewBox="0 0 64 104" aria-hidden="true">
       <defs><linearGradient id="rk" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d612f0"/><stop offset=".55" stop-color="#ff4fae"/><stop offset="1" stop-color="#ffb02e"/></linearGradient></defs>
-      <g class="flame"><path d="M25 77q7 22 7 25 0-3 7-25z" fill="#ff7a2b"/><path d="M28 77q4 14 4 16 0-2 4-16z" fill="#fff1b8"/></g>
       <path d="M16 45 3 61v19l15-9zM48 45l13 16v19l-15-9z" fill="url(#rk)"/><path d="M23 69h18l-2 8H25z" fill="#4a3cc4"/>
       <path d="M32 2C46 14 51 34 47 71H17C13 34 18 14 32 2z" fill="#f3efff"/><path d="M32 2c7 6 12 14 14.4 22H17.6C20 16 25 8 32 2z" fill="url(#rk)"/>
-      <rect x="17" y="61" width="7.5" height="3.2" fill="#ea4335"/><rect x="24.5" y="61" width="7.5" height="3.2" fill="#4285f4"/><rect x="32" y="61" width="7.5" height="3.2" fill="#fbbc04"/><rect x="39.5" y="61" width="7.5" height="3.2" fill="#34a853"/>
       <circle cx="32" cy="40" r="8" fill="#17257e"/><circle cx="32" cy="40" r="8" fill="none" stroke="#8b7cf5" stroke-width="3"/>
-    </svg><span class="lbl">Back to top ↑</span></span></a>
+    </svg><span class="lbl">Back to top</span></span></a>
   </div>
-  <p class="foot-word rv" aria-hidden="true">WOMEN WHO BUILD</p>
+  <p class="foot-word" aria-hidden="true">WOMEN WHO BUILD</p>
 </footer>
 
+<script src="../assets/vendor/gsap-3.13.0.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger-3.13.0.min.js" defer></script>
+<script src="../assets/vendor/SplitText-3.13.0.min.js" defer></script>
+<script src="../assets/vendor/lenis-1.3.4.min.js" defer></script>
+<script type="importmap">{"imports":{"three":"../assets/vendor/three-0.170.0.module.min.js","three/addons/environments/RoomEnvironment.js":"../assets/vendor/RoomEnvironment-0.170.0.js"}}</script>
 <script type="module">
 // Put the form's address here when registration opens, and "closed" once the places fill. It also closes by itself when the event ends.
 const REGISTER_URL = "";
-const root = document.documentElement;
-const fx = root.classList.contains("fx");
 
 // Countdown in Malaysian calendar days, so it says "tomorrow" all day on the 9th and "today" from midnight until the event ends.
-const startsIn = now => {
-  const left = Date.UTC(2027, 0, 10) / 864e5 - Math.floor((now + 8 * 36e5) / 864e5);
-  return left > 1 ? `in ${left} days` : left === 1 ? "tomorrow" : now < Date.parse("2027-01-10T18:00+08:00") ? "today" : "";
-};
+const startsIn = now => { const left = Date.UTC(2027, 0, 10) / 864e5 - Math.floor((now + 8 * 36e5) / 864e5);
+  return left > 1 ? `in ${left} days` : left === 1 ? "tomorrow" : now < Date.parse("2027-01-10T18:00+08:00") ? "today" : ""; };
 if (REGISTER_URL && REGISTER_URL !== "closed") {
   document.querySelectorAll(".js-register").forEach(a => { a.href = REGISTER_URL; a.target = "_blank"; a.rel = "noopener"; });
 } else {
-  const finalReg = document.querySelector(".js-register-final");
-  if (finalReg) finalReg.addEventListener("click", e => { e.preventDefault(); document.querySelector(".js-soon").hidden = false; });
+  document.querySelector(".js-register-final").addEventListener("click", e => { e.preventDefault(); document.querySelector(".js-soon").hidden = false; });
 }
 
 // Checked every minute, so a tab left open overnight stays right.
-const updateCountdown = () => {
+const update = () => {
   const starts = startsIn(Date.now());
   if (REGISTER_URL === "closed" || !starts) {
-    const closeP = document.querySelector(".close > p");
-    if (closeP) closeP.textContent = "Registration has closed. Follow @gdg.upm for our next event.";
+    document.querySelector(".close > p").textContent = "Registration has closed. Follow @gdg.upm for our next event.";
     document.querySelectorAll(".intro .cta, .close .cta, .js-register, .js-soon").forEach(el => el.remove());
   }
-  document.querySelectorAll(".js-countdown").forEach(el => {
-    if (starts) el.textContent = starts;
-    else el.closest(".js-starts")?.remove();
-  });
+  document.querySelectorAll(".js-countdown").forEach(el => { if (starts) el.textContent = starts; else el.closest(".js-starts").remove(); });
 };
-updateCountdown(); setInterval(updateCountdown, 60000);
+update(); setInterval(update, 60000);
 
-// Single lightweight passive scroll handler: progress bar + header state only.
-const bar = document.querySelector(".bar"), prog = document.querySelector(".progress");
-let lastY = scrollY, scrollTick = false;
-const onScroll = () => {
-  scrollTick = false;
-  const y = scrollY, max = Math.max(1, root.scrollHeight - innerHeight);
-  prog.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
-  bar.classList.toggle("is-solid", y > innerHeight * 0.6);
-  if (y > innerHeight && y > lastY + 4) bar.classList.add("is-hidden");
-  else if (y < lastY - 4 || y <= innerHeight) bar.classList.remove("is-hidden");
-  lastY = y;
-};
-addEventListener("scroll", () => { if (!scrollTick) { scrollTick = true; requestAnimationFrame(onScroll); } }, { passive: true });
-onScroll();
+const bar = document.querySelector(".bar");
+const solid = () => bar.classList.toggle("is-solid", scrollY > innerHeight * 0.6);
+addEventListener("scroll", solid, { passive: true }); solid();
 
-// Section spy for header + phone menu links.
+// Section links: the one on screen is marked, in the bar and in the phone menu.
 const spies = [...document.querySelectorAll(".js-spy")];
-const spy = new IntersectionObserver(es => es.forEach(e => {
-  const hash = "#" + e.target.id;
-  spies.forEach(a => { if (a.hash === hash) e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
-}), { rootMargin: "-45% 0px -54%" });
-new Set(spies.map(a => a.hash)).forEach(h => { const el = document.querySelector(h); if (el) spy.observe(el); });
+// The campus map: real streets and buildings (OpenStreetMap, metres from the faculty), drawn in 3D and turned by the scroll.
+{
+  const map = document.querySelector(".map"), cv = map.querySelector("canvas"), g = cv.getContext("2d"), spot = map.querySelector(".spot");
+  const still = !document.documentElement.classList.contains("fx"), clamp = x => Math.min(1, Math.max(0, x));
+  const crestPath = new Path2D("M-16 -9.6h7v4.2c0 2.4-1.6 4-3.5 4.8c-1.9-.8-3.5-2.4-3.5-4.8z");
+  let data, live = false, rise = still ? 1 : 0, last = 0, rafId = 0, weLoveW = 0;
+  // Traffic: the bigger roads joined into one network. Cars keep left, turn at junctions, and come back in at the map's faded edge.
+  let cars, net;
+  const paints = [["#b5a9ea", "#8d80cf", "#f3efff"], ["#c4166a", "#8e1152", "#ff5fb0"], ["#b5a9ea", "#8d80cf", "#f3efff"], ["#d98400", "#a36000", "#ffbe4a"]]; // side, shaded side, top
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const far = (n, at) => at.every(([x2, y2]) => Math.hypot(x2 - n.x, y2 - n.y) > 45);
+  const enter = car => { const at = cars.filter(o => o.x !== null).map(o => [o.x, o.y]), free = net.gates.filter(n => far(n, at)); Object.assign(car, { b: pick(free.length ? free : net.gates), x: null }); };
+  // How fast a car may go: it keeps its distance from the one ahead, and slows for one crossing.
+  const flow = car => {
+    let f = 1; if (car.x === null) return f;
+    for (const o of cars) if (o !== car && o.x !== null) {
+      const dx = o.x - car.x, dy = o.y - car.y, ahead = dx * car.hx + dy * car.hy, aside = Math.abs(dx * car.hy - dy * car.hx), same = car.hx * o.hx + car.hy * o.hy;
+      if (aside > 8 || ahead < (car.i > o.i ? -2 : 2)) continue;
+      if (same > 0.4) f = Math.min(f, clamp((ahead - 20) / 14)); else if (same > -0.4 && ahead < 24 && car.i > o.i) f = Math.min(f, 0.25);
+    }
+    return f;
+  };
+  const traffic = () => {
+    const nodes = new Map();
+    const nodeOf = (x, y) => { const key = x + "," + y; let n = nodes.get(key); if (!n) { n = { x, y, edges: [] }; nodes.set(key, n); } return n; };
+    for (const p of data.r) if (p[0] % 10 > 1) for (let i = 3; i < p.length; i += 2) {
+      const a = nodeOf(p[i - 2], p[i - 1]), b = nodeOf(p[i], p[i + 1]), one = p[0] > 10;
+      const len = Math.hypot(b.x - a.x, b.y - a.y) || 1, ux = (b.x - a.x) / len, uy = (b.y - a.y) / len;
+      a.edges.push({ to: b, ux, uy, len, lane: one ? 0 : 2 }); if (!one) b.edges.push({ to: a, ux: -ux, uy: -uy, len, lane: 2 });
+    }
+    net = { gates: [...nodes.values()].filter(n => n.edges.length && Math.hypot(n.x, n.y) > 330) };
+    // start them apart, along the main roads
+    const main = [];
+    for (const p of data.r) if (p[0] % 10 === 3) for (let i = 1; i < p.length; i += 2) { const n = nodes.get(p[i] + "," + p[i + 1]); if (n && n.edges.length) main.push(n); }
+    main.sort(() => Math.random() - 0.5);
+    const starts = [];
+    for (const n of main) if (starts.length < 16 && far(n, starts.map(s => [s.x, s.y]))) starts.push(n);
+    return starts.map((b, i) => ({ i, b, x: null, v: 15, paint: paints[i % paints.length] }));
+  };
+  const drive = (car, step, block, k) => {
+    let go = car.v * step * flow(car);
+    for (let n = 0; n < 8; n++) {
+      if (!car.leg || car.d + go > car.leg.len) { // the next stretch of road: never straight back, and back to the edge at a dead end
+        if (car.leg) go -= car.leg.len - car.d;
+        const from = car.leg, ways = car.b.edges.filter(e => !from || (e.ux * from.ux + e.uy * from.uy) > -0.3), e = pick(ways);
+        if (!e) { car.leg = null; enter(car); return; }
+        car.leg = { x: car.b.x, y: car.b.y, ux: e.ux, uy: e.uy, len: e.len, lane: e.lane }; car.b = e.to; car.d = 0;
+      } else break;
+    }
+    const l = car.leg; car.d = Math.min(car.d + Math.max(go, 0), l.len);
+    const x = l.x + l.ux * car.d - l.uy * l.lane, y = l.y + l.uy * car.d + l.ux * l.lane;
+    if (car.x === null) Object.assign(car, { x, y, hx: l.ux, hy: l.uy });
+    const ease = 1 - Math.exp(-step * 9); car.x += (x - car.x) * ease; car.y += (y - car.y) * ease; car.hx += (l.ux - car.hx) * ease; car.hy += (l.uy - car.hy) * ease;
+    // a body and a cabin, pointing along the road; a little oversized where the map is small
+    const n = Math.hypot(car.hx, car.hy) || 1, q = Math.max(1, 1.15 / k), hx = car.hx / n * q, hy = car.hy / n * q, z = k * q;
+    const slab = (from, to, w) => [[from, -w], [to, -w], [to, w], [from, w]].flatMap(([a, b]) => [car.x + hx * a - hy * b, car.y + hy * a + hx * b]);
+    const [side, dark, top] = car.paint;
+    block(slab(-3.8, 3.8, 1.75), 0, 1.7 * z, [side, dark, top, top]);
+    block(slab(-2.9, 1.3, 1.45), 1.7 * z, 3 * z, ["#2b2093", "#1b1470", top, top]);
+  };
+  const draw = now => {
+    const W = map.clientWidth, dpr = Math.min(devicePixelRatio, 1.5), r = map.getBoundingClientRect();
+    if (!W) return;
+    if (cv.width !== Math.round(W * dpr)) cv.width = cv.height = Math.round(W * dpr);
+    if (!rise && r.top > innerHeight * 0.7) { last = now; return; }
+    const step = Math.min(now - last, 60) / 1000;
+    rise = clamp(rise + (now - last) / 2400 || rise); last = now;
+    const k = W / 500, ang = still ? -0.35 : -0.75 + 0.8 * clamp((innerHeight - r.top) / (innerHeight + r.height)), c = Math.cos(ang), s = Math.sin(ang);
+    const X = (x, y) => W / 2 + k * (x * c - y * s), Y = (x, y) => W * 0.52 - k * 0.6 * (x * s + y * c);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, W); g.lineCap = g.lineJoin = "round";
+    const road = p => { g.beginPath(); for (let i = 1; i < p.length; i += 2) g.lineTo(X(p[i], p[i + 1]), Y(p[i], p[i + 1])); g.stroke(); };
+    g.globalAlpha = clamp(rise * 3);
+    for (const p of data.r) { const w = p[0] % 10; g.strokeStyle = w > 1 ? "#5b49e0" : "#3a2da6"; g.lineWidth = k * w * 2.6; road(p); }
+    const fsktm = data.b.slice(0, 3), box = [W, W, 0, 0]; // the file lists the faculty's three blocks first
+    const depth = b => { let t = 0; for (let i = 1; i < b.length; i += 2) t += b[i] * s + b[i + 1] * c; return t / (b.length - 1); };
+    const rising = (x, y, wait) => 1 - (1 - clamp(rise * 2.2 - Math.hypot(x, y) / 430 - wait)) ** 4;
+    // A block with a flat top, from height z to z2 in pixels; returns its ground corners on screen.
+    const block = (p, z, z2, [side, dark, top, edge]) => {
+      const xs = [], ys = []; for (let i = 0; i < p.length; i += 2) { xs.push(X(p[i], p[i + 1])); ys.push(Y(p[i], p[i + 1])); }
+      g.lineWidth = 1;
+      xs.map((x, i) => [x, ys[i], xs[(i + 1) % xs.length], ys[(i + 1) % xs.length]]).filter(q => q[2] > q[0]).sort((a, z) => a[1] + a[3] - z[1] - z[3]).forEach(([x, y, x2, y2]) => {
+        g.fillStyle = y2 < y ? side : dark;
+        g.beginPath(); g.moveTo(x, y - z); g.lineTo(x2, y2 - z); g.lineTo(x2, y2 - z2); g.lineTo(x, y - z2); g.closePath(); g.fill();
+      });
+      g.beginPath(); xs.forEach((x, i) => g.lineTo(x, ys[i] - z2)); g.closePath();
+      if (top === "wit") { top = g.createLinearGradient(Math.min(...xs), 0, Math.max(...xs), 0); top.addColorStop(0, "#DD00FF"); top.addColorStop(0.55, "#ff4fae"); top.addColorStop(1, "#FFBE19"); }
+      g.fillStyle = top;
+      g.strokeStyle = edge; g.fill(); g.stroke();
+      return [xs, ys];
+    };
+    g.globalAlpha = clamp(rise * 3 - 1);
+    if (!still) for (const car of cars = cars || traffic()) drive(car, step, block, k);
+    g.globalAlpha = 1;
+    // Menara Putra, the clock tower across the road: a canopy, the tower and its wings, in the same blocks as the rest.
+    const [mx, my] = [-131, -13], menara = () => {
+      const u = k * rising(mx, my, 0.1), sq = r => [mx - r, my - r, mx + r, my - r, mx + r, my + r, mx - r, my + r], skin = ["#1f1780", "#150f5a", "#2b2093", "#6a58f0"];
+      if (u < 0.05) return;
+      // the stepped viewing deck behind it, highest at the back
+      for (let n = 3; n >= 0; n--) { const d = 18 + n * 4.5, w = 4 + n * 2.2, w2 = w + 2.2; block([mx - w, my + d, mx + w, my + d, mx + w2, my + d + 4.5, mx - w2, my + d + 4.5], 0, (n + 1) * 1.6 * u, skin); }
+      block(sq(10), 0, 4 * u, skin);
+      block(sq(4.4), 4 * u, 23 * u, skin);
+      // the clock, on the faces turned this way
+      for (const [nx, ny] of [[0, -1], [1, 0], [-1, 0]]) {
+        if (nx * s + ny * c > -0.2) continue;
+        g.save(); g.transform(-k * (ny * c + nx * s), -k * 0.6 * (nx * c - ny * s), 0, -u, X(mx + nx * 4.4, my + ny * 4.4), Y(mx + nx * 4.4, my + ny * 4.4) - 18.6 * u);
+        g.beginPath(); g.arc(0, 0, 2.4, 0, 7); g.restore(); g.fillStyle = "#8b7cf5"; g.fill();
+      }
+      // The crown, after the tree on the UPM crest: three slanted leaves a side, the east side taller. Real slabs, so they turn with the tower.
+      const leaves = []; for (const way of [-1, 1]) for (let n = 0; n < 3; n++) leaves.push([way, n]);
+      leaves.sort((a, z) => (z[0] * (z[1] + 1) - a[0] * (a[1] + 1)) * s).reverse(); // far ones first
+      for (const [way, n] of leaves) {
+        const top = way > 0 ? 36 : 33, low = 23 + (2 - n) * 2.8, out = 3.4 + n * 3.6;
+        const side = [[0, low], [out + 2.4, top - 1.8], [out, top], [0, low + 2]], at = ([x, z], y) => [X(mx + way * x, my + y), Y(mx + way * x, my + y) - z * u];
+        const faces = [[side.map(q => at(q, -1)), "#7f6ff5"], [side.map(q => at(q, 1)).reverse(), "#7f6ff5"], ...side.map((q, m) => { const r = side[(m + 1) % 4]; return [[at(r, -1), at(q, -1), at(q, 1), at(r, 1)], m === 2 ? "#4a3cc4" : skin[1]]; })];
+        for (const [face, tone] of faces) {
+          if (way * face.reduce((t, [x, y], m) => { const [x2, y2] = face[(m + 1) % 4]; return t + x * y2 - x2 * y; }, 0) >= 0) continue; // turned away
+          g.beginPath(); face.forEach(q => g.lineTo(...q)); g.closePath(); g.fillStyle = tone; g.fill();
+        }
+      }
+    };
+    // The two UPM signs. Letters stand upright along a direction (dx, dy), drawn a few times front to back so they look solid.
+    const sign = (x, y, dx, dy, face) => {
+      const up = k * rising(x, y, 0.1);
+      if (up > 0.05) for (let n = 5; n >= 0; n--) {
+        const px = x - dy * n * 0.22, py = y + dx * n * 0.22;
+        g.save(); g.transform(k * (dx * c - dy * s), -k * 0.6 * (dx * s + dy * c), 0, up, X(px, py), Y(px, py)); face(n); g.restore();
+      }
+    };
+    const welove = () => sign(-129, 205, 1, 0, n => {
+      g.font = '850 7px "Google Sans Flex",sans-serif'; g.textAlign = "left";
+      g.fillStyle = n ? "#2b2093" : "#b4a7ea"; g.fillText("#WeLove", -20, 0);
+      if (!weLoveW) weLoveW = g.measureText("#WeLove").width;
+      g.fillStyle = n ? "#6b1148" : "#e8408f"; g.fillText("UPM", -20 + weLoveW + 0.3, 0);
+    });
+    const crest = () => sign(-119, 80, Math.SQRT1_2, Math.SQRT1_2, n => {
+      g.scale(0.65, 0.65);
+      g.fillStyle = n ? "#2b2093" : "#b4a7ea"; g.fillRect(-17, -10.5, 9, 10.5);
+      g.font = '850 13px "Google Sans Flex",sans-serif'; g.textAlign = "left"; g.fillText("UPM", -6.5, 0);
+      if (n) return;
+      g.fillStyle = "#1b1470"; g.fill(crestPath);
+      g.fillStyle = "#e8408f"; g.beginPath(); g.arc(-12.5, -5, 2.5, 0, 7); g.fill();
+    });
+    for (const [, b] of [...data.b.map(b => [depth(b), b]), ...[[mx, my, menara], [-129, 205, welove], [-119, 80, crest]].map(([x, y, f]) => [x * s + y * c, f])].sort((a, z) => z[0] - a[0])) {
+      if (b.call) { b(); continue; }
+      const ours = fsktm.includes(b), e = rising(b[1], b[2], ours ? 0 : 0.15), h = b[0] * e * k;
+      if (e <= 0) continue;
+      const [xs, ys] = block(b.slice(1), 0, h, ours ? ["#b3007f", "#8a00a6", "wit", "#ffd9f3"] : ["#1b1470", "#130d52", "#2b2093", "#6a58f0"]);
+      if (ours) { box[0] = Math.min(box[0], ...xs); box[1] = Math.min(box[1], Math.min(...ys) - h); box[2] = Math.max(box[2], ...xs); box[3] = Math.max(box[3], ...ys); }
+    }
+    if (box[2]) Object.assign(spot.style, { left: box[0] - 8 + "px", top: box[1] - 8 + "px", width: box[2] - box[0] + 16 + "px", height: box[3] - box[1] + 16 + "px" });
+    if (rise > 0.45) map.classList.add("up");
+  };
+  const loop = now => { rafId = 0; if (!live || document.hidden) return; draw(now); if (!still) rafId = requestAnimationFrame(loop); };
+  const start = () => { if (data?.b && live && !rafId) { last = performance.now(); rafId = requestAnimationFrame(loop); } };
+  new IntersectionObserver(async ([e]) => {
+    live = e.isIntersecting;
+    if (live && !data) { data = {}; try { data = await (await fetch("../assets/campus.json")).json(); } catch { data = null; return; } } // tried again the next time the map comes near
+    if (live) start(); else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  }, { rootMargin: "300px" }).observe(map);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && live) start(); });
+  if (still) addEventListener("resize", start);
+}
+const spy = new IntersectionObserver(es => es.forEach(e => spies.forEach(a => { if (a.hash === "#" + e.target.id) e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); })), { rootMargin: "-45% 0px -54%" });
+new Set(spies.map(a => a.hash)).forEach(h => spy.observe(document.querySelector(h)));
 
 // Phone menu: a dialog, so Esc, focus and screen readers behave. It closes once the curtains are back up.
 const menu = document.querySelector(".menu");
@@ -957,31 +984,374 @@ let wiping;
 const closeMenu = target => {
   if (wiping) return;
   menu.classList.remove("on");
-  wiping = setTimeout(() => { wiping = 0; menu.close(); if (target) { target.tabIndex = -1; target.focus({ preventScroll: true }); } }, fx ? 850 : 0);
+  wiping = setTimeout(() => { wiping = 0; menu.close(); if (target) { target.tabIndex = -1; target.focus({ preventScroll: true }); } }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850);
 };
 menu.querySelector(".js-menu-close").addEventListener("click", () => closeMenu());
 menu.addEventListener("cancel", e => { e.preventDefault(); closeMenu(); });
-menu.addEventListener("close", () => menu.classList.remove("on"));
+menu.addEventListener("close", () => menu.classList.remove("on")); // a second Esc closes it without asking
 menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => closeMenu(a.hash && document.querySelector(a.hash))));
-matchMedia("(min-width: 960px)").addEventListener("change", e => e.matches && menu.open && closeMenu());
+matchMedia("(min-width: 960px)").addEventListener("change", e => e.matches && menu.open && closeMenu()); // a turned tablet has the links in its bar
 
-// Anchor focus management for smooth native anchor links.
-document.querySelectorAll('a[href^="#"]:not([data-m],.skip,.js-register-final)').forEach(a => a.addEventListener("click", () => {
-  const id = a.getAttribute("href");
-  if (id.length < 2) return;
-  const to = document.querySelector(id);
-  if (to) { to.tabIndex = -1; to.focus({ preventScroll: true }); }
-}));
+const root = document.documentElement;
+const motion = root.classList.contains("fx") && window.gsap && window.ScrollTrigger && window.SplitText && window.Lenis;
+if (!motion) root.classList.remove("fx"); // without the libraries, the layouts that wait for motion would stay stacked
+else boot();
 
-// ---------- Native sticky deck height fit (runs on load + debounced resize only, zero scroll JS) ----------
-{
-  const cards = [...document.querySelectorAll(".card")];
+async function boot() {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  const loader = document.querySelector(".loader"), count = loader.querySelector(".count");
+  const shown = { p: 0 };
+  const tick = gsap.to(shown, { p: 90, duration: 0.22, ease: "power2.out", onUpdate: paint });
+  function paint() { count.textContent = String(Math.round(shown.p)).padStart(2, "0"); loader.style.setProperty("--p", shown.p / 100); }
+
+  const touch = matchMedia("(pointer: coarse)").matches;
+  if (!touch) import("three").catch(() => {}); // download it while the counter runs; initScene reports a failure
+  await document.fonts.ready;
+  // Timers, not tween completion, gate the reveal: a backgrounded tab throttles animation frames and must not stall the page.
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  await Promise.race([tick, sleep(250)]);
+  gsap.to(shown, { p: 100, duration: 0.08, ease: "power1.in", onUpdate: paint });
+  await sleep(90);
+  root.classList.add("loaded");
+  await initMotion();
+  // The 3D scene starts only once the hero is on its way, so building it never holds up the first screen; the pills fly in when it is ready.
+  // On touch screens it waits for the first touch or scroll, so a phone spends nothing on WebGL until the visitor moves.
+  const startScene = () => initScene().then(sc => { root.classList.add("gl-on"); choreograph3D(sc); gsap.ticker.add(sc.draw); /* last in the frame, so it draws where this frame scrolled to */ initRocket(sc).catch(err => console.warn("Rocket off:", err)); }).catch(err => console.warn("3D scene off:", err));
+  if (touch) {
+    const go = () => { ["touchstart", "scroll", "pointerdown", "keydown"].forEach(e => removeEventListener(e, go)); startScene(); };
+    ["touchstart", "scroll", "pointerdown", "keydown"].forEach(e => addEventListener(e, go, { passive: true }));
+  } else startScene();
+}
+
+// ---------- WebGL: a live poster-glow background plus the four GDG pills in 3D ----------
+async function initScene() {
+  // Built in small steps with a pause between each, so a phone never stalls on one long task.
+  const slice = () => new Promise(r => setTimeout(r, 0));
+  const THREE = await import("three");
+  await slice();
+  const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+  const canvas = document.getElementById("gl");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+  canvas.addEventListener("webglcontextlost", () => root.classList.remove("gl-on")); // the graphics chip gave up: show the plain background and the pictures of the pills
+  // No GPU (software WebGL such as SwiftShader or llvmpipe): every frame would be drawn on the main thread, so keep the CSS background instead.
+  const gl = renderer.getContext(), dbg = gl.getExtension("WEBGL_debug_renderer_info");
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "")) { renderer.dispose(); renderer.forceContextLoss(); throw new Error("software WebGL"); }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 768 ? 1.25 : 1.5));
+  renderer.autoClear = false;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  // Background: a slow liquid gradient with the poster's under-glow, a cursor light and fine grain.
+  const bgScene = new THREE.Scene(), bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const U = {
+    uTime: { value: 0 }, uRes: { value: new THREE.Vector2() }, uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+    uA: { value: new THREE.Color("#120842") }, uB: { value: new THREE.Color("#2a1280") }, uC: { value: new THREE.Color("#8f2be0") }
+  };
+  bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: U, depthWrite: false, depthTest: false,
+    vertexShader: "void main(){gl_Position=vec4(position.xy,0.,1.);}",
+    fragmentShader: `
+      precision highp float;
+      uniform float uTime; uniform vec2 uRes,uMouse; uniform vec3 uA,uB,uC;
+      vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;} vec2 mod289(vec2 x){return x-floor(x*(1./289.))*289.;}
+      vec3 permute(vec3 x){return mod289(((x*34.)+1.)*x);}
+      float snoise(vec2 v){const vec4 C=vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);
+        vec2 i=floor(v+dot(v,C.yy)); vec2 x0=v-i+dot(i,C.xx); vec2 i1=(x0.x>x0.y)?vec2(1.,0.):vec2(0.,1.);
+        vec4 x12=x0.xyxy+C.xxzz; x12.xy-=i1; i=mod289(i);
+        vec3 p=permute(permute(i.y+vec3(0.,i1.y,1.))+i.x+vec3(0.,i1.x,1.));
+        vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.); m=m*m; m=m*m;
+        vec3 x=2.*fract(p*C.www)-1.; vec3 h=abs(x)-.5; vec3 ox=floor(x+.5); vec3 a0=x-ox;
+        m*=1.79284291400159-.85373472095314*(a0*a0+h*h);
+        vec3 g; g.x=a0.x*x0.x+h.x*x0.y; g.yz=a0.yz*x12.xz+h.yz*x12.yw; return 130.*dot(m,g);}
+      float fbm(vec2 p){float f=0.,a=.5; for(int i=0;i<3;i++){f+=a*snoise(p); p*=2.02; a*=.5;} return f;}
+      void main(){
+        vec2 uv=gl_FragCoord.xy/uRes; float asp=uRes.x/uRes.y; vec2 p=vec2(uv.x*asp,uv.y);
+        float t=uTime*.04;
+        vec2 q=vec2(fbm(p*1.2+t),fbm(p*1.2-t+3.1));
+        float n=fbm(p*1.5+q*1.6+vec2(t*.6,-t));
+        vec3 col=mix(uA,uB,smoothstep(-.35,.65,n));
+        float g=smoothstep(1.05,0.,length((uv-vec2(.56,-.12))*vec2(1.1,1.7)));
+        col=mix(col,uC,g*.85);
+        col+=uC*smoothstep(.55,0.,distance(p,vec2(uMouse.x*asp,uMouse.y)))*.22;
+        gl_FragColor=vec4(col,1.);
+      }`
+  })));
+
+  // The glow is soft, so it renders at quarter size and is stretched up with fine grain added at full size.
+  const bgTarget = new THREE.WebGLRenderTarget(1, 1);
+  const blitScene = new THREE.Scene();
+  blitScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: { tMap: { value: bgTarget.texture }, uTime: U.uTime }, depthWrite: false, depthTest: false,
+    vertexShader: "varying vec2 vUv; void main(){vUv=uv; gl_Position=vec4(position.xy,0.,1.);}",
+    fragmentShader: "uniform sampler2D tMap; uniform float uTime; varying vec2 vUv; void main(){vec3 c=texture2D(tMap,vUv).rgb; c+=(fract(sin(dot(gl_FragCoord.xy+uTime,vec2(12.9898,78.233)))*43758.5453)-.5)*.035; gl_FragColor=vec4(c,1.);}"
+  })));
+
+  await slice();
+  // Pills: the GDG mark's four capsules, glossy, in Google's colours.
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+  await slice();
+  const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100); cam.position.z = 9;
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xdd00ff, 1.2); rim.position.set(-5, -2, -3); scene.add(rim);
+
+  const group = new THREE.Group(); scene.add(group);
+  const geo = new THREE.CapsuleGeometry(0.33, 0.96, 12, 32);
+  const A = 35.7 * Math.PI / 180;
+  // Assembled positions measured from the official mark (units: mark width / 3.46).
+  const specs = [
+    { color: "#fd2b25", mark: [-0.944, 0.284, 0.0], angle: A },
+    { color: "#1f86fb", mark: [-0.944, -0.284, 0.06], angle: -A },
+    { color: "#ffa600", mark: [0.944, -0.284, 0.0], angle: A },
+    { color: "#00aa47", mark: [0.944, 0.284, 0.06], angle: -A },
+  ];
+  const pills = specs.map((s, i) => {
+    const holder = new THREE.Group(), mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: s.color, roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12 }));
+    holder.add(mesh); group.add(holder);
+    return { holder, mesh, s, seed: i * 1.7 + 0.4, pop: 0.001 };
+  });
+
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener("pointermove", e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; U.uMouse.value.set(e.clientX / innerWidth, 1 - e.clientY / innerHeight); }, { passive: true });
+
+  const state = { float: 1, size: 1 };
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    const div = w < 768 ? 5 : 4, bw = Math.ceil(w / div), bh = Math.ceil(h / div);
+    bgTarget.setSize(bw, bh); U.uRes.value.set(bw, bh);
+  }
+  addEventListener("resize", resize); resize();
+
+  // Compile every shader off the main thread where the browser allows it, rather than stalling the first frame.
+  await renderer.compileAsync(scene, cam); await slice();
+  await renderer.compileAsync(bgScene, bgCam); await renderer.compileAsync(blitScene, bgCam); await slice();
+  const clock = new THREE.Clock();
+  const draw = () => {
+    if (document.hidden) return;
+    const t = clock.getElapsedTime();
+    U.uTime.value = t;
+    mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
+    let anyPill = false;
+    for (let i = 0; i < pills.length; i++) {
+      const p = pills[i];
+      if (!p.holder.visible) continue;
+      anyPill = true;
+      p.mesh.scale.setScalar(p.pop * state.size);
+      p.mesh.position.y = Math.sin(t * 0.9 + p.seed) * 0.18 * state.float;
+      p.mesh.rotation.x = Math.sin(t * 0.5 + p.seed) * 0.5 * state.float;
+      p.mesh.rotation.y = t * 0.4 * state.float + p.seed * state.float;
+    }
+    if (anyPill) { group.rotation.y = mouse.x * 0.12; group.rotation.x = mouse.y * 0.08; }
+    renderer.setRenderTarget(bgTarget); renderer.render(bgScene, bgCam);
+    renderer.setRenderTarget(null); renderer.clear(); renderer.render(blitScene, bgCam);
+    if (anyPill) { renderer.clearDepth(); renderer.render(scene, cam); }
+  };
+  return { THREE, U, pills, state, draw };
+}
+
+// ---------- The rocket in the footer: spins with its label in orbit, and flies off when Back to top is pressed ----------
+async function initRocket({ THREE }) {
+  const ship = document.querySelector(".ship"), link = ship.parentElement;
+  await new Promise(go => new IntersectionObserver((es, io) => es.some(e => e.isIntersecting) && (io.disconnect(), go()), { rootMargin: "1200px" }).observe(ship)); // built only once the footer is near
+  const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }), canvas = renderer.domElement;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene(), pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; pmrem.dispose();
+  const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(3, 4, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xdd00ff, 1.6); rim.position.set(-5, -1, -2); scene.add(rim);
+
+  // The model is 1 unit tall, its fins standing on 0. Same glossy finish as the pills.
+  const gloss = o => new THREE.MeshPhysicalMaterial({ roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.55, side: THREE.DoubleSide, ...o });
+  const paint = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const wit = (g, x, x2, stops) => { const l = g.createLinearGradient(x, 0, x2, 0); stops.forEach((s, i) => l.addColorStop(i / (stops.length - 1), s)); return l; };
+  const inner = new THREE.Group(), outer = new THREE.Group(); outer.add(inner); scene.add(outer);
+  const add = (geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); inner.add(m); return m; };
+  const hull = new THREE.SplineCurve([[0.13, 0.1], [0.178, 0.25], [0.194, 0.42], [0.182, 0.58], [0.146, 0.74], [0.085, 0.89], [0.001, 1]].map(p => new THREE.Vector2(...p))).getPoints(60);
+  const cut = hull.findIndex(p => p.y > 0.7);
+  add(new THREE.LatheGeometry(hull.slice(0, cut + 1), 64), gloss({ map: paint(1024, 530, g => {
+    g.fillStyle = "#f7f3ff"; g.fillRect(0, 0, 1024, 530);
+    ["#ea4335", "#4285f4", "#fbbc04", "#34a853"].forEach((c, i) => { g.fillStyle = c; g.fillRect(i * 256, 462, 256, 30); });
+  }) }));
+  add(new THREE.LatheGeometry(hull.slice(cut), 64), gloss({ map: paint(512, 8, g => { g.fillStyle = wit(g, 0, 512, ["#dd00ff", "#ff4fae", "#ffa600", "#ff4fae", "#dd00ff"]); g.fillRect(0, 0, 512, 8); }) }));
+  add(new THREE.TorusGeometry(hull[cut].x, 0.011, 12, 64), gloss({ color: "#4a3cc4" }), 0, hull[cut].y).rotation.x = Math.PI / 2;
+  add(new THREE.CylinderGeometry(0.1, 0.13, 0.08, 40, 1, true), gloss({ color: "#3a2da6", metalness: 0.5 }), 0, 0.07);
+  add(new THREE.TorusGeometry(0.074, 0.021, 16, 40), gloss({ color: "#5b49e0" }), 0, 0.52, 0.18);
+  add(new THREE.SphereGeometry(0.072, 32, 16), gloss({ color: "#0b1a6b", emissive: "#2f6bff", emissiveIntensity: 0.35, roughness: 0.05 }), 0, 0.52, 0.172).scale.z = 0.45;
+  const fin = new THREE.Shape(); fin.moveTo(0.14, 0.36); fin.quadraticCurveTo(0.33, 0.25, 0.35, 0); fin.quadraticCurveTo(0.26, 0.1, 0.12, 0.12);
+  const finGeo = new THREE.ExtrudeGeometry(fin, { depth: 0.03, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 4, curveSegments: 20 }).translate(0, 0, -0.015);
+  ["#c400e0", "#ff2f95", "#ff8a00"].forEach((color, i) => { add(finGeo, gloss({ color })).rotation.y = -Math.PI / 6 - i * Math.PI * 2 / 3; });
+  const flames = [[0.1, 0.46, "#ff7a2b", 1], [0.06, 0.3, "#fff1b8", 1]].map(([r, h, color, opacity]) => add(new THREE.ConeGeometry(r, h, 28).rotateX(Math.PI).translate(0, -h / 2, 0), new THREE.MeshBasicMaterial({ color, transparent: true, opacity, toneMapped: false }), 0, 0.06));
+
+  // The label, on a ribbon that circles it; the ribbon's inside is plain and darker.
+  const ring = new THREE.Group(), map = paint(2048, 96, g => { g.fillStyle = "#5b49e0"; g.fillRect(0, 0, 2048, 96); g.font = '700 64px "Google Sans Flex",sans-serif'; g.textAlign = "center"; g.fillStyle = "#fff"; for (let i = 0; i < 4; i++) g.fillText("Back to top ↑", 256 + i * 512, 70); });
+  map.anisotropy = 16; scene.add(ring);
+  const words = [{ map, side: THREE.FrontSide }, { color: "#2b2093", side: THREE.BackSide }].map(o => { const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, Math.PI * 96 / 1024, 96, 1, true), new THREE.MeshBasicMaterial({ ...o, transparent: true, toneMapped: false })); ring.add(m); return m; });
+
+  // Its exhaust: a shower of little GDG pills.
+  const N = 90, puffs = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.45, 1, 6, 14), gloss({}), N), bits = [], dummy = new THREE.Object3D();
+  puffs.frustumCulled = false; puffs.visible = false; scene.add(puffs);
+  for (let i = 0; i < N; i++) { bits.push({ life: 0 }); puffs.setColorAt(i, new THREE.Color(["#fd2b25", "#1f86fb", "#ffa600", "#00aa47"][i % 4])); }
+
+  // One unit is one pixel, from the canvas's bottom left, so the rocket stays put when the small canvas becomes the whole screen.
+  const cam = new THREE.OrthographicCamera(0, 1, 1, 0, 0, 2000); cam.position.z = 1000;
+  const rest = { lift: 0, burn: 0.35, rate: 0, shake: 0, p: 0, ring: 1 }, s = { ...rest };
+  let flying = null, seen = false, next = 0, shipSize = 196;
+  const fit = () => { shipSize = ship.offsetWidth || 196; const w = flying ? innerWidth : shipSize, h = flying ? innerHeight : ship.offsetHeight || shipSize; renderer.setPixelRatio(flying ? 1 : Math.min(devicePixelRatio, 1.5)); /* full screen at full sharpness costs hundreds of MB */ renderer.setSize(w, h); cam.right = w; cam.top = h; cam.updateProjectionMatrix(); };
+  const path = p => { const t = p * p * (3 - 2 * p); return [flying.x + (innerWidth * 0.5 - flying.x) * t + Math.sin(p * 6.3) * p * innerWidth * 0.1, flying.y + (innerHeight + 250 - flying.y) * p]; };
+  const frame = (time, ms) => {
+    if (document.hidden || (!flying && !seen)) return;
+    const dt = Math.min(ms, 50) / 1000, size = shipSize, tall = size * 0.7;
+    let x = size / 2, y = size * 0.23 + Math.sin(time * 1.8) * 3, bank = 0;
+    ring.position.set((flying ? flying.x - x : 0) + size / 2, (flying ? flying.y0 : 0) + size * 0.47, 0);
+    if (flying) { [x, y] = path(s.p); const [x2, y2] = path(s.p + 0.01); bank = Math.atan2(x - x2, y2 - y); }
+    ring.rotation.set(0.3, 0, -0.13); ring.scale.setScalar(size * 0.43 * (2 - s.ring)); ring.visible = s.ring > 0;
+    words.forEach(w => { w.rotation.y -= dt * (0.45 + s.rate * 0.25); w.material.opacity = s.ring; });
+    outer.position.set(x + (Math.random() - 0.5) * s.shake, y + s.lift, 0);
+    outer.rotation.set(0.16, 0, bank); outer.scale.setScalar(tall * (1 + s.p * 0.9));
+    inner.rotation.y += dt * s.rate;
+    if (s.rate < 0.5) inner.rotation.y += (Math.ceil(inner.rotation.y / 6.2832 - 0.5) * 6.2832 - 0.3 - inner.rotation.y) * Math.min(1, dt * 3); // at rest it stands still, window to the front
+    flames.forEach((f, i) => { f.visible = s.burn > 0.02; f.scale.set(1, Math.max(0.01, s.burn * (0.9 + 0.2 * Math.sin(time * 47 + i * 2))), 1); });
+    if (flying) {
+      if (s.p > 0 && s.p < 1) for (let i = 0; i < 2; i++) Object.assign(bits[next++ % N], { life: 1, x, y, vx: (Math.random() - 0.5) * 240, vy: -120 - Math.random() * 260, r: 3 + Math.random() * 5, a: Math.random() * 6 });
+      bits.forEach((b, i) => { b.life = Math.max(0, b.life - dt / 1.3); b.vy -= 700 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += dt * 6; dummy.position.set(b.x || 0, b.y || 0, 0); dummy.rotation.set(b.a, 0, b.a * 0.7); dummy.scale.setScalar(b.r * Math.min(1, b.life * 2) || 0.0001); dummy.updateMatrix(); puffs.setMatrixAt(i, dummy.matrix); });
+      puffs.instanceMatrix.needsUpdate = true;
+    }
+    renderer.render(scene, cam);
+  };
+  await renderer.compileAsync(scene, cam);
+  ship.append(canvas); ship.classList.add("live"); fit();
+  addEventListener("resize", fit);
+  new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; }).observe(ship);
+  gsap.ticker.add(frame);
+
+  const idle = on => flying || gsap.to(s, { lift: on ? 6 : 0, burn: on ? 0.75 : rest.burn, rate: on ? 4 : 0, duration: 0.5, overwrite: true });
+  ["pointerenter", "focus"].forEach(e => link.addEventListener(e, () => idle(true)));
+  ["pointerleave", "blur"].forEach(e => link.addEventListener(e, () => idle(false)));
+  link.addEventListener("click", () => {
+    if (flying) return;
+    const r = ship.getBoundingClientRect();
+    const y0 = innerHeight - r.bottom; flying = { x: r.left + r.width / 2, y0, y: y0 + r.width * 0.23 };
+    canvas.classList.add("fly"); document.body.append(canvas); puffs.visible = true; fit();
+    gsap.timeline({ overwrite: true, onComplete: () => {
+      flying = null; puffs.visible = false; Object.assign(s, rest); bits.forEach(b => { b.life = 0; });
+      canvas.classList.remove("fly"); ship.append(canvas); fit();
+    } }).to(s, { lift: 0, burn: 1, rate: 7, shake: 5, duration: 0.45 }).to(s, { p: 1, duration: 2, ease: "power1.in" }).to(s, { shake: 0, ring: 0, duration: 0.5 }, "<").to({}, { duration: 1 });
+  });
+}
+
+// ---------- Scroll choreography ----------
+async function initMotion() {
+  // Set up in a few slices with a pause between, so no single task blocks a phone for long; the hero goes first.
+  const slice = () => new Promise(r => setTimeout(r, 0));
+  const ease = "expo.out";
+  // Smoothing for wheels and trackpads only: touch keeps the phone's own flick physics, which Lenis's touch inertia overshoots.
+  const lenis = new Lenis({ lerp: 0.08 });
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.on("scroll", ({ scroll, direction }) => bar.classList.toggle("is-hidden", direction === 1 && scroll > innerHeight));
+  document.querySelectorAll('a[href^="#"]:not([data-m],.skip)').forEach(a => a.addEventListener("click", e => {
+    const id = a.getAttribute("href");
+    if (id.length < 2 || a.classList.contains("js-register-final")) return;
+    e.preventDefault();
+    const up = a.classList.contains("totop");
+    lenis.scrollTo(id === "#top" ? 0 : id, up ? { duration: 2.6, easing: t => t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2 } : { duration: 1.6 });
+    const to = document.querySelector(id); to.tabIndex = -1; to.focus({ preventScroll: true }); // so Tab carries on from there
+  }));
+  gsap.to(".progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
+
+  // Split words keep one gradient: each part shows its slice of it, measured again whenever the layout changes (a rotated tablet).
+  const pageX = e => e ? e.offsetLeft + pageX(e.offsetParent) : 0;
+  const sweep = (box, parts) => {
+    // Measure everything, then write: mixing the two makes the browser lay the page out again for every letter.
+    const paint = () => { const w = box.offsetWidth, x0 = pageX(box), xs = [...parts].map(pageX);
+      parts.forEach((c, i) => Object.assign(c.style, { backgroundSize: w + "px 100%", backgroundPosition: x0 - xs[i] + "px 0", backgroundRepeat: "no-repeat" })); };
+    paint(); ScrollTrigger.addEventListener("refresh", paint);
+  };
+
+  // Hero entrance after the loader wipes away.
+  const word = document.querySelector(".word"), w = word.querySelector(".w"), t = word.querySelector(".t");
+  const chars = SplitText.create(w, { type: "chars", charsClass: "ch", aria: "hidden" }).chars;
+  w.classList.add("split"); sweep(w, chars);
+  gsap.timeline({ defaults: { ease } })
+    .from(chars, { yPercent: 115, rotate: 10, duration: 0.8, stagger: 0.04, clearProps: "transform" })
+    .from(t, { xPercent: -8, autoAlpha: 0, duration: 0.9 }, 0.25)
+    .call(() => t.classList.add("flick"), null, 0.55).call(() => t.classList.remove("flick"), null, 0.62)
+    .call(() => t.classList.add("flick"), null, 0.68).call(() => t.classList.remove("flick"), null, 0.74)
+    .from(".by", { autoAlpha: 0, duration: 0.8 }, 0.5)
+    .from(".dateframe", { clipPath: "inset(0 100% 0 0)", duration: 0.8 }, 0.45)
+    .from(".tagline span", { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.5)
+    .from(".cue", { yPercent: 40, clipPath: "inset(0 0 100% 0)", duration: 0.8 }, 0.8);
+  // The box around WOMEN is dragged open by its corner.
+  gsap.from(".sel", { "--r": "3.9em", duration: 1.2, delay: 0.15, ease: "power3.inOut" });
+  await slice();
+  // Leaving the hero: the wordmark sinks back and blurs as the page moves on.
+  gsap.to(".mark", { yPercent: 18, scale: 0.92, filter: "blur(6px)", autoAlpha: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
+  // Marquee: always drifting while in view, sped up and skewed by scroll speed, following scroll direction.
+  const rows = gsap.utils.toArray(".mq-row");
+  const loops = rows.map((r, i) => gsap.fromTo(r, { xPercent: i ? -50 : 0 }, { xPercent: i ? 0 : -50, duration: 30, ease: "none", repeat: -1 }).totalTime(30000).pause());
+  const skew = gsap.quickTo(rows, "skewX", { duration: 0.5, ease: "power3" });
+  const setMq = on => loops.forEach(l => on ? l.play() : l.pause());
+  ScrollTrigger.create({ trigger: ".marquee", start: "top bottom", end: "bottom top",
+    onEnter: () => setMq(true), onEnterBack: () => setMq(true), onLeave: () => setMq(false), onLeaveBack: () => setMq(false),
+    onUpdate: self => {
+      const v = self.getVelocity(), dir = self.direction;
+      loops.forEach(l => gsap.fromTo(l, { timeScale: dir * (1 + Math.min(Math.abs(v) / 250, 8)) }, { timeScale: dir, duration: 1.2, ease: "power2.out", overwrite: true }));
+      skew(gsap.utils.clamp(-14, 14, v / -180));
+    } });
+
+  await slice();
+  // The build: pinned while the outcomes play in turn and the pills click together into the GDG mark.
+  const outs = gsap.utils.toArray(".outcomes li"), dots = gsap.utils.toArray(".build .steps i");
+  gsap.set(outs.slice(1), { opacity: 0, y: 40 }); // opacity, not visibility: screen readers still read all four
+  const buildTl = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top top", end: "+=290%", pin: true, refreshPriority: 3, scrub: 1,
+    onUpdate: self => { const i = Math.min(outs.length - 1, Math.floor(self.progress * outs.length)); dots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
+  outs.forEach((o, i) => {
+    if (i === 0) return;
+    buildTl.to(outs[i - 1], { opacity: 0, y: -40, duration: 0.4 }, i - 0.2).to(o, { opacity: 1, y: 0, duration: 0.4 }, i);
+  });
+  buildTl.to({}, { duration: 0.6 });
+
+  await slice();
+  // Running text wipes up from behind a clip, keeping the browser's own line breaks. It fades with opacity, not visibility: screen readers and the Tab key still reach it.
+  // Opening or closing an answer changes the page height, so the scroll triggers below it are measured again.
+  document.querySelectorAll(".faq details").forEach(d => d.addEventListener("toggle", () => setTimeout(() => ScrollTrigger.refresh(), 550)));
+  gsap.utils.toArray(".js-wipe").forEach(el => gsap.from(el, { yPercent: 30, clipPath: "inset(0 0 100% 0)", opacity: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
+  gsap.utils.toArray(".js-rise").forEach(el => gsap.from(el, { y: 48, opacity: 0, duration: 1.3, ease, scrollTrigger: { trigger: el, start: "top 90%" } }));
+  await slice();
+  // Big headings fill in word by word.
+  gsap.utils.toArray(".js-fill").forEach(h => {
+    const words = SplitText.create(h, { type: "words", wordsClass: "wd" }).words;
+    h.querySelectorAll(".hl").forEach(hl => sweep(hl, hl.querySelectorAll(".wd")));
+    // immediateRender off: headings stay full strength until they scroll in, and the dim start state begins at the screen's bottom edge, where nobody reads yet.
+    gsap.fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: "none", immediateRender: false, scrollTrigger: { trigger: h, start: "top bottom", end: "bottom 45%", scrub: true } });
+  });
+
+  await slice();
+  // The day: each card stacks over the last, which sinks back and dims.
+  const cards = gsap.utils.toArray(".card");
+  // Each card pins at the CSS top (under the nav), or higher if it is too tall to show whole there, so its bottom edge always comes into view
+  // before the next card covers it. A sticky card lets go when the deck's end reaches the bottom of its margin box, so each card's bottom
+  // margin evens those out (the next card is pulled up by the same amount, keeping the spacing as designed): every card lets go at the same
+  // moment, right as the last one lands, and the stack leaves as one.
+  let cardRadii = [];
   const fitDeck = () => {
     cards.forEach(c => { c.style.top = c.style.marginTop = c.style.marginBottom = ""; });
-    const pin = parseFloat(getComputedStyle(cards[0]).top) || 88;
-    const screenH = innerHeight, step = innerWidth > 860 ? 12 : 6;
-    const tops = cards.map((c, i) => Math.min(pin + i * step, screenH - c.offsetHeight - 16));
+    const pin = parseFloat(getComputedStyle(cards[0]).top);
+    // Safari's toolbar collapses while you scroll down through the deck, so fit cards to that taller screen (100lvh), not innerHeight.
+    const probe = document.body.appendChild(Object.assign(document.createElement("div"), { style: "position:fixed;top:0;height:100lvh;visibility:hidden;pointer-events:none" }));
+    const screenH = probe.offsetHeight || innerHeight; probe.remove();
+    const tops = cards.map(c => Math.min(pin, screenH - c.offsetHeight - 16));
     const release = Math.max(...cards.map((c, i) => tops[i] + c.offsetHeight));
+    cardRadii = cards.map(c => getComputedStyle(c).borderTopLeftRadius);
     cards.forEach((c, i) => {
       c.style.top = tops[i] + "px";
       const extra = release - tops[i] - c.offsetHeight;
@@ -989,406 +1359,124 @@ document.querySelectorAll('a[href^="#"]:not([data-m],.skip,.js-register-final)')
       if (cards[i + 1]) cards[i + 1].style.marginTop = -extra + "px";
     });
   };
-  let rt;
-  fitDeck();
-  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fitDeck, 150); }, { passive: true });
-  document.fonts?.ready.then(fitDeck);
-}
-
-// ---------- Pause decorative CSS animations automatically when offscreen ----------
-{
-  const pauseTargets = [
-    [document.querySelector(".hero"), document.querySelector(".hero-pills")],
-    [document.querySelector(".marquee"), document.querySelector(".marquee")],
-    [document.querySelector(".build"), document.querySelector(".build")],
-    [document.querySelector(".close"), document.querySelector(".close-pills")],
-    [document.querySelector(".foot"), document.querySelector(".foot")]
-  ].filter(([s, t]) => s && t);
-  const pauseMap = new Map(pauseTargets);
-  const po = new IntersectionObserver(es => es.forEach(e => {
-    pauseMap.get(e.target)?.classList.toggle("paused", !e.isIntersecting);
-  }), { rootMargin: "120px" });
-  pauseTargets.forEach(([s]) => po.observe(s));
-}
-
-// ---------- Per-section ambient background colour wash (IntersectionObserver, zero scroll scrub) ----------
-{
-  const washSections = [...document.querySelectorAll("[data-bg]")];
-  const bgIo = new IntersectionObserver(es => {
-    for (const e of es) {
-      if (!e.isIntersecting) continue;
-      const [a, b, c] = e.target.dataset.bg.split(",");
-      root.style.setProperty("--bg-a", a);
-      root.style.setProperty("--bg-b", b);
-      root.style.setProperty("--bg-c", c);
+  fitDeck(); ScrollTrigger.addEventListener("refreshInit", fitDeck);
+  // Every card that lands sends each card beneath it one step back: smaller, dimmer and a little higher, so the pile reads as a deck.
+  // Batched DOM reads before writes prevent forced synchronous layout thrashing during scroll.
+  const STEP_SCALE = 0.06, STEP_RISE = 10;
+  const stack = () => {
+    const vh = innerHeight, n = cards.length;
+    const pins = cards.map(c => parseFloat(c.style.top) || 0);
+    const heights = cards.map(c => c.offsetHeight);
+    const lTops = cards.map(c => c.getBoundingClientRect().top - gsap.getProperty(c, "y"));
+    const arrived = lTops.map((lt, i) => gsap.utils.clamp(0, 1, (vh - lt) / (vh - pins[i])));
+    const leaving = gsap.utils.clamp(0, 1, (pins[n - 1] - lTops[n - 1]) / (vh * 0.6));
+    let floor = Infinity;
+    const ops = [];
+    for (let i = n - 1; i >= 0; i--) {
+      const h = heights[i];
+      let depth = leaving; for (let j = i + 1; j < n; j++) depth += arrived[j];
+      const scale = 1 - STEP_SCALE * depth, rise = STEP_RISE * depth;
+      const top = lTops[i] - rise, cut = Math.max(0, (top + scale * h - (floor - 2)) / scale);
+      ops.push([cards[i], scale, -rise, Math.min(0.7, 0.45 * depth), `inset(0px 0px ${Math.min(h, cut)}px 0px round ${cardRadii[i] || "28px"})`]);
+      floor = Math.min(floor, top + scale * (h - cut));
     }
-  }, { rootMargin: "-45% 0px -45% 0px" });
-  washSections.forEach(s => bgIo.observe(s));
-}
-
-// ---------- Campus map: real OSM streets & buildings baked offscreen once risen, 30fps traffic only while visible ----------
-{
-  const map = document.querySelector(".map"), cv = map.querySelector("canvas"), g = cv.getContext("2d"), spot = map.querySelector(".spot");
-  const still = !fx, clamp = x => Math.min(1, Math.max(0, x));
-  const ANG = -0.35, COS = Math.cos(ANG), SIN = Math.sin(ANG);
-  const crestPath = new Path2D("M-16 -9.6h7v4.2c0 2.4-1.6 4-3.5 4.8c-1.9-.8-3.5-2.4-3.5-4.8z");
-  const paints = [["#b5a9ea", "#8d80cf", "#f3efff"], ["#c4166a", "#8e1152", "#ff5fb0"], ["#b5a9ea", "#8d80cf", "#f3efff"], ["#d98400", "#a36000", "#ffbe4a"]];
-  const pick = list => list[Math.floor(Math.random() * list.length)];
-
-  let data, live = false, rise = still ? 1 : 0, last = 0, lastFrame = 0, rafId = 0;
-  let cars, net, roadsBuf, bldgBuf, bakedW = 0, bakedDpr = 0, weLoveW = 0;
-
-  const far = (n, at) => at.every(([x2, y2]) => Math.hypot(x2 - n.x, y2 - n.y) > 45);
-  const enter = car => {
-    const at = cars.filter(o => o.x !== null).map(o => [o.x, o.y]);
-    const free = net.gates.filter(n => far(n, at));
-    Object.assign(car, { b: pick(free.length ? free : net.gates), x: null });
+    for (const [c, scale, y, dim, clipPath] of ops) gsap.set(c, { scale, y, "--dim": dim, clipPath });
   };
-  const flow = car => {
-    let f = 1; if (car.x === null) return f;
-    for (const o of cars) if (o !== car && o.x !== null) {
-      const dx = o.x - car.x, dy = o.y - car.y, ahead = dx * car.hx + dy * car.hy, aside = Math.abs(dx * car.hy - dy * car.hx), same = car.hx * o.hx + car.hy * o.hy;
-      if (aside > 8 || ahead < (car.i > o.i ? -2 : 2)) continue;
-      if (same > 0.4) f = Math.min(f, clamp((ahead - 20) / 14));
-      else if (same > -0.4 && ahead < 24 && car.i > o.i) f = Math.min(f, 0.25);
-    }
-    return f;
-  };
-  const buildTraffic = () => {
-    const nodes = new Map();
-    const nodeOf = (x, y) => { const key = x + "," + y; let n = nodes.get(key); if (!n) { n = { x, y, edges: [] }; nodes.set(key, n); } return n; };
-    for (const p of data.r) if (p[0] % 10 > 1) for (let i = 3; i < p.length; i += 2) {
-      const a = nodeOf(p[i - 2], p[i - 1]), b = nodeOf(p[i], p[i + 1]), one = p[0] > 10;
-      const len = Math.hypot(b.x - a.x, b.y - a.y) || 1, ux = (b.x - a.x) / len, uy = (b.y - a.y) / len;
-      a.edges.push({ to: b, ux, uy, len, lane: one ? 0 : 2 });
-      if (!one) b.edges.push({ to: a, ux: -ux, uy: -uy, len, lane: 2 });
-    }
-    const gates = [...nodes.values()].filter(n => n.edges.length && Math.hypot(n.x, n.y) > 330);
-    net = { gates };
-    const main = [];
-    for (const p of data.r) if (p[0] % 10 === 3) for (let i = 1; i < p.length; i += 2) {
-      const n = nodes.get(p[i] + "," + p[i + 1]);
-      if (n && n.edges.length) main.push(n);
-    }
-    main.sort(() => Math.random() - 0.5);
-    const starts = [];
-    for (const n of main) if (starts.length < 12 && far(n, starts.map(s => [s.x, s.y]))) starts.push(n);
-    return starts.map((b, i) => ({ i, b, x: null, v: 15, paint: paints[i % paints.length] }));
-  };
-
-  const makeBlock = (ctx, X, Y) => (p, z, z2, [side, dark, top, edge]) => {
-    const xs = [], ys = [];
-    for (let i = 0; i < p.length; i += 2) { xs.push(X(p[i], p[i + 1])); ys.push(Y(p[i], p[i + 1])); }
-    ctx.lineWidth = 1;
-    const quads = [];
-    for (let i = 0; i < xs.length; i++) {
-      const j = (i + 1) % xs.length;
-      if (xs[j] > xs[i]) quads.push([xs[i], ys[i], xs[j], ys[j]]);
-    }
-    quads.sort((a, b) => a[1] + a[3] - b[1] - b[3]);
-    for (const [x, y, x2, y2] of quads) {
-      ctx.fillStyle = y2 < y ? side : dark;
-      ctx.beginPath(); ctx.moveTo(x, y - z); ctx.lineTo(x2, y2 - z); ctx.lineTo(x2, y2 - z2); ctx.lineTo(x, y - z2); ctx.closePath(); ctx.fill();
-    }
-    ctx.beginPath();
-    for (let i = 0; i < xs.length; i++) ctx.lineTo(xs[i], ys[i] - z2);
-    ctx.closePath();
-    if (top === "wit") {
-      top = ctx.createLinearGradient(Math.min(...xs), 0, Math.max(...xs), 0);
-      top.addColorStop(0, "#DD00FF"); top.addColorStop(0.55, "#ff4fae"); top.addColorStop(1, "#FFBE19");
-    }
-    ctx.fillStyle = top; ctx.strokeStyle = edge; ctx.fill(); ctx.stroke();
-    return [xs, ys];
-  };
-
-  const renderRoads = (ctx, W, k, X, Y) => {
-    ctx.lineCap = ctx.lineJoin = "round";
-    for (const p of data.r) {
-      const w = p[0] % 10; ctx.strokeStyle = w > 1 ? "#5b49e0" : "#3a2da6"; ctx.lineWidth = k * w * 2.6;
-      ctx.beginPath(); for (let i = 1; i < p.length; i += 2) ctx.lineTo(X(p[i], p[i + 1]), Y(p[i], p[i + 1])); ctx.stroke();
-    }
-  };
-
-  const renderBuildings = (ctx, W, k, X, Y, curRise, updateSpot) => {
-    const block = makeBlock(ctx, X, Y);
-    const fsktm = data.b.slice(0, 3), box = [W, W, 0, 0];
-    const rising = (x, y, wait) => curRise >= 1 ? 1 : 1 - (1 - clamp(curRise * 2.2 - Math.hypot(x, y) / 430 - wait)) ** 4;
-    const [mx, my] = [-131, -13];
-    const menara = () => {
-      const u = k * rising(mx, my, 0.1), sq = r => [mx - r, my - r, mx + r, my - r, mx + r, my + r, mx - r, my + r], skin = ["#1f1780", "#150f5a", "#2b2093", "#6a58f0"];
-      if (u < 0.05) return;
-      for (let n = 3; n >= 0; n--) { const d = 18 + n * 4.5, w = 4 + n * 2.2, w2 = w + 2.2; block([mx - w, my + d, mx + w, my + d, mx + w2, my + d + 4.5, mx - w2, my + d + 4.5], 0, (n + 1) * 1.6 * u, skin); }
-      block(sq(10), 0, 4 * u, skin);
-      block(sq(4.4), 4 * u, 23 * u, skin);
-      for (const [nx, ny] of [[0, -1], [1, 0], [-1, 0]]) {
-        if (nx * SIN + ny * COS > -0.2) continue;
-        ctx.save(); ctx.transform(-k * (ny * COS + nx * SIN), -k * 0.6 * (nx * COS - ny * SIN), 0, -u, X(mx + nx * 4.4, my + ny * 4.4), Y(mx + nx * 4.4, my + ny * 4.4) - 18.6 * u);
-        ctx.beginPath(); ctx.arc(0, 0, 2.4, 0, 7); ctx.restore(); ctx.fillStyle = "#8b7cf5"; ctx.fill();
-      }
-      const leaves = []; for (const way of [-1, 1]) for (let n = 0; n < 3; n++) leaves.push([way, n]);
-      leaves.sort((a, z) => (z[0] * (z[1] + 1) - a[0] * (a[1] + 1)) * SIN).reverse();
-      for (const [way, n] of leaves) {
-        const top = way > 0 ? 36 : 33, low = 23 + (2 - n) * 2.8, out = 3.4 + n * 3.6;
-        const side = [[0, low], [out + 2.4, top - 1.8], [out, top], [0, low + 2]], at = ([x, z], y) => [X(mx + way * x, my + y), Y(mx + way * x, my + y) - z * u];
-        const faces = [[side.map(q => at(q, -1)), "#7f6ff5"], [side.map(q => at(q, 1)).reverse(), "#7f6ff5"], ...side.map((q, m) => { const r = side[(m + 1) % 4]; return [[at(r, -1), at(q, -1), at(q, 1), at(r, 1)], m === 2 ? "#4a3cc4" : skin[1]]; })];
-        for (const [face, tone] of faces) {
-          if (way * face.reduce((t, [x, y], m) => { const [x2, y2] = face[(m + 1) % 4]; return t + x * y2 - x2 * y; }, 0) >= 0) continue;
-          ctx.beginPath(); face.forEach(q => ctx.lineTo(...q)); ctx.closePath(); ctx.fillStyle = tone; ctx.fill();
-        }
-      }
-    };
-    const sign = (x, y, dx, dy, face) => {
-      const up = k * rising(x, y, 0.1);
-      if (up > 0.05) for (let n = 5; n >= 0; n--) {
-        const px = x - dy * n * 0.22, py = y + dx * n * 0.22;
-        ctx.save(); ctx.transform(k * (dx * COS - dy * SIN), -k * 0.6 * (dx * SIN + dy * COS), 0, up, X(px, py), Y(px, py)); face(n); ctx.restore();
-      }
-    };
-    const welove = () => sign(-129, 205, 1, 0, n => {
-      ctx.font = '850 7px "Google Sans Flex",sans-serif'; ctx.textAlign = "left";
-      ctx.fillStyle = n ? "#2b2093" : "#b4a7ea"; ctx.fillText("#WeLove", -20, 0);
-      if (!weLoveW) weLoveW = ctx.measureText("#WeLove").width;
-      ctx.fillStyle = n ? "#6b1148" : "#e8408f"; ctx.fillText("UPM", -20 + weLoveW + 0.3, 0);
-    });
-    const crest = () => sign(-119, 80, Math.SQRT1_2, Math.SQRT1_2, n => {
-      ctx.scale(0.65, 0.65);
-      ctx.fillStyle = n ? "#2b2093" : "#b4a7ea"; ctx.fillRect(-17, -10.5, 9, 10.5);
-      ctx.font = '850 13px "Google Sans Flex",sans-serif'; ctx.textAlign = "left"; ctx.fillText("UPM", -6.5, 0);
-      if (n) return;
-      ctx.fillStyle = "#1b1470"; ctx.fill(crestPath);
-      ctx.fillStyle = "#e8408f"; ctx.beginPath(); ctx.arc(-12.5, -5, 2.5, 0, 7); ctx.fill();
-    });
-    const depth = b => { let t = 0; for (let i = 1; i < b.length; i += 2) t += b[i] * SIN + b[i + 1] * COS; return t / (b.length - 1); };
-    const sorted = [...data.b.map(b => [depth(b), b]), [mx * SIN + my * COS, menara], [-129 * SIN + 205 * COS, welove], [-119 * SIN + 80 * COS, crest]].sort((a, z) => z[0] - a[0]);
-    for (const [, b] of sorted) {
-      if (b.call) { b(); continue; }
-      const ours = fsktm.includes(b), e = rising(b[1], b[2], ours ? 0 : 0.15), h = b[0] * e * k;
-      if (e <= 0) continue;
-      const [xs, ys] = block(b.slice(1), 0, h, ours ? ["#b3007f", "#8a00a6", "wit", "#ffd9f3"] : ["#1b1470", "#130d52", "#2b2093", "#6a58f0"]);
-      if (ours) { box[0] = Math.min(box[0], ...xs); box[1] = Math.min(box[1], Math.min(...ys) - h); box[2] = Math.max(box[2], ...xs); box[3] = Math.max(box[3], ...ys); }
-    }
-    if (updateSpot && box[2]) Object.assign(spot.style, { left: box[0] - 8 + "px", top: box[1] - 8 + "px", width: box[2] - box[0] + 16 + "px", height: box[3] - box[1] + 16 + "px" });
-  };
-
-  const bakeStatic = (W, dpr) => {
-    const px = Math.round(W * dpr), k = W / 500;
-    const X = (x, y) => W / 2 + k * (x * COS - y * SIN), Y = (x, y) => W * 0.52 - k * 0.6 * (x * SIN + y * COS);
-    roadsBuf = roadsBuf || document.createElement("canvas");
-    bldgBuf = bldgBuf || document.createElement("canvas");
-    roadsBuf.width = roadsBuf.height = bldgBuf.width = bldgBuf.height = px;
-    const rg = roadsBuf.getContext("2d"), bg = bldgBuf.getContext("2d");
-    rg.setTransform(dpr, 0, 0, dpr, 0, 0); rg.clearRect(0, 0, W, W); renderRoads(rg, W, k, X, Y);
-    bg.setTransform(dpr, 0, 0, dpr, 0, 0); bg.clearRect(0, 0, W, W); renderBuildings(bg, W, k, X, Y, 1, true);
-    bakedW = W; bakedDpr = dpr;
-    map.classList.add("up");
-  };
-
-  const drive = (car, step, block, k) => {
-    let go = car.v * step * flow(car);
-    for (let n = 0; n < 8; n++) {
-      if (!car.leg || car.d + go > car.leg.len) {
-        if (car.leg) go -= car.leg.len - car.d;
-        const from = car.leg, ways = car.b.edges.filter(e => !from || (e.ux * from.ux + e.uy * from.uy) > -0.3);
-        const e = pick(ways);
-        if (!e) { car.leg = null; enter(car); return; }
-        car.leg = { x: car.b.x, y: car.b.y, ux: e.ux, uy: e.uy, len: e.len, lane: e.lane }; car.b = e.to; car.d = 0;
-      } else break;
-    }
-    const l = car.leg; car.d = Math.min(car.d + Math.max(go, 0), l.len);
-    const x = l.x + l.ux * car.d - l.uy * l.lane, y = l.y + l.uy * car.d + l.ux * l.lane;
-    if (car.x === null) Object.assign(car, { x, y, hx: l.ux, hy: l.uy });
-    const ease = 1 - Math.exp(-step * 9);
-    car.x += (x - car.x) * ease; car.y += (y - car.y) * ease; car.hx += (l.ux - car.hx) * ease; car.hy += (l.uy - car.hy) * ease;
-    const n = Math.hypot(car.hx, car.hy) || 1, q = Math.max(1, 1.15 / k), hx = car.hx / n * q, hy = car.hy / n * q, z = k * q;
-    const slab = (from, to, w) => [[from, -w], [to, -w], [to, w], [from, w]].flatMap(([a, b]) => [car.x + hx * a - hy * b, car.y + hy * a + hx * b]);
-    const [side, dark, top] = car.paint;
-    block(slab(-3.8, 3.8, 1.75), 0, 1.7 * z, [side, dark, top, top]);
-    block(slab(-2.9, 1.3, 1.45), 1.7 * z, 3 * z, ["#2b2093", "#1b1470", top, top]);
-  };
-
-  const draw = now => {
-    const W = map.clientWidth; if (!W) return;
-    const dpr = Math.min(devicePixelRatio, 1.5), px = Math.round(W * dpr);
-    if (cv.width !== px) cv.width = cv.height = px;
-    const k = W / 500, X = (x, y) => W / 2 + k * (x * COS - y * SIN), Y = (x, y) => W * 0.52 - k * 0.6 * (x * SIN + y * COS);
-    const step = Math.min(now - last, 60) / 1000;
-    last = now;
-
-    if (rise < 1) {
-      rise = clamp(rise + step / 1.5);
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, W);
-      g.globalAlpha = clamp(rise * 3); renderRoads(g, W, k, X, Y);
-      g.globalAlpha = clamp(rise * 3 - 1);
-      if (!still) { const blk = makeBlock(g, X, Y); for (const car of (cars ||= buildTraffic())) drive(car, step, blk, k); }
-      g.globalAlpha = 1;
-      renderBuildings(g, W, k, X, Y, rise, true);
-      if (rise > 0.45) map.classList.add("up");
-      if (rise >= 1) bakeStatic(W, dpr);
-      return;
-    }
-
-    if (bakedW !== W || bakedDpr !== dpr) bakeStatic(W, dpr);
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, px);
-    g.drawImage(roadsBuf, 0, 0);
-    if (!still) {
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const blk = makeBlock(g, X, Y);
-      for (const car of (cars ||= buildTraffic())) drive(car, step, blk, k);
-      g.setTransform(1, 0, 0, 1, 0, 0);
-    }
-    g.drawImage(bldgBuf, 0, 0);
-  };
-
-  const loop = now => {
-    rafId = 0;
-    if (!live || document.hidden) return;
-    if (rise < 1 || now - lastFrame >= 32) {
-      lastFrame = now; draw(now);
-    }
-    if (!still) rafId = requestAnimationFrame(loop);
-  };
-  const start = () => { if (data?.b && live && !rafId) { last = performance.now(); rafId = requestAnimationFrame(loop); } };
-  new IntersectionObserver(async ([e]) => {
-    live = e.isIntersecting;
-    if (live && !data) { data = {}; try { data = await (await fetch("../assets/campus.json")).json(); } catch { data = null; return; } }
-    if (live) start();
-    else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-  }, { rootMargin: "240px" }).observe(map);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && live) start(); });
-  let mapRt;
-  addEventListener("resize", () => { clearTimeout(mapRt); mapRt = setTimeout(() => { bakedW = 0; if (data?.b && live) draw(performance.now()); }, 160); }, { passive: true });
-}
-
-// ---------- Motion boot: snappy preloader, one-shot reveals, lightweight cursors & rocket ----------
-if (fx) boot();
-
-async function boot() {
-  const loader = document.querySelector(".loader"), count = loader.querySelector(".count");
-  const word = document.querySelector(".word"), wEl = word.querySelector(".w"), tEl = word.querySelector(".t");
-  const wText = wEl.textContent;
-  wEl.textContent = "";
-  const chars = [...wText].map((c, i) => {
-    const s = document.createElement("span");
-    s.className = "ch"; s.textContent = c; s.style.setProperty("--ci", i); s.setAttribute("aria-hidden", "true");
-    wEl.append(s); return s;
+  ScrollTrigger.create({ trigger: ".cards", start: "top bottom", end: "bottom top", onUpdate: stack, onRefresh: stack });
+  cards.forEach((c, i) => {
+    gsap.from(c.querySelectorAll(".slots li"), { x: 40, opacity: 0, duration: 1, stagger: 0.07, ease, scrollTrigger: { trigger: c, start: "top 70%" } });
+    gsap.from(c.querySelector(".ruler i"), { scaleX: 0, duration: 1.3, ease: "power3.inOut", scrollTrigger: { trigger: c, start: "top 75%" } });
+    gsap.from(c.querySelector(".when"), { yPercent: 60, opacity: 0, duration: 1.2, ease, scrollTrigger: { trigger: c, start: "top 75%" } });
   });
-  wEl.classList.add("split");
-  const pageX = e => e ? e.offsetLeft + pageX(e.offsetParent) : 0;
-  const paintHeroWord = () => {
-    const w = wEl.offsetWidth, x0 = pageX(wEl), xs = chars.map(pageX);
-    chars.forEach((c, i) => Object.assign(c.style, { backgroundSize: w + "px 100%", backgroundPosition: x0 - xs[i] + "px 0" }));
+
+  await slice();
+  // "Speakers": the word slides in and fills white.
+  gsap.utils.toArray(".js-outline").forEach((o, i) => {
+    gsap.fromTo(o, { x: () => (i ? 1 : -1) * innerWidth * 0.18 }, { x: 0, ease: "none", scrollTrigger: { trigger: o, start: "top bottom", end: "top 35%", scrub: 1, invalidateOnRefresh: true } });
+    gsap.fromTo(o.querySelector(".fill"), { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: o, start: "top 75%", end: "top 30%", scrub: true } });
+  });
+
+  await slice();
+  // Speaker reel: pinned, one speaker at a time. Each colour floods the screen out of a pill, and the name meets in the middle.
+  const spks = gsap.utils.toArray(".spk"), sdots = gsap.utils.toArray(".reel .steps i");
+  const open = (tl, s, at) => {
+    const q = gsap.utils.selector(s);
+    tl.fromTo(s, { "--shut": 1 }, { "--shut": 0, duration: 0.45, ease: "power2.inOut" }, at)
+      .fromTo(q(".mark4"), { scale: 0.6 }, { scale: 1, duration: 0.6, ease: "power2.out" }, at)
+      .fromTo(q(".pic"), { yPercent: 22 }, { yPercent: 0, duration: 0.5, ease: "power2.out" }, at)
+      .fromTo(q(".name span:first-child"), { x: () => -innerWidth * 0.6 }, { x: 0, duration: 0.45, ease: "power2.out" }, at + 0.05)
+      .fromTo(q(".name span:last-child"), { x: () => innerWidth * 0.6 }, { x: 0, duration: 0.45, ease: "power2.out" }, at + 0.05)
+      .fromTo(q(".info > *"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.05, duration: 0.25 }, at + 0.3);
   };
-  paintHeroWord();
-  let heroRt;
-  addEventListener("resize", () => { clearTimeout(heroRt); heroRt = setTimeout(paintHeroWord, 150); }, { passive: true });
+  gsap.set(spks.slice(1), { opacity: 0 }); // opacity, not visibility: screen readers and the Tab key reach every speaker
+  open(gsap.timeline({ scrollTrigger: { trigger: ".reel", start: "top 80%", end: "top top", refreshPriority: 2, scrub: 1, invalidateOnRefresh: true } }), spks[0], 0);
+  const reelTl = gsap.timeline({ scrollTrigger: { trigger: ".reel", start: "top top", end: () => "+=" + spks.length * 90 + "%", pin: true, refreshPriority: 2, scrub: 1, invalidateOnRefresh: true,
+    onUpdate: self => { const i = Math.min(spks.length - 1, Math.floor(self.progress * (spks.length - 0.2) + 0.2)); sdots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
+  spks.forEach((s, i) => {
+    const q = gsap.utils.selector(s);
+    if (i) { reelTl.set(s, { opacity: 1 }, i - 0.32); open(reelTl, s, i - 0.32); }
+    reelTl.fromTo(q(".pic > *"), { scale: 1.08 }, { scale: 1, ease: "none", duration: 1, immediateRender: !i, force3D: false }, Math.max(0, i - 0.32));
+    s.addEventListener("focusin", e => { if (!e.target.matches(":focus-visible")) return; // Tab onto a speaker's link: bring that speaker up
+      const st = reelTl.scrollTrigger; lenis.scrollTo(st.start + (st.end - st.start) * Math.min(1, (i + 0.35) / reelTl.duration()), { immediate: true }); });
+  });
 
-  const t0 = performance.now(), dur = 220;
-  const tickLoader = now => {
-    const p = Math.min(1, (now - t0) / dur);
-    const val = Math.round((1 - (1 - p) ** 2) * 90);
-    count.textContent = String(val).padStart(2, "0");
-    loader.style.setProperty("--p", val / 100);
-    if (p < 1) requestAnimationFrame(tickLoader);
+  await slice();
+  // Committee: the three big portraits open upward, then the wall pins and travels sideways; each unit's name fills as it arrives.
+  gsap.from(".board .face", { clipPath: "inset(100% 0% 0% 0% round 28px)", stagger: 0.15, ease: "none", scrollTrigger: { trigger: ".board", start: "top 80%", end: "top 15%", scrub: 1 } });
+  gsap.fromTo(".board .fill", { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: ".board", start: "top 85%", end: "top 45%", scrub: true } });
+  // Lazy images inside the sideways wall would only load once on screen, so fetch them all as the section comes near.
+  ScrollTrigger.create({ trigger: ".crew", start: "top 250%", once: true, onEnter: () => document.querySelectorAll(".face img").forEach(m => { m.loading = "eager"; }) });
+  const track = document.querySelector(".track"), run = () => track.scrollWidth - innerWidth;
+  const wallTween = gsap.to(track, { x: () => -run(), ease: "none", scrollTrigger: { trigger: ".wall", start: "top top", end: () => "+=" + run() * 0.6 /* travels faster than the scroll, so the section stays short */, pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 1 } });
+  // One fill runs through all the names in turn. Its edge starts at the first name, holds just past the middle of the screen while the wall
+  // goes by, and reaches the end of the last name as the wall stops, so it never starts early and is always in view.
+  const names = gsap.utils.toArray(".uname", track).map(h => ({ h, fill: h.querySelector(".fill") })), part = gsap.utils.clamp(0, 1);
+  const measure = () => names.forEach(n => { n.left = n.h.getBoundingClientRect().left - gsap.getProperty(track, "x"); n.width = n.h.offsetWidth; });
+  const fillNames = () => {
+    const moved = -gsap.getProperty(track, "x"), hold = innerWidth * 0.62, ramp = innerWidth * 0.5, last = names.at(-1);
+    const edge = moved + names[0].left + (hold - names[0].left) * part(moved / ramp) + (last.left + last.width - run() - hold) * part((moved - run() + ramp) / ramp);
+    names.forEach(n => { const k = part((edge - n.left) / n.width); n.fill.style.clipPath = `inset(-30% ${100 - 110 * k}% -30% ${-10 * k}%)`; });
   };
-  requestAnimationFrame(tickLoader);
+  wallTween.eventCallback("onUpdate", fillNames);
+  ScrollTrigger.addEventListener("refresh", () => { measure(); fillNames(); });
+  measure(); fillNames();
 
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  await Promise.race([document.fonts.ready, sleep(400)]);
-  paintHeroWord();
-  await sleep(Math.max(0, 220 - (performance.now() - t0)));
-  count.textContent = "100"; loader.style.setProperty("--p", "1");
-  await sleep(70);
-  root.classList.add("loaded");
-  requestAnimationFrame(() => root.classList.add("hero-in"));
-  setTimeout(() => tEl.classList.add("flick"), 550);
-  setTimeout(() => tEl.classList.remove("flick"), 620);
-  setTimeout(() => tEl.classList.add("flick"), 680);
-  setTimeout(() => tEl.classList.remove("flick"), 740);
-  setTimeout(() => { loader.style.display = "none"; }, 550);
+  await slice();
+  // The close: letters rise with the scroll.
+  const rt = SplitText.create(".regtitle", { type: "words,chars,lines", mask: "lines", linesClass: "rl", charsClass: "rc" });
+  document.querySelectorAll(".regtitle .hl").forEach(hl => sweep(hl, hl.querySelectorAll(".rc")));
+  gsap.from(rt.chars, { yPercent: 115, rotate: 10, stagger: 0.03, ease: "none", scrollTrigger: { trigger: ".regtitle", start: "top 92%", end: "top 40%", scrub: 1 } });
 
-  // Single shared one-shot IntersectionObserver for all section/element reveals (zero scroll scrub).
-  const revealEls = document.querySelectorAll(".rv, .js-outline, .uname");
-  const revealIo = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("is-in"); revealIo.unobserve(e.target); }
-  }), { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
-  revealEls.forEach(el => revealIo.observe(el));
+  await slice();
+  // Footer: the sign-off letters rise one by one and the columns follow.
+  const fwEl = document.querySelector(".foot-word"), fw = SplitText.create(fwEl, { type: "chars", charsClass: "ch" }).chars;
+  fwEl.classList.add("split"); sweep(fwEl, fw);
+  gsap.from(fw, { yPercent: 100, autoAlpha: 0, stagger: 0.035, ease: "none", scrollTrigger: { trigger: ".foot-word", start: "top bottom", end: "bottom bottom", scrub: 1 } });
+  gsap.from(".foot-top > *", { y: 40, opacity: 0, duration: 1.2, stagger: 0.08, ease, scrollTrigger: { trigger: ".foot", start: "top 85%" } });
 
-  // Lightweight "GDGoC UPM" helper cursor: position:absolute so it scrolls natively with zero per-frame JS!
-  {
-    const bot = document.querySelector(".bot");
-    const stops = [
-      [".hero", document.querySelector(".sel i:nth-child(2)"), true],
-      [".build", document.querySelector(".build .steps"), false],
-      [".day", document.querySelector(".card .when"), false],
-      ["#faq", document.querySelector(".know .cta"), false],
-      [".close", document.querySelector(".close .btn"), false],
-      [".foot", document.querySelector(".foot-brand .brand"), false]
-    ].filter(([, el]) => el);
-    let active = null;
-    const placeBot = (el, isCorner) => {
-      if (innerWidth < 768) { bot.classList.remove("on"); return; }
-      const r = el.getBoundingClientRect();
-      const flip = !isCorner && r.left > 140;
-      const x = (flip ? r.left - 12 : isCorner ? r.left + r.width / 2 : r.right + 12) + scrollX;
-      const y = (isCorner ? r.top + r.height / 2 : r.top + Math.min(r.height / 2, 26)) + scrollY;
-      if (x < 16 || x > innerWidth - 16) { bot.classList.remove("on"); return; }
-      bot.classList.toggle("flip", flip);
-      bot.style.transform = `translate3d(${x}px,${y}px,0)`;
-      bot.classList.add("on");
-    };
-    const botIo = new IntersectionObserver(es => {
-      for (const e of es) {
-        if (!e.isIntersecting) continue;
-        const found = stops.find(([sel]) => e.target.matches(sel));
-        if (found) { active = found; placeBot(found[1], found[2]); }
-      }
-    }, { rootMargin: "-35% 0px -45% 0px" });
-    stops.forEach(([sel]) => { const s = document.querySelector(sel); if (s) botIo.observe(s); });
-    setTimeout(() => { if (!active && stops[0]) { active = stops[0]; placeBot(active[1], active[2]); } }, 1250);
-    let botRt;
-    addEventListener("resize", () => { clearTimeout(botRt); botRt = setTimeout(() => { if (active) placeBot(active[1], active[2]); }, 180); }, { passive: true });
-  }
-
-  // Desktop "you" pointer + subtle ambient spotlight: single sleeping RAF loop (0% idle CPU).
+  await slice();
+  // Desktop pointer: the poster's "you" cursor. The arrow sits exactly on the pointer; speed tilts it in 3D and the tag trails behind.
   if (matchMedia("(pointer: fine)").matches) {
-    root.classList.add("cur");
+    root.classList.add("cur"); // the native cursor hides only once this one is running
+    document.querySelector(".cursor").classList.add("out"); // hidden until the pointer first moves, so it never parks at the top-left corner
     const cur = document.querySelector(".cursor"), arrow = cur.querySelector(".arrow"), tag = cur.querySelector(".tag");
-    const spot = document.querySelector(".bg-spot");
-    cur.classList.add("out");
-    let tx = innerWidth * 0.5, ty = innerHeight * 0.5, lx = tx, ly = ty;
-    let sx = tx, sy = ty, rot = 0, running = false;
-    const stepPointer = () => {
-      const vx = tx - lx, vy = ty - ly;
-      lx = tx; ly = ty;
-      sx += (tx - sx) * 0.08; sy += (ty - sy) * 0.08;
-      const targetRot = Math.max(-22, Math.min(22, vx * 0.7));
-      rot += (targetRot - rot) * 0.22;
-      arrow.style.transform = `rotate(${rot.toFixed(2)}deg)`;
-      if (spot) spot.style.transform = `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`;
-      if (Math.abs(tx - sx) > 0.5 || Math.abs(ty - sy) > 0.5 || Math.abs(rot) > 0.15) {
-        requestAnimationFrame(stepPointer);
-      } else {
-        arrow.style.transform = "";
-        running = false;
-      }
-    };
+    const rx = gsap.quickTo(arrow, "rotationX", { duration: 0.5, ease: "power3" }), ry = gsap.quickTo(arrow, "rotationY", { duration: 0.5, ease: "power3" });
+    const tx = gsap.quickTo(tag, "x", { duration: 0.45, ease: "power3" }), ty = gsap.quickTo(tag, "y", { duration: 0.45, ease: "power3" });
+    const clamp = gsap.utils.clamp(-40, 40);
+    let lx = 0, ly = 0, rest;
     addEventListener("pointermove", e => {
-      tx = e.clientX; ty = e.clientY;
-      cur.style.transform = `translate3d(${tx}px,${ty}px,0)`;
+      const vx = e.clientX - lx, vy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+      gsap.set(cur, { x: lx, y: ly });
       cur.classList.remove("out");
-      cur.classList.toggle("flip", tx > innerWidth - 150);
-      if (!running) { running = true; requestAnimationFrame(stepPointer); }
-    }, { passive: true });
-    root.addEventListener("pointerleave", () => cur.classList.add("out"));
+      cur.classList.toggle("flip", lx > innerWidth - 150); // keep the tag on screen near the right edge
+      ry(clamp(vx * 2.2)); rx(clamp(-vy * 2.2)); tx(clamp(-vx * 1.5)); ty(clamp(-vy * 1.5));
+      clearTimeout(rest); rest = setTimeout(() => { rx(0); ry(0); tx(0); ty(0); }, 60);
+    });
+    document.documentElement.addEventListener("pointerleave", () => cur.classList.add("out"));
     addEventListener("pointerdown", () => cur.classList.add("down"));
     addEventListener("pointerup", () => cur.classList.remove("down"));
-
-    const say = text => {
-      if (tag.textContent === text) return;
-      tag.textContent = text;
-      tag.style.scale = "0.78";
-      requestAnimationFrame(() => { tag.style.scale = "1"; });
-    };
+    // The tag says what a click will do.
+    const say = text => { if (tag.textContent === text) return; tag.textContent = text; gsap.fromTo(tag, { scale: 0.7 }, { scale: 1, duration: 0.5, ease: "back.out(2.5)" }); };
     document.querySelectorAll("a, button, summary").forEach(el => {
       const hint = () => say(el.classList.contains("js-register") ? "Register" : el.classList.contains("totop") ? "Up we go" : el.parentElement.open ? "Close" : "Open");
       el.addEventListener("pointerenter", hint);
@@ -1396,50 +1484,104 @@ async function boot() {
       el.addEventListener("pointerleave", () => say("you"));
     });
     document.querySelectorAll(".mag").forEach(b => {
-      let rect;
-      b.addEventListener("pointerenter", () => { rect = b.getBoundingClientRect(); });
-      b.addEventListener("pointermove", e => {
-        if (!rect) rect = b.getBoundingClientRect();
-        const dx = (e.clientX - rect.left - rect.width / 2) * 0.22;
-        const dy = (e.clientY - rect.top - rect.height / 2) * 0.28;
-        b.style.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`;
-      }, { passive: true });
-      b.addEventListener("pointerleave", () => { rect = null; b.style.transform = ""; });
+      const x = gsap.quickTo(b, "x", { duration: 0.5, ease: "power3" }), y = gsap.quickTo(b, "y", { duration: 0.5, ease: "power3" });
+      b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.3); y((e.clientY - r.top - r.height / 2) * 0.4); });
+      b.addEventListener("pointerleave", () => { x(0); y(0); });
     });
   }
 
-  // Footer Back-to-top rocket launch animation (pure CSS + lightweight DOM sparks, zero WebGL context).
-  {
-    const link = document.querySelector(".totop"), ship = link?.querySelector(".ship"), svg = ship?.querySelector(".rocket");
-    if (link && ship && svg) {
-      let flying = false;
-      const colors = ["#fd2b25", "#1f86fb", "#ffa600", "#00aa47"];
-      link.addEventListener("click", () => {
-        if (flying) return;
-        flying = true;
-        const r = svg.getBoundingClientRect();
-        const clone = document.createElement("div");
-        clone.className = "rocket-fly";
-        clone.style.left = r.left + "px"; clone.style.top = r.top + "px";
-        clone.innerHTML = svg.outerHTML;
-        document.body.append(clone);
-        ship.classList.add("launched");
-        const cx = r.left + r.width / 2, cy = r.bottom - 18;
-        const sparks = Array.from({ length: 12 }, (_, i) => {
-          const sp = document.createElement("i");
-          sp.className = "spark-bit";
-          sp.style.left = cx + "px"; sp.style.top = cy + "px";
-          sp.style.background = colors[i % 4];
-          sp.style.setProperty("--dx", ((Math.random() - 0.5) * 160).toFixed(0) + "px");
-          sp.style.setProperty("--dy", (40 + Math.random() * 110).toFixed(0) + "px");
-          sp.style.setProperty("--ra", (Math.random() * 360).toFixed(0) + "deg");
-          document.body.append(sp); return sp;
-        });
-        setTimeout(() => { sparks.forEach(s => s.remove()); }, 950);
-        setTimeout(() => { clone.remove(); ship.classList.remove("launched"); flying = false; }, 1400);
-      });
-    }
-  }
+  ScrollTrigger.refresh(); // splitting the headings above moved things below them
+  // A link straight to a section: the pinned sections have just made the page longer, so go there again. A refresh keeps its own place.
+  const section = document.getElementById(location.hash.slice(1));
+  if (section && performance.getEntriesByType("navigation")[0]?.type === "navigate") section.scrollIntoView();
+}
+
+// The pills' journey: scattered round the wordmark, resting beside each fact and reason, assembled into the GDG mark, parked at the edges, then orbiting the call to action.
+function choreograph3D({ THREE, U, pills, state }) {
+  const narrow = () => innerWidth < 768;
+  // Poses are screen-relative: fx, fy in -1..1 run to the visible edge at that depth, less a pill's reach, so pills sit whole in the corners.
+  const T = Math.tan(17.5 * Math.PI / 180), asp = () => innerWidth / innerHeight;
+  const ps = () => narrow() ? 0.6 : 1; // pill size off the mark
+  const at = (fx, fy, z, rx, ry, rz) => { const r = 0.85 * ps() + 0.2, hh = T * (9 - z), hw = hh * asp(); return [fx * (hw - r), fy * (hh - r), z, rx, ry, rz]; };
+  const scatter = i => [narrow() || asp() < 1 ? at(-0.95, 0.85, -1.8, 0.6, 0.4, 1.2) : at(0.74, -0.12, -2.4, 0.6, 0.4, 1.2), at(0.96, 0.8, -1.2, -0.5, 0.8, -0.6), at(-0.97, -1, -3, 1.1, -0.3, 0.4), at(0.97, -1, -2.6, -0.8, 0.2, -1.4)][i];
+  const edge = i => [at(-1, 0.85, -2, 0.8, 0.2, 0.9), at(1, -0.75, -2, -0.4, 0.7, -0.5), at(-1, -0.9, -2.5, 1.2, -0.4, 0.3), at(1, 0.9, -2.5, -0.7, 0.3, -1.2)][i];
+  const ring = i => [at(-0.95, 0.9, -2.2, 0.4, 0.2, 2.1), at(0.95, 0.88, -2.6, -0.3, 0.6, 0.7), at(-0.97, -0.95, -2.4, 0.9, -0.2, -0.5), at(0.95, -0.95, -2, -0.6, 0.4, 1.4)][i];
+  // Half the visible width at z=0 (camera z 9, fov 35), so the mark always fits the right half of the screen.
+  const halfW = () => T * 9 * asp();
+  const markS = () => Math.min(1.25, (narrow() ? 1.7 : 0.85) * halfW() / 3.33), markX = () => narrow() ? 0 : halfW() * 0.5, markY = () => narrow() ? -1.8 : -0.1;
+  const setPose = (p, pose) => { p.holder.position.set(pose[0], pose[1], pose[2]); p.holder.rotation.set(pose[3], pose[4], pose[5]); };
+  // Pills fly in with the loader's exit.
+  // This grows the pill itself, not its holder: the holder's scale belongs to the scroll.
+  gsap.to(pills, { pop: 1, duration: 0.9, stagger: 0.06, ease: "back.out(1.6)" });
+
+  // Each leg of the journey is a plain 0..1 that follows the scroll, and one mix per frame turns the legs into a pose. Nothing else
+  // moves the pills, so however fast someone scrolls or jumps, they can only end up where that spot on the page says.
+  // The mark leaves with its section, so it never sits over the words that follow.
+  const build = document.querySelector(".build"), gone = () => Math.max(0, -build.getBoundingClientRect().top) / ppu();
+  const markPose = i => { const m = pills[i].s.mark; return [m[0] * markS() + markX(), m[1] * markS() + markY() + gone(), m[2], 0, 0, pills[i].s.angle - Math.PI / 2]; };
+  // A pill laid flat on its place in the text, scrolling with it. Order: red, blue, yellow, green, like the pills.
+  const docks = sel => gsap.utils.toArray(sel + " .dock");
+  const facts = docks(".facts"), who = docks(".who"), ppu = () => innerHeight / (2 * T * 9); // pixels to one unit at z=0
+  const dockPose = el => { const b = el.getBoundingClientRect(); return [(b.left + b.width / 2 - innerWidth / 2) / ppu(), (innerHeight / 2 - b.top - b.height / 2) / ppu(), 0, 0, 0, Math.PI / 2]; };
+  const dockS = el => el.offsetWidth / (1.62 * ppu()); // a pill is 1.62 units long
+  const leg = { facts: 0, build: 0, day: 0, about: 0, close: 0, gone: 0, back: 0, crew: 0 };
+  const follow = (key, scrollTrigger) => gsap.fromTo(leg, { [key]: 0 }, { [key]: 1, ease: "none", overwrite: false, immediateRender: false, scrollTrigger: { ...scrollTrigger, scrub: 1.2 } });
+  follow("build", { trigger: ".build", start: "top 80%", end: "+=160%" }); // assemble into the mark
+  follow("facts", { trigger: ".intro", start: "top 90%", end: "top 45%" });
+  follow("about", { trigger: ".about", start: "top bottom", end: "top 40%" }); // drop to the rows below
+  follow("day", { trigger: ".cards", start: "top 10%", end: "+=70%" }); // release to the edges once a card hides the trip
+  follow("close", { trigger: ".close", start: "top bottom", end: "top top" }); // orbit the final call to action
+  // Some sections have the screen to themselves: the pills shrink away, and return where the colour is theirs.
+  follow("gone", { trigger: ".speakers", start: "top 70%", end: "top 25%" });
+  follow("crew", { trigger: ".crew", start: "top bottom", end: "top 65%" });
+  follow("back", { trigger: ".close", start: "top 90%", end: "top 30%" });
+  // Landing mid-page (a reload, a link) runs the pills' entrance late and would bring them back, so they are switched off outright here.
+  let hidden = false;
+  let away = []; // ScrollTrigger can call hide while this list is still being made
+  const hide = () => { hidden = away.some(a => a.isActive); };
+  away = [{ trigger: ".speakers", start: "top -40%", endTrigger: ".close", end: "top 90%" }, { trigger: ".crew", start: "top 20%", endTrigger: "html", end: "bottom top" }].map(a => ScrollTrigger.create({ ...a, onToggle: hide }));
+  hide(); ScrollTrigger.addEventListener("refresh", hide);
+
+  const p3 = gsap.parseEase("power3.inOut"), p2 = gsap.parseEase("power2.inOut"), { interpolate: mix, clamp } = gsap.utils;
+  const part = (v, i, gap) => clamp(0, 1, (v * (0.5 + 3 * gap) - i * gap) / 0.5); // the four pills set off one after another
+  const zero = [0, 0, 0, 0, 0, 0];
+  gsap.ticker.add(() => {
+    if (document.hidden) return;
+    const ms = markS(), psc = ps();
+    const gOff = leg.build > 0 && leg.day < 1 ? gone() : 0;
+    const markPoseAt = i => { const m = pills[i].s.mark; return [m[0] * ms + markX(), m[1] * ms + markY() + gOff, m[2], 0, 0, pills[i].s.angle - Math.PI / 2]; };
+    pills.forEach((p, i) => {
+      const f = p2(part(leg.facts, i, 0.05)), b = p2(part(leg.about, i, 0.05)), a = p3(part(leg.build, i, 0.08)), d = p2(part(leg.day, i, 0.05)), c = p2(part(leg.close, i, 0.05));
+      const atFacts = f > 0.999 && b < 0.001, atWho = b > 0.999 && a < 0.001;
+      facts[i].classList.toggle("landed", atFacts); who[i].classList.toggle("landed", atWho);
+      const vis = !hidden && !atFacts && !atWho;
+      p.holder.visible = vis;
+      if (!vis) return;
+      const through = (v, ...stops) => stops.reduce((x, [to, k]) => k ? mix(x, to, k) : x, v);
+      const n = f > 0 && b < 1 ? dockPose(facts[i]) : zero;
+      const w = b > 0 && a < 1 ? dockPose(who[i]) : zero;
+      const m = a > 0 && d < 1 ? markPoseAt(i) : zero;
+      const e = d > 0 && c < 1 ? edge(i) : zero;
+      const r = c > 0 ? ring(i) : zero;
+      setPose(p, scatter(i).map((v, k) => through(v, [n[k], f], [w[k], b], [m[k], a], [e[k], d], [r[k], c])));
+      p.holder.scale.setScalar(through(psc, [f > 0 && b < 1 ? dockS(facts[i]) : psc, f], [b > 0 && a < 1 ? dockS(who[i]) : psc, b], [ms, a], [psc, d]));
+    });
+    state.float = mix(mix(mix(1, 0.05, leg.facts), 0.7, leg.day), 1, leg.close);
+    state.size = mix(mix(mix(1, 0.001, leg.gone), 1, leg.back), 0.001, leg.crew);
+  });
+
+  // Colour wash per section: the background's glow shifts hue as you move through the page.
+  const wash = (trigger, a, b, c) => ScrollTrigger.create({ trigger, start: "top 55%", end: "bottom 55%",
+    onToggle: self => self.isActive && [[U.uA, a], [U.uB, b], [U.uC, c]].forEach(([u, hex]) => { const col = new THREE.Color(hex); gsap.to(u.value, { r: col.r, g: col.g, b: col.b, duration: 1.6, ease: "power2.inOut" }); }) });
+  wash(".hero", "#120842", "#2a1280", "#8f2be0");
+  wash(".intro", "#120842", "#2a1280", "#8f2be0");
+  wash(".build", "#0c0a3a", "#17257e", "#3f8dff");
+  wash(".about", "#160840", "#3a1170", "#c02bd0");
+  wash(".day", "#120842", "#22106c", "#6a2be0");
+  wash(".speakers", "#170838", "#3b0f5c", "#dd00ff");
+  wash(".know", "#0c0a3a", "#17257e", "#3f8dff");
+  wash(".crew", "#120842", "#22106c", "#3f8dff");
+  wash(".close", "#1a0a3c", "#4a1460", "#ff4fae");
 }
 </script>
 <script>
