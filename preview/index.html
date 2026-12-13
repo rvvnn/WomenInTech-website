@@ -203,19 +203,18 @@ html.gl-on .dock:not(.landed){visibility:hidden}
 .mq-row.in span{color:#e4dcff}
 .mq-row.out span{color:transparent;-webkit-text-stroke:1.5px #ffffff70}
 
-/* the build: pills assemble while outcomes play */
-.build{position:relative;height:100svh;display:grid;align-items:center}
+/* the build: all four outcomes visible immediately while the 3D pills still assemble into the GDG logo */
+.build{position:relative;min-height:92svh;padding-block:clamp(80px,10vw,140px);display:grid;align-items:center}
 .build .wrap{width:100%}
 .build h2{font-weight:850;font-size:clamp(44px,6.4vw,96px);line-height:.98;letter-spacing:-.035em;max-width:9ch}
-.outcomes{position:relative;margin-top:clamp(28px,4vw,48px);max-width:30ch;min-height:5.2em;font-size:clamp(20px,2.2vw,30px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
-.outcomes li{list-style:none}
-html.fx .outcomes li{position:absolute;inset:0 auto auto 0}
-.outcomes li + li{margin-top:16px}
-html.fx .outcomes li + li{margin-top:0}
-.outcomes small{display:block;margin-top:10px;font-size:15px;font-weight:500;color:var(--text-3);letter-spacing:0}
-.steps{display:flex;gap:8px;margin-top:28px}
+.outcomes{position:relative;margin-top:clamp(28px,4vw,44px);max-width:34ch;font-size:clamp(19px,2vw,26px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.outcomes li{list-style:none;padding:10px 0 10px 18px;border-left:3px solid var(--oc,#ffffff30)}
+.outcomes li:nth-child(1){--oc:var(--g-red)}.outcomes li:nth-child(2){--oc:var(--g-blue)}.outcomes li:nth-child(3){--oc:var(--g-yellow)}.outcomes li:nth-child(4){--oc:var(--g-green)}
+.outcomes li + li{margin-top:14px}
+.outcomes small{display:block;margin-top:6px;font-size:15px;font-weight:500;color:var(--text-2);letter-spacing:0}
+.steps{display:flex;gap:8px;margin-top:24px}
 .steps i{width:28px;height:4px;border-radius:4px;background:#ffffff30}
-.steps i.on{background:#fff}
+.steps i:nth-child(1){background:var(--g-red)}.steps i:nth-child(2){background:var(--g-blue)}.steps i:nth-child(3){background:var(--g-yellow)}.steps i:nth-child(4){background:var(--g-green)}
 
 /* about */
 .about{padding-block:clamp(100px,12vw,180px)}
@@ -310,14 +309,34 @@ html:not(.fx) .reel .steps{display:none}
 .board .face{aspect-ratio:4/5;border-radius:28px}
 .board .face b{font-size:clamp(21px,2.1vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .board .face span{font-size:17px;margin-top:6px}
-.wall{margin-top:clamp(64px,8vw,120px);overflow:hidden}
-.track{display:flex;width:max-content;gap:clamp(44px,5vw,80px);padding-inline:var(--pad)}
-.unit ul{--row:clamp(170px,calc((100svh - var(--bar) - 230px)/2),340px);display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,var(--row));grid-auto-columns:calc(var(--row)*.8);gap:14px;margin-top:20px}
-html.fx .wall{height:100svh;display:flex;align-items:center;padding-top:var(--bar)}
-html:not(.fx) .track{display:block;width:auto}
-html:not(.fx) .unit{margin-bottom:56px}
-html:not(.fx) .unit ul{display:flex;flex-wrap:wrap}
-html:not(.fx) .unit .face{height:var(--row);width:calc(var(--row)*.8)}
+.wall{margin-top:clamp(56px,7vw,96px)}
+.wall-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-bottom:24px}
+.wall-status{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--sans);letter-spacing:.02em;color:var(--text-2)}
+.wall-status i{width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,var(--mag),var(--amb));box-shadow:0 0 12px var(--mag);flex-shrink:0}
+.wall-unit{color:#fff}
+.wall-nav{display:flex;align-items:center;gap:12px;flex:1 1 280px;max-width:480px}
+.wall-btn{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid #ffffff2b;background:#190e59b3;color:#fff;cursor:pointer;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:background .25s,border-color .25s,transform .2s,opacity .25s}
+.wall-btn:hover:not(:disabled){background:#2d1a8acc;border-color:#ffffff66;transform:scale(1.06)}
+.wall-btn:active:not(:disabled){transform:scale(.95)}
+.wall-btn:disabled{opacity:.35;cursor:default}
+.wall-btn svg{width:18px;height:18px}
+.wall-range{flex:1;height:28px;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+.wall-range::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--mag) 0%,#ff4fae calc(var(--p,0%)*0.55),var(--amb) var(--p,0%),#ffffff22 var(--p,0%))}
+.wall-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fff;border:2.5px solid var(--mag);box-shadow:0 4px 14px #070224aa;transition:transform .2s}
+.wall-range:hover::-webkit-slider-thumb,.wall-range:focus-visible::-webkit-slider-thumb{transform:scale(1.16)}
+.wall-range::-moz-range-track{height:6px;border-radius:999px;background:#ffffff22}
+.wall-range::-moz-range-progress{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--mag),#ff4fae 55%,var(--amb))}
+.wall-range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2.5px solid var(--mag);box-shadow:0 4px 14px #070224aa}
+.wall-viewport{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;padding-bottom:8px}
+.wall-viewport::-webkit-scrollbar{display:none}
+.wall-viewport.dragging{cursor:grabbing;user-select:none}
+.track{display:flex;width:max-content;gap:clamp(44px,5vw,76px);padding-inline:var(--pad)}
+.track .uname{font-size:clamp(30px,4vw,52px)}
+.track .uname .fill{clip-path:none}
+.unit ul{--row:clamp(190px,26svh,255px);display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,var(--row));grid-auto-columns:calc(var(--row)*.8);gap:14px;margin-top:18px}
 /* speakers */
 .speakers{padding-block:clamp(80px,10vw,160px) clamp(32px,4vw,64px);text-align:center}
 .outline{position:relative;display:inline-block;font-family:"WIT Outline",var(--sans);font-weight:850;font-size:clamp(52px,12vw,180px);line-height:.95;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #ffffff66}
@@ -473,10 +492,12 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
   .face span,.board .face span{font-size:13px;margin-top:2px}
   .board .face b{font-size:clamp(13px,3.8vw,21px)}
   .board .face:first-child b{font-size:clamp(17px,5.4vw,26px)}
-  .wall{margin-top:24px}
-  .track{gap:44px}
-  .track .uname{font-size:36px}
-  .unit ul{--row:clamp(120px,calc((100svh - var(--bar) - 120px)/3),210px);grid-template-rows:repeat(3,var(--row));gap:10px;margin-top:14px}
+  .wall{margin-top:32px}
+  .wall-bar{margin-bottom:16px}
+  .wall-nav{max-width:none}
+  .track{gap:36px}
+  .track .uname{font-size:30px}
+  .unit ul{--row:clamp(145px,22svh,195px);grid-template-rows:repeat(2,var(--row));gap:10px;margin-top:12px}
   .unit .face{border-radius:16px}
   .hero{height:auto;min-height:100svh;padding-top:calc(var(--bar) + 56px)}
   .mark{--fw:clamp(56px,22.5cqi,140px)}
@@ -484,7 +505,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
   .meta{flex-direction:column;align-items:flex-start}
   .tagline{text-align:left}
   .dateframe{font-size:clamp(14px,4.2vw,20px);padding:10px 14px}
-  .build{height:auto;min-height:100svh;padding-block:80px}
+  .build{height:auto;min-height:100svh;padding-block:72px 240px}
   .slots li{grid-template-columns:1fr;row-gap:2px}
   /* Phones: a tighter card, so a whole one fits on screen */
   .cards{gap:40px}
@@ -722,7 +743,16 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
         </ul></div>
     </div>
     <div class="wall">
-      <div class="track">
+      <div class="wall-bar wrap">
+        <span class="wall-status"><i aria-hidden="true"></i>Slide to explore &middot; <span class="wall-unit">Public relations</span></span>
+        <div class="wall-nav">
+          <button class="wall-btn wall-prev" type="button" aria-label="Previous committee members"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <input class="wall-range" type="range" min="0" max="1000" value="0" aria-label="Slide to view committee members">
+          <button class="wall-btn wall-next" type="button" aria-label="Next committee members"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="wall-viewport" tabindex="0" aria-label="Organising committee members">
+        <div class="track">
         <div class="unit"><h3 class="uname">Public relations<span class="fill" aria-hidden="true" data-text="Public relations"></span></h3><ul>
           <li class="face"><img src="../assets/committee/annisa-izzati-iskandar.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Annisa Izzati Iskandar</b><span>PR Lead</span></div></li>
           <li class="face"><img src="../assets/committee/lee-jia-wei.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Lee Jia Wei</b><span>Sponsorship Lead</span></div></li>
@@ -776,6 +806,7 @@ canvas.fly{position:fixed;inset:0;z-index:70;pointer-events:none}
           <li class="face"><img src="../assets/committee/muhammad-norhakimi.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Muhammad Norhakimi bin Mohd Asri</b></div></li>
           <li class="face"><img src="../assets/committee/nureen-batrisyia.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><div><b>Nureen Batrisyia binti Ab Halim @ Zaidanie</b></div></li>
         </ul></div>
+      </div>
       </div>
     </div>
   </section>
@@ -1105,6 +1136,48 @@ matchMedia("(min-width: 960px)").addEventListener("change", e => e.matches && me
       document.addEventListener("visibilitychange", () => { if (!document.hidden && live) start(); });
       start();
     }
+  }
+}
+
+// Committee horizontal slider (works with range slider, prev/next buttons, touch swipe, or mouse drag — never hijacks vertical scroll).
+{
+  const vp = document.querySelector(".wall-viewport"), range = document.querySelector(".wall-range");
+  const prev = document.querySelector(".wall-prev"), next = document.querySelector(".wall-next");
+  const unitLbl = document.querySelector(".wall-unit");
+  if (vp && range) {
+    const units = [...vp.querySelectorAll(".unit")];
+    const sync = () => {
+      const max = Math.max(1, vp.scrollWidth - vp.clientWidth);
+      const pct = Math.min(1, Math.max(0, vp.scrollLeft / max));
+      range.value = Math.round(pct * 1000);
+      range.style.setProperty("--p", (pct * 100).toFixed(1) + "%");
+      if (prev) prev.disabled = vp.scrollLeft <= 2;
+      if (next) next.disabled = vp.scrollLeft >= max - 2;
+      if (unitLbl && units.length) {
+        const edge = vp.scrollLeft + vp.clientWidth * 0.25;
+        let cur = units[0];
+        for (const u of units) if (u.offsetLeft <= edge) cur = u;
+        const name = cur.querySelector(".uname")?.textContent.trim();
+        if (name) unitLbl.textContent = name;
+      }
+    };
+    range.addEventListener("input", () => {
+      const max = Math.max(0, vp.scrollWidth - vp.clientWidth);
+      vp.scrollLeft = (Number(range.value) / 1000) * max;
+      sync();
+    });
+    vp.addEventListener("scroll", sync, { passive: true });
+    const stepBy = dir => vp.scrollBy({ left: dir * Math.max(280, vp.clientWidth * 0.65), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    prev?.addEventListener("click", () => stepBy(-1));
+    next?.addEventListener("click", () => stepBy(1));
+    let down = false, startX = 0, startScroll = 0;
+    vp.addEventListener("pointerdown", e => { if (e.pointerType === "touch" || e.button !== 0) return; down = true; startX = e.clientX; startScroll = vp.scrollLeft; vp.classList.add("dragging"); vp.setPointerCapture(e.pointerId); });
+    vp.addEventListener("pointermove", e => { if (!down) return; vp.scrollLeft = startScroll - (e.clientX - startX); });
+    const endDrag = () => { if (!down) return; down = false; vp.classList.remove("dragging"); };
+    vp.addEventListener("pointerup", endDrag); vp.addEventListener("pointercancel", endDrag);
+    let wrt;
+    addEventListener("resize", () => { clearTimeout(wrt); wrt = setTimeout(sync, 150); }, { passive: true });
+    sync();
   }
 }
 
@@ -1441,16 +1514,7 @@ async function initMotion() {
     } });
 
   await slice();
-  // The build: pinned while the outcomes play in turn and the pills click together into the GDG mark.
-  const outs = gsap.utils.toArray(".outcomes li"), dots = gsap.utils.toArray(".build .steps i");
-  gsap.set(outs.slice(1), { opacity: 0, y: 40 }); // opacity, not visibility: screen readers still read all four
-  const buildTl = gsap.timeline({ scrollTrigger: { trigger: ".build", start: "top top", end: "+=290%", pin: true, refreshPriority: 3, scrub: 1,
-    onUpdate: self => { const i = Math.min(outs.length - 1, Math.floor(self.progress * outs.length)); dots.forEach((d, j) => d.classList.toggle("on", j === i)); } } });
-  outs.forEach((o, i) => {
-    if (i === 0) return;
-    buildTl.to(outs[i - 1], { opacity: 0, y: -40, duration: 0.4 }, i - 0.2).to(o, { opacity: 1, y: 0, duration: 0.4 }, i);
-  });
-  buildTl.to({}, { duration: 0.6 });
+  // The build: all four outcomes stay visible without scroll-pinning; the 3D pills still assemble into the GDG logo in choreograph3D.
 
   await slice();
   // Running text wipes up from behind a clip, keeping the browser's own line breaks. It fades with opacity, not visibility: screen readers and the Tab key still reach it.
@@ -1553,25 +1617,9 @@ async function initMotion() {
   });
 
   await slice();
-  // Committee: the three big portraits open upward, then the wall pins and travels sideways; each unit's name fills as it arrives.
+  // Committee: Top Board portraits open upward on scroll; the remaining units use the interactive horizontal slider (never hijacking vertical scroll).
   gsap.from(".board .face", { clipPath: "inset(100% 0% 0% 0% round 28px)", stagger: 0.15, ease: "none", scrollTrigger: { trigger: ".board", start: "top 80%", end: "top 15%", scrub: 1 } });
   gsap.fromTo(".board .fill", { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% -10% -30% -10%)", ease: "none", scrollTrigger: { trigger: ".board", start: "top 85%", end: "top 45%", scrub: true } });
-  // Lazy images inside the sideways wall would only load once on screen, so fetch them all as the section comes near.
-  ScrollTrigger.create({ trigger: ".crew", start: "top 250%", once: true, onEnter: () => document.querySelectorAll(".face img").forEach(m => { m.loading = "eager"; }) });
-  const track = document.querySelector(".track"), run = () => track.scrollWidth - innerWidth;
-  const wallTween = gsap.to(track, { x: () => -run(), ease: "none", scrollTrigger: { trigger: ".wall", start: "top top", end: () => "+=" + run() * 0.6 /* travels faster than the scroll, so the section stays short */, pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 1 } });
-  // One fill runs through all the names in turn. Its edge starts at the first name, holds just past the middle of the screen while the wall
-  // goes by, and reaches the end of the last name as the wall stops, so it never starts early and is always in view.
-  const names = gsap.utils.toArray(".uname", track).map(h => ({ h, fill: h.querySelector(".fill") })), part = gsap.utils.clamp(0, 1);
-  const measure = () => names.forEach(n => { n.left = n.h.getBoundingClientRect().left - gsap.getProperty(track, "x"); n.width = n.h.offsetWidth; });
-  const fillNames = () => {
-    const moved = -gsap.getProperty(track, "x"), hold = innerWidth * 0.62, ramp = innerWidth * 0.5, last = names.at(-1);
-    const edge = moved + names[0].left + (hold - names[0].left) * part(moved / ramp) + (last.left + last.width - run() - hold) * part((moved - run() + ramp) / ramp);
-    names.forEach(n => { const k = part((edge - n.left) / n.width); n.fill.style.clipPath = `inset(-30% ${100 - 110 * k}% -30% ${-10 * k}%)`; });
-  };
-  wallTween.eventCallback("onUpdate", fillNames);
-  ScrollTrigger.addEventListener("refresh", () => { measure(); fillNames(); });
-  measure(); fillNames();
 
   await slice();
   // The close: letters rise with the scroll.
@@ -1659,7 +1707,7 @@ function choreograph3D({ THREE, U, pills, state }) {
   const dockS = el => el.offsetWidth / (1.62 * ppu()); // a pill is 1.62 units long
   const leg = { facts: 0, build: 0, day: 0, about: 0, close: 0, gone: 0, back: 0, crew: 0 };
   const follow = (key, scrollTrigger) => gsap.fromTo(leg, { [key]: 0 }, { [key]: 1, ease: "none", overwrite: false, immediateRender: false, scrollTrigger: { ...scrollTrigger, scrub: 1.2 } });
-  follow("build", { trigger: ".build", start: "top 80%", end: "+=160%" }); // assemble into the mark
+  follow("build", { trigger: ".build", start: "top 88%", end: "top 22%" }); // assemble into the GDG logo as the section arrives
   follow("facts", { trigger: ".intro", start: "top 90%", end: "top 45%" });
   follow("about", { trigger: ".about", start: "top bottom", end: "top 40%" }); // drop to the rows below
   follow("day", { trigger: ".cards", start: "top 10%", end: "+=70%" }); // release to the edges once a card hides the trip
